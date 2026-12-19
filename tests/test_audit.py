@@ -78,16 +78,16 @@ class UnitTests(unittest.TestCase):
     def test_targets_validation(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "targets.json"
-            four = {"primary": {"url": "https://a.test/"}, "competitors": [{"url": f"https://b{i}.test/"} for i in range(4)]}
-            p.write_text(json.dumps(four), encoding="utf-8")
+            five = {"primary": {"url": "https://a.test/"}, "competitors": [{"url": f"https://b{i}.test/"} for i in range(5)]}
+            p.write_text(json.dumps(five), encoding="utf-8")
             with self.assertRaises(SystemExit):
                 audit.load_targets(p)
-            three = {"primary": {"url": "https://www.a.test/"}, "competitors": [{"url": "https://b.test/"}, "https://c.test/", {"url": "https://d.test/"}]}
-            p.write_text(json.dumps(three), encoding="utf-8")
+            four = {"primary": {"url": "https://www.a.test/"}, "competitors": [{"url": "https://b.test/"}, "https://c.test/", {"url": "https://d.test/"}, {"url": "https://e.test/"}]}
+            p.write_text(json.dumps(four), encoding="utf-8")
             targets = audit.load_targets(p)
-            self.assertEqual([t["role"] for t in targets], ["primary", "competitor", "competitor", "competitor"])
+            self.assertEqual([t["role"] for t in targets], ["primary"] + ["competitor"] * 4)
             self.assertEqual(targets[0]["host"], "a.test")
-            self.assertEqual(len({t["slug"] for t in targets}), 4)
+            self.assertEqual(len({t["slug"] for t in targets}), 5)
 
 
 class EndToEndTests(unittest.TestCase):
