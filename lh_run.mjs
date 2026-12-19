@@ -12,6 +12,7 @@ import * as chromeLauncher from "chrome-launcher";
 
 const CATEGORIES = ["performance", "accessibility", "best-practices", "seo"];
 const RUN_TIMEOUT_MS = 150_000;
+const MAX_COMPETITORS = 4; // samakan dengan MAX_COMPETITORS di audit.py
 
 function parseArgs(argv) {
   const args = { targets: "targets.json", out: "out/lighthouse", chromePath: process.env.CHROME_PATH || "", resume: false, only: "" };
@@ -41,7 +42,7 @@ function loadTargets(file) {
   const raw = JSON.parse(fs.readFileSync(file, "utf8"));
   if (!raw.primary || !raw.primary.url) throw new Error("targets.json: 'primary' harus berisi {'url': 'https://...'}");
   const competitors = raw.competitors || [];
-  if (competitors.length > 3) throw new Error("targets.json: maksimal 3 kompetitor");
+  if (competitors.length > MAX_COMPETITORS) throw new Error(`targets.json: maksimal ${MAX_COMPETITORS} kompetitor`);
   const out = [];
   const seen = new Set();
   for (const [role, items] of [["primary", [raw.primary]], ["competitor", competitors]]) {
