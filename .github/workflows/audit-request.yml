@@ -1,0 +1,340 @@
+name: Audit permintaan (1× per akun)
+
+# Dipicu oleh issue baru dari formulir "Minta audit website"
+# (.github/ISSUE_TEMPLATE/minta-audit.yml): URL dari issue divalidasi, situsnya
+# diaudit (Lighthouse mobile, TTFB, konten), laporannya diterbitkan di
+# docs/requests/<slug>/ (GitHub Pages), tautannya dibalas di issue, lalu issue
+# ditutup. Satu akun GitHub = satu audit (dicatat di requests.json).
+#
+# Bisa juga dijalankan manual dari tab Actions → "Audit permintaan (1× per akun)"
+# → Run workflow → isi nomor issue (mis. 3). Tidak butuh secret apa pun.
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Nomor issue permintaan audit, mis. 3"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: audit-permintaan
+  cancel-in-progress: false
+
+env:
+  LEDGER: requests.json
+  PAGES_BASE: https://silicagelsurabaya.github.io/seo-geo-audit
+
+jobs:
+  permintaan:
+    if: github.event_name == 'workflow_dispatch' || !github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Ambil data issue
+        id: issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        run: |
+          set -euo pipefail
+          gh issue view "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --json number,body,author,state,url > /tmp/issue.json
+          jq -r '.body // ""' /tmp/issue.json > /tmp/issue.md
+          {
+            echo "number=$(jq -r .number /tmp/issue.json)"
+            echo "login=$(jq -r .author.login /tmp/issue.json)"
+            echo "state=$(jq -r .state /tmp/issue.json)"
+            echo "url=$(jq -r .url /tmp/issue.json)"
+          } >> "$GITHUB_OUTPUT"
+          echo "Issue #$(jq -r .number /tmp/issue.json) oleh $(jq -r .author.login /tmp/issue.json) ($(jq -r .state /tmp/issue.json))"
+
+      - name: Tes cepat (server fixture lokal, tanpa internet)
+        run: python3 -m unittest discover -s tests
+
+      - name: Validasi URL & konfirmasi dari formulir
+        id: req
+        run: |
+          set -euo pipefail
+          if grep -q '^### URL website' /tmp/issue.md; then
+            echo "is_request=true" >> "$GITHUB_OUTPUT"
+            python3 -m seo_audit.request /tmp/issue.md
+          else
+            echo "is_request=false" >> "$GITHUB_OUTPUT"
+            echo "Bukan formulir permintaan audit (tidak ada kolom 'URL website') — dilewati."
+          fi
+
+      - name: Cek jatah akun (1× per akun)
+        id: quota
+        if: steps.req.outputs.is_request == 'true' && steps.req.outputs.valid == 'true'
+        env:
+          LOGIN: ${{ steps.issue.outputs.login }}
+        run: python3 -m seo_audit.ledger check "$LEDGER" "$LOGIN"
+
+      - name: Siapkan target & pasang Lighthouse
+        if: steps.req.outputs.is_request == 'true' && steps.req.outputs.valid == 'true' && steps.quota.outputs.used != 'true'
+        env:
+          SITE_URL: ${{ steps.req.outputs.url }}
+          HOST: ${{ steps.req.outputs.host }}
+          SLUG: ${{ steps.req.outputs.slug }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          jq -n --arg url "$SITE_URL" --arg name "$HOST" --arg slug "$SLUG" \
+            '{primary: {name: $name, url: $url, slug: $slug}, competitors: []}' > out/request-targets.json
+          npm install --no-audit --no-fund
+
+      - name: Lighthouse mobile (situs yang diminta)
+        if: steps.req.outputs.is_request == 'true' && steps.req.outputs.valid == 'true' && steps.quota.outputs.used != 'true'
+        env:
+          SLUG: ${{ steps.req.outputs.slug }}
+        run: node lh_run.mjs --targets out/request-targets.json --out out/lighthouse --only "$SLUG"
+
+      - name: Audit konten, TTFB, dan susun laporan
+        id: audit
+        if: steps.req.outputs.is_request == 'true' && steps.req.outputs.valid == 'true' && steps.quota.outputs.used != 'true'
+        continue-on-error: true
+        env:
+          HOST: ${{ steps.req.outputs.host }}
+        run: python3 audit.py --targets out/request-targets.json --lighthouse out/lighthouse --out out/report --title "Audit untuk $HOST" --title-en "Audit for $HOST"
+
+      - name: Publikasikan laporan ke docs/requests/<slug>/ dan catat akun
+        id: publish
+        if: steps.req.outputs.is_request == 'true' && steps.req.outputs.valid == 'true' && steps.quota.outputs.used != 'true' && steps.audit.outcome != 'skipped'
+        env:
+          LOGIN: ${{ steps.issue.outputs.login }}
+          ISSUE: ${{ steps.issue.outputs.number }}
+          SITE_URL: ${{ steps.req.outputs.url }}
+          HOST: ${{ steps.req.outputs.host }}
+          SLUG: ${{ steps.req.outputs.slug }}
+          REPORT_REL: requests/${{ steps.req.outputs.slug }}/
+        run: |
+          set -euo pipefail
+          for f in index.html index.en.html data.json summary.md summary.en.md; do
+            if [ ! -f "out/report/$f" ]; then
+              echo "published=false" >> "$GITHUB_OUTPUT"; echo "reason=technical" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          done
+          # Situs harus bisa diakses; bila tidak, jatah akun tidak dipakai.
+          if [ "$(jq -r '.sites[0].reachable // false' out/report/data.json)" != "true" ]; then
+            jq -r '.sites[0].error // ""' out/report/data.json > out/report-error.txt
+            echo "published=false" >> "$GITHUB_OUTPUT"; echo "reason=unreachable" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "score=$(jq -r '.sites[0].overall // ""' out/report/data.json)" >> "$GITHUB_OUTPUT"
+
+          # Ambil catatan terbaru dari remote lalu periksa ulang (jaga-jaga dua permintaan bersamaan).
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          : > /tmp/quota-after.txt
+          GITHUB_OUTPUT=/tmp/quota-after.txt python3 -m seo_audit.ledger check "$LEDGER" "$LOGIN" >/dev/null
+          if grep -qx "used=true" /tmp/quota-after.txt; then
+            echo "Akun $LOGIN ternyata sudah tercatat (permintaan bersamaan). Laporan tidak diterbitkan."
+            echo "published=false" >> "$GITHUB_OUTPUT"; echo "reason=used" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+
+          mkdir -p "docs/$REPORT_REL"
+          cp out/report/index.html "docs/$REPORT_REL/index.html"
+          cp out/report/index.en.html "docs/$REPORT_REL/index.en.html"
+          cp out/report/summary.md "docs/$REPORT_REL/summary.md"
+          cp out/report/summary.en.md "docs/$REPORT_REL/summary.en.md"
+          python3 -m seo_audit.ledger record "$LEDGER" "$LOGIN" "$ISSUE" "$SITE_URL" "$SLUG" "$REPORT_REL"
+
+          git add "docs/$REPORT_REL" "$LEDGER"
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan untuk di-commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: laporan audit permintaan #$ISSUE ($HOST)"
+          fi
+          pushed=0
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin "HEAD:${GITHUB_REF_NAME:-main}"; then
+              pushed=1; break
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "published=false" >> "$GITHUB_OUTPUT"; echo "reason=technical" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "published=true" >> "$GITHUB_OUTPUT"
+          echo "report_url=$PAGES_BASE/$REPORT_REL" >> "$GITHUB_OUTPUT"
+          echo "Laporan diterbitkan: $PAGES_BASE/$REPORT_REL"
+
+      - name: Balas issue & tutup
+        if: always() && steps.req.outputs.is_request == 'true' && steps.issue.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ steps.issue.outputs.number }}
+          LOGIN: ${{ steps.issue.outputs.login }}
+          STATE: ${{ steps.issue.outputs.state }}
+          VALID: ${{ steps.req.outputs.valid }}
+          ERROR: ${{ steps.req.outputs.error }}
+          SITE_URL: ${{ steps.req.outputs.url }}
+          SLUG: ${{ steps.req.outputs.slug }}
+          REPORT_REL: requests/${{ steps.req.outputs.slug }}/
+          USED: ${{ steps.quota.outputs.used }}
+          USED_ISSUE: ${{ steps.quota.outputs.issue }}
+          USED_REPORT: ${{ steps.quota.outputs.report }}
+          PUBLISHED: ${{ steps.publish.outputs.published }}
+          REASON: ${{ steps.publish.outputs.reason }}
+          SCORE: ${{ steps.publish.outputs.score }}
+          REPORT_URL: ${{ steps.publish.outputs.report_url }}
+        run: |
+          set -euo pipefail
+          # Variabel bisa kosong bila langkah sebelumnya dilewati; beri nilai awal.
+          VALID="${VALID:-false}"; ERROR="${ERROR:-}"; USED="${USED:-}"; USED_ISSUE="${USED_ISSUE:-}"
+          USED_REPORT="${USED_REPORT:-}"; PUBLISHED="${PUBLISHED:-}"; REASON="${REASON:-}"; SCORE="${SCORE:-}"
+          SITE_URL="${SITE_URL:-}"; REPORT_URL="${REPORT_URL:-}"; REPORT_REL="${REPORT_REL:-}"
+          REASON_CLOSE="not planned"
+          C=/tmp/comment.md
+
+          if [ "$VALID" != "true" ]; then
+            {
+              echo "Halo @$LOGIN — permintaan ini belum bisa diproses."
+              echo
+              echo "Kendala: **$ERROR**"
+              echo
+              echo "Silakan buat permintaan baru lewat formulir **Minta audit website** dan isi kolom URL website dengan alamat halaman utama, misalnya https://contoh.com/"
+              echo
+              echo "Jatah 1× untuk akun Anda belum terpakai. Issue ini ditutup otomatis."
+              echo
+              echo "<details><summary>English</summary>"
+              echo
+              echo "Hi @$LOGIN — this request could not be processed."
+              echo
+              echo "Problem: **$ERROR**"
+              echo
+              echo "Please open a new request through the **Minta audit website** form (template \`minta-audit.yml\`) and put the homepage address in the \"URL website\" field, e.g. https://contoh.com/"
+              echo
+              echo "Your one-time quota has not been used. This issue is being closed automatically."
+              echo
+              echo "</details>"
+            } > "$C"
+          elif [ "$USED" = "true" ]; then
+            {
+              echo "Halo @$LOGIN — akun ini sudah pernah memakai jatah audit (issue #$USED_ISSUE)."
+              echo
+              if [ -n "$USED_REPORT" ]; then
+                echo "Laporan sebelumnya: $PAGES_BASE/$USED_REPORT"
+              else
+                echo "Laporan sebelumnya tidak tersedia lagi."
+              fi
+              echo
+              echo "Batasnya satu kali per akun GitHub, jadi permintaan ini ditutup otomatis."
+              echo
+              echo "<details><summary>English</summary>"
+              echo
+              echo "Hi @$LOGIN — this account has already used its audit (issue #$USED_ISSUE)."
+              echo
+              if [ -n "$USED_REPORT" ]; then
+                echo "Previous report: $PAGES_BASE/$USED_REPORT"
+              else
+                echo "The previous report is no longer available."
+              fi
+              echo
+              echo "The limit is one audit per GitHub account, so this request is being closed automatically."
+              echo
+              echo "</details>"
+            } > "$C"
+          elif [ "$PUBLISHED" = "true" ]; then
+            REASON_CLOSE="completed"
+            {
+              echo "Selesai — audit untuk <$SITE_URL> sudah jadi. Skor total: **${SCORE:-–}/100**."
+              echo
+              echo "### [Buka laporan lengkap]($REPORT_URL)"
+              echo
+              echo "Jatah 1× untuk akun @$LOGIN sudah terpakai. Laporan ini juga tersimpan di repo pada folder docs/$REPORT_REL."
+              echo
+              echo "---"
+              echo
+              cat out/report/summary.md
+              echo
+              echo "---"
+              echo
+              echo "<details><summary>English</summary>"
+              echo
+              echo "Done — the audit for <$SITE_URL> is ready. Overall score: **${SCORE:-–}/100**."
+              echo
+              echo "The one-time quota for @$LOGIN has been used. The report is also stored in the repository under docs/$REPORT_REL. The report page switches between Indonesian and English to match the reader's browser; the summary below is the English version."
+              echo
+              cat out/report/summary.en.md
+              echo
+              echo "</details>"
+            } > "$C"
+          elif [ "$REASON" = "unreachable" ]; then
+            SITE_ERROR=""
+            if [ -f out/report-error.txt ]; then SITE_ERROR="$(head -c 300 out/report-error.txt)"; fi
+            {
+              echo "Halo @$LOGIN — audit untuk <$SITE_URL> belum berhasil karena situsnya tidak dapat diakses saat audit dijalankan."
+              echo
+              if [ -n "$SITE_ERROR" ]; then
+                echo "Keterangan: $SITE_ERROR"
+                echo
+              fi
+              echo "Jatah akun Anda belum terpakai — silakan coba lagi nanti dengan permintaan baru. Issue ini ditutup otomatis."
+              echo
+              echo "<details><summary>English</summary>"
+              echo
+              echo "Hi @$LOGIN — the audit for <$SITE_URL> did not complete because the site was unreachable when the audit ran."
+              echo
+              if [ -n "$SITE_ERROR" ]; then
+                echo "Details: $SITE_ERROR"
+                echo
+              fi
+              echo "Your quota has not been used — please try again later with a new request. This issue is being closed automatically."
+              echo
+              echo "</details>"
+            } > "$C"
+          elif [ "$REASON" = "used" ]; then
+            {
+              echo "Halo @$LOGIN — akun ini ternyata sudah tercatat memakai jatah audit saat permintaan ini diproses."
+              echo
+              echo "Batasnya satu kali per akun GitHub, jadi permintaan ini ditutup otomatis."
+              echo
+              echo "<details><summary>English</summary>"
+              echo
+              echo "Hi @$LOGIN — this account turned out to have already used its audit when this request was processed."
+              echo
+              echo "The limit is one audit per GitHub account, so this request is being closed automatically."
+              echo
+              echo "</details>"
+            } > "$C"
+          else
+            {
+              echo "Halo @$LOGIN — audit untuk <$SITE_URL> gagal dijalankan karena gangguan teknis di runner, bukan karena situs Anda."
+              echo
+              echo "Jatah akun Anda belum terpakai — silakan buat permintaan baru beberapa saat lagi. Issue ini ditutup otomatis."
+              echo
+              echo "<details><summary>English</summary>"
+              echo
+              echo "Hi @$LOGIN — the audit for <$SITE_URL> failed because of a technical problem on the runner, not because of your site."
+              echo
+              echo "Your quota has not been used — please open a new request in a little while. This issue is being closed automatically."
+              echo
+              echo "</details>"
+            } > "$C"
+          fi
+
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$C" >/dev/null
+          if [ "$STATE" != "CLOSED" ]; then
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason "$REASON_CLOSE" >/dev/null 2>&1 \
+              || gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || true
+          fi

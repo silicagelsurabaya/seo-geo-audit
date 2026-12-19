@@ -52,8 +52,10 @@ jobs:
           name: seo-audit-report
           path: |
             report/index.html
+            report/index.en.html
             report/data.json
             report/summary.md
+            report/summary.en.md
           retention-days: 30
           if-no-files-found: warn
 
@@ -61,8 +63,11 @@ jobs:
         if: always()
         run: |
           mkdir -p docs
+          # Versi Indonesia (index.html) + versi Inggris (index.en.html); halaman memilih sesuai bahasa browser.
           if [ -f report/index.html ]; then cp report/index.html docs/index.html; fi
+          if [ -f report/index.en.html ]; then cp report/index.en.html docs/index.en.html; fi
           if [ -f report/summary.md ]; then cp report/summary.md docs/summary.md; fi
+          if [ -f report/summary.en.md ]; then cp report/summary.en.md docs/summary.en.md; fi
           if [ -f report/data.json ]; then cp report/data.json docs/data.json; fi
           git add docs
           if git diff --cached --quiet; then
