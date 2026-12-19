@@ -167,8 +167,11 @@ def build_report(targets: list[dict], sites: list[dict], args) -> dict:
         site["status"] = status_of(site["overall"])
 
     primary = next((s for s in sites if s["role"] == "primary"), None)
+    title_id = getattr(args, "title", "") or "Papan skor visibilitas pencarian"
+    title_en = getattr(args, "title_en", "") or ("Search visibility scoreboard" if title_id == "Papan skor visibilitas pencarian" else title_id)
     meta = {
-        "title": args.title or "Papan skor visibilitas pencarian",
+        "title": title_id,
+        "title_en": title_en,
         "mode": args.mode,
         "generated_at": generated.isoformat(timespec="seconds"),
         "generated_label": now.strftime("%A, %d %B %Y · %H:%M WIB"),
@@ -203,6 +206,7 @@ def main() -> int:
     parser.add_argument("--site-gap", type=float, default=1.5, help="jeda antar situs (detik)")
     parser.add_argument("--mode", choices=["live", "sample", "manual"], default="live")
     parser.add_argument("--title", default="")
+    parser.add_argument("--title-en", default="", help="judul versi Inggris (default: terjemahan judul bawaan)")
     parser.add_argument("--no-html", action="store_true", help="hanya tulis data.json + summary.md")
     args = parser.parse_args()
 
@@ -223,9 +227,11 @@ def main() -> int:
     from seo_audit import report_html, report_md  # impor di sini supaya --help cepat
     md = report_md.render(report)
     _atomic_write(out / "summary.md", md)
+    _atomic_write(out / "summary.en.md", report_md.render(report, lang="en"))
 
     if not args.no_html:
-        _atomic_write(out / "index.html", report_html.render(report, inline=True))
+        _atomic_write(out / "index.html", report_html.render(report, inline=True, lang="id", switch=True))
+        _atomic_write(out / "index.en.html", report_html.render(report, inline=True, lang="en", switch=True))
 
     summary_env = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_env:
@@ -233,7 +239,7 @@ def main() -> int:
             fh.write(md + "\n")
 
     primary = next((s for s in sites if s["role"] == "primary"), None)
-    print(f"\nLaporan ditulis ke {out}/ (index.html, data.json, summary.md)")
+    print(f"\nLaporan ditulis ke {out}/ (index.html, index.en.html, data.json, summary.md, summary.en.md)")
     for site in sorted(sites, key=lambda s: (s["rank"] is None, s["rank"] or 0)):
         score = site["overall"] if site["overall"] is not None else "–"
         print(f"  {str(site['rank'] or '–'):>2}. {site['name']:<24} {str(score):>4}  {site['error'][:60]}")
