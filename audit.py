@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit SEO / GEO / AEO / AIO / Lighthouse / TTFB untuk 1 situs utama + maksimal 3 kompetitor.
+"""Audit SEO / GEO / AEO / AIO / Lighthouse / TTFB untuk 1 situs utama + maksimal 4 kompetitor.
 
 Pemakaian:
     node lh_run.mjs --targets targets.json --out out/lighthouse     (opsional, butuh Chrome)
@@ -29,7 +29,7 @@ from seo_audit.scoring import CATEGORIES, CATEGORY_IDS, overall_score, status_of
 from seo_audit.site import collect  # noqa: E402
 
 WIB = dt.timezone(dt.timedelta(hours=7))
-MAX_COMPETITORS = 3
+MAX_COMPETITORS = 4
 
 
 # --------------------------------------------------------------------------- target
