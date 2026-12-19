@@ -1,36 +1,62 @@
-"""Ringkasan Markdown untuk GITHUB_STEP_SUMMARY dan artifact."""
+"""Ringkasan Markdown untuk GITHUB_STEP_SUMMARY dan artifact (Indonesia / Inggris)."""
 from __future__ import annotations
 
-from .scoring import status_label
+from .scoring import status_label as _status_id
 
 
 def _n(v) -> str:
     return "–" if v is None else str(v)
 
 
-def render(report: dict) -> str:
+def norm_lang(lang: str | None) -> str:
+    """'en' untuk kode bahasa Inggris (en, en-US, ...), selain itu 'id'."""
+    return "en" if (lang or "").lower().startswith("en") else "id"
+
+
+def cat_label(cat: dict, lang: str = "id") -> str:
+    return (cat.get("label_en") or cat["label"]) if norm_lang(lang) == "en" else cat["label"]
+
+
+def cat_desc(cat: dict, lang: str = "id") -> str:
+    return (cat.get("desc_en") or cat["desc"]) if norm_lang(lang) == "en" else cat["desc"]
+
+
+def status_label(score, lang: str = "id") -> str:
+    if norm_lang(lang) == "id":
+        return _status_id(score)
+    from .scoring import status_of
+    return {"kering": "Good", "waspada": "Fair", "lembap": "Needs work", "kosong": "No data"}[status_of(score)]
+
+
+def render(report: dict, lang: str = "id") -> str:
+    en = norm_lang(lang) == "en"
+    t = (lambda id_text, en_text: en_text if en else id_text)
     meta = report["meta"]
     cats = report["categories"]
     sites = report["sites"]
     ranked = sorted(sites, key=lambda s: (s.get("rank") is None, s.get("rank") or 99))
 
+    title = (meta.get("title_en") or meta["title"]) if en else meta["title"]
+
     lines: list[str] = []
-    lines.append(f"## {meta['title']}")
+    lines.append(f"## {title}")
     lines.append("")
     lines.append(f"_{meta['generated_label']}_")
     if meta.get("mode") == "sample":
         lines.append("")
-        lines.append("> **Data sampel dari server uji lokal** — bukan angka live. Jalankan workflow untuk data sebenarnya.")
+        lines.append(t("> **Data sampel dari server uji lokal** — bukan angka live. Jalankan workflow untuk data sebenarnya.",
+                       "> **Sample data from a local test server** — not live figures. Run the workflow for real data."))
     if any(s.get("error") for s in sites):
         lines.append("")
         for s in sites:
             if s.get("error") and not s.get("reachable"):
-                lines.append(f"- ⚠️ **{s['name']}** tidak dapat dinilai: {s['error'][:140]}")
+                lines.append(f"- ⚠️ **{s['name']}** {t('tidak dapat dinilai', 'could not be scored')}: {s['error'][:140]}")
     lines.append("")
-    lines.append("| # | Situs | Total | " + " | ".join(c["short"] for c in cats) + " |")
-    lines.append("|---:|---|---:|" + "---:|" * len(cats))
+    lines.append(t("| # | Situs | Total | ", "| # | Site | Total | ") + " | ".join(c["short"] for c in cats) + " |")
+    lines.append("|---:|---|---:|---:|" + "---:|" * len(cats))
+    multi = len(sites) > 1  # label "(kita)" hanya bila ada pembanding
     for s in ranked:
-        name = f"**{s['name']}** (kita)" if s["role"] == "primary" else s["name"]
+        name = f"**{s['name']}**{t(' (kita)', ' (ours)')}" if s["role"] == "primary" and multi else s["name"]
         row = [_n(s.get("rank")), name, f"**{_n(s.get('overall'))}**"] + [_n(s["scores"].get(c["id"])) for c in cats]
         lines.append("| " + " | ".join(row) + " |")
     unreachable = [s for s in sites if s.get("overall") is None]
@@ -40,32 +66,43 @@ def render(report: dict) -> str:
 
     primary = next((s for s in sites if s["role"] == "primary"), None)
     if primary and primary.get("overall") is not None:
-        lines.append(f"**{primary['name']}**: total {primary['overall']}/100 — {status_label(primary['overall'])}, "
-                     f"peringkat {primary['rank']} dari {len(ranked)}.")
-        # keunggulan & ketertinggalan per kategori
+        lines.append(t(
+            f"**{primary['name']}**: total {primary['overall']}/100 — {status_label(primary['overall'], 'id')}, "
+            f"peringkat {primary['rank']} dari {len(ranked)}.",
+            f"**{primary['name']}**: overall {primary['overall']}/100 — {status_label(primary['overall'], 'en')}, "
+            f"rank {primary['rank']} of {len(ranked)}.",
+        ))
+        # keunggulan & ketertinggalan per kategori (hanya bila ada pembanding)
         leads, lags = [], []
         for c in cats:
             mine = primary["scores"].get(c["id"])
             others = [s["scores"].get(c["id"]) for s in sites if s is not primary and s["scores"].get(c["id"]) is not None]
             if mine is None or not others:
                 continue
+            name = cat_label(c, lang)
             if mine >= max(others):
-                leads.append(c["label"])
+                leads.append(name)
             elif mine < max(others):
-                lags.append(f"{c['label']} ({mine} vs {max(others)})")
+                lags.append(f"{name} ({mine} vs {max(others)})")
         if leads:
-            lines.append(f"- Unggul / setara teratas: {', '.join(leads)}")
+            lines.append(t(f"- Unggul / setara teratas: {', '.join(leads)}", f"- Leads or ties for top: {', '.join(leads)}"))
         if lags:
-            lines.append(f"- Tertinggal: {', '.join(lags)}")
-        lines.append("")
+            lines.append(t(f"- Tertinggal: {', '.join(lags)}", f"- Trails: {', '.join(lags)}"))
+        if leads or lags:
+            lines.append("")
 
         opps = opportunities(primary, sites, cats)
         if opps:
-            lines.append("**Peluang terbesar untuk " + primary["name"] + ":**")
+            lines.append(t(f"**Peluang terbesar untuk {primary['name']}:**", f"**Biggest opportunities for {primary['name']}:**"))
             lines.append("")
             for o in opps[:8]:
-                extra = f" · kompetitor sudah: {', '.join(o['competitors_pass'])}" if o["competitors_pass"] else ""
-                lines.append(f"- {o['label']} ({o['cat']}, +{o['lost']} poin) — {o['detail']}{extra}")
+                if o["competitors_pass"]:
+                    extra = t(" · kompetitor sudah: ", " · already done by: ") + ", ".join(o["competitors_pass"])
+                else:
+                    extra = ""
+                pts = t(f"+{o['lost']} poin", f"+{o['lost']} pts")
+                cat = cat_label({"label": o["cat"], "label_en": o.get("cat_en")}, lang)
+                lines.append(f"- {o['label']} ({cat}, {pts}) — {o['detail']}{extra}")
             lines.append("")
     return "\n".join(lines)
 
@@ -86,6 +123,7 @@ def opportunities(primary: dict, sites: list[dict], cats: list[dict]) -> list[di
                         break
             out.append({
                 "cat": cat["label"],
+                "cat_en": cat.get("label_en") or cat["label"],
                 "label": chk["label"],
                 "detail": chk["detail"],
                 "ratio": chk["ratio"],

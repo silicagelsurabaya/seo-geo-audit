@@ -32,6 +32,10 @@ a { color: var(--good-ink); text-underline-offset: 2px; }
 
 /* Kepala laporan */
 .mast { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; justify-content: space-between; padding-bottom: 13px; border-bottom: 1px solid var(--line-strong); font-size: .88rem; color: var(--ink-soft); }
+.lang { display: inline-flex; gap: 2px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; font-size: .78rem; font-weight: 650; letter-spacing: .04em; }
+.lang a { display: inline-block; padding: 3px 10px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; }
+.lang a:hover { color: var(--ink); }
+.lang a[aria-current="true"] { background: var(--good); color: #fff; }
 .mast strong { font-weight: 650; color: var(--ink); }
 .hero { padding: 42px 0 6px; }
 .hero h1 { font: 600 clamp(2.25rem, 5.4vw, 4rem)/1.04 var(--serif); letter-spacing: -.015em; margin: 0 0 18px; max-width: 19ch; text-wrap: balance; }
