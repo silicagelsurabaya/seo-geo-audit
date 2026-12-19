@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Audit for desiccanto.shop — Saturday, 19 December 2026 · 21:52 WIB</title>
+<script>(function(){try{var k='sga-lang',p=location.pathname,en=/\.en\.html$/.test(p);var w=localStorage.getItem(k)||((navigator.language||'id').toLowerCase().indexOf('id')===0?'id':'en');if((w==='en')!==en){location.replace(en?p.replace(/\.en\.html$/,'.html')+location.search:p.replace(/\.html$/,'.en.html')+location.search);}}catch(e){}})();</script>
+<style>
+/* Laporan audit — "indikator kelembapan": kobalt = baik, kuning = cukup, merah muda = perlu perbaikan. */
+:root {
+  --paper: #F1F4F2;
+  --panel: #FBFCFB;
+  --ink: #0E211E;
+  --ink-soft: #3D504C;
+  --muted: #556762;
+  --line: #D2DBD7;
+  --line-strong: #AEBCB6;
+  --good: #1B4ED8;
+  --good-ink: #13379B;
+  --good-wash: #E3EAFC;
+  --mid: #86580A;
+  --mid-wash: #F7EDD7;
+  --low: #B2345D;
+  --low-wash: #F8E3EA;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 26px 22px 72px; }
+a { color: var(--good-ink); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--good); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.good { --c: var(--good); --ci: var(--good-ink); }
+.mid { --c: var(--mid); --ci: var(--mid); }
+.low { --c: var(--low); --ci: var(--low); }
+.none { --c: var(--muted); --ci: var(--muted); }
+
+/* Kepala laporan */
+.mast { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; justify-content: space-between; padding-bottom: 13px; border-bottom: 1px solid var(--line-strong); font-size: .88rem; color: var(--ink-soft); }
+.lang { display: inline-flex; gap: 2px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; font-size: .78rem; font-weight: 650; letter-spacing: .04em; }
+.lang a { display: inline-block; padding: 3px 10px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; }
+.lang a:hover { color: var(--ink); }
+.lang a[aria-current="true"] { background: var(--good); color: #fff; }
+.mast strong { font-weight: 650; color: var(--ink); }
+.hero { padding: 42px 0 6px; }
+.hero h1 { font: 600 clamp(2.25rem, 5.4vw, 4rem)/1.04 var(--serif); letter-spacing: -.015em; margin: 0 0 18px; max-width: 19ch; text-wrap: balance; }
+.dek { font-size: 1.08rem; color: var(--ink-soft); max-width: 64ch; margin: 0; }
+.mode { display: inline-flex; gap: 10px; align-items: flex-start; margin-top: 22px; padding: 9px 14px; border-radius: 6px; background: var(--mid-wash); color: var(--mid); font-size: .9rem; font-weight: 550; max-width: 70ch; }
+.mode b { font-weight: 700; }
+
+/* Seksi */
+.section { margin-top: 58px; }
+.section > h2 { font: 600 clamp(1.42rem, 2.6vw, 1.9rem)/1.2 var(--serif); letter-spacing: -.01em; margin: 0 0 6px; }
+.section > .lead { margin: 0 0 22px; color: var(--ink-soft); max-width: 72ch; }
+.section > .lead strong { color: var(--ink); }
+
+/* Papan peringkat */
+.board { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.board li { display: grid; grid-template-columns: 2rem minmax(0, 1.25fr) minmax(90px, 1fr) auto 7.6rem; grid-template-areas: "rank who meter score verdict"; align-items: center; gap: 6px 18px; padding: 15px 18px 15px 13px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid transparent; border-radius: 7px; }
+.board li.primary { border-color: var(--line-strong); border-left-color: var(--good); background: linear-gradient(90deg, var(--good-wash), var(--panel) 58%); }
+.rank { grid-area: rank; font: 600 1.05rem/1 var(--mono); color: var(--muted); }
+.who { grid-area: who; min-width: 0; }
+.who .name { font-weight: 650; font-size: 1.06rem; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who .url { display: block; color: var(--muted); font-size: .8rem; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who .url:hover { text-decoration: underline; }
+.who .mark { display: inline-block; margin-left: 7px; padding: 1px 8px; border-radius: 999px; background: var(--good); color: #fff; font-size: .72rem; font-weight: 600; vertical-align: 2px; }
+.who .why { display: block; color: var(--low); font-size: .8rem; margin-top: 2px; }
+.big { grid-area: score; font: 600 2.15rem/1 var(--serif); font-variant-numeric: tabular-nums; text-align: right; color: var(--ci); white-space: nowrap; }
+.big small { font: 500 .78rem/1 var(--sans); color: var(--muted); margin-left: 2px; }
+.meter { grid-area: meter; height: 8px; background: #E0E7E3; border-radius: 999px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: var(--v); background: var(--c); border-radius: 999px; }
+@media (prefers-reduced-motion: no-preference) {
+  .meter i { animation: grow .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 120ms); }
+  @keyframes grow { from { width: 0; } }
+}
+.verdict { grid-area: verdict; font-size: .85rem; font-weight: 600; color: var(--ci); text-align: right; white-space: nowrap; }
+@media (max-width: 720px) {
+  .board li { grid-template-columns: 1.8rem minmax(0, 1fr) auto; grid-template-areas: "rank who score" ". meter meter" ". verdict verdict"; row-gap: 8px; padding: 13px 14px 12px 10px; }
+  .verdict { text-align: left; }
+  .meter { height: 6px; }
+}
+
+/* Tabel matriks */
+.tablewrap { position: relative; overflow-x: auto; }
+.matrix { width: 100%; border-collapse: collapse; min-width: 620px; }
+.matrix th, .matrix td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+.matrix thead th { font-size: .84rem; font-weight: 600; color: var(--ink-soft); vertical-align: bottom; border-bottom-color: var(--line-strong); white-space: nowrap; }
+.matrix thead th:first-child { text-align: left; }
+.matrix tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.matrix tbody th small { display: block; font-weight: 400; color: var(--muted); font-size: .76rem; }
+.matrix td { color: var(--ci, inherit); }
+.matrix td .cell { display: flex; align-items: center; justify-content: flex-end; gap: 9px; }
+.matrix td .n { font: 600 1.02rem/1 var(--mono); min-width: 2ch; }
+.matrix td .b { width: 40px; height: 5px; background: #DFE6E2; border-radius: 99px; overflow: hidden; flex: none; }
+.matrix td .b i { display: block; height: 100%; width: var(--v); background: var(--c); }
+.matrix td.best { background: var(--good-wash); }
+.matrix td.best .n { color: var(--good-ink); }
+.matrix td.best .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); flex: none; }
+.matrix tr.total th, .matrix tr.total td { border-top: 2px solid var(--line-strong); border-bottom: 0; font-weight: 700; padding-top: 13px; font-size: 1.05rem; }
+.matrix tr.total td .n { font-size: 1.08rem; }
+
+/* Peluang */
+.opps { list-style: none; counter-reset: opp; margin: 0; padding: 0; }
+.opps li { counter-increment: opp; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 2px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.opps li::before { content: counter(opp); grid-row: 1 / span 3; font: 600 1rem/1.55 var(--mono); color: var(--muted); }
+.opps .t { font-weight: 650; }
+.opps .d { grid-column: 2; color: var(--ink-soft); font-size: .92rem; }
+.opps .pts { grid-column: 3; grid-row: 1; font: 600 .86rem/1.7 var(--mono); color: var(--low); white-space: nowrap; text-align: right; }
+.opps .already { grid-column: 2 / -1; font-size: .82rem; color: var(--good-ink); }
+.opps .cat { font-weight: 500; color: var(--muted); font-size: .86rem; }
+
+/* Detail kategori */
+.cat { margin-top: 32px; }
+.cat > h3 { font: 600 1.24rem/1.25 var(--serif); margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.cat > h3 .w { font: 500 .78rem/1 var(--sans); color: var(--muted); }
+.cat > p { margin: 0 0 12px; color: var(--ink-soft); font-size: .93rem; max-width: 74ch; }
+details.site-det { border-top: 1px solid var(--line); }
+details.site-det:last-of-type { border-bottom: 1px solid var(--line); }
+details.site-det > summary { cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 10px 2px; list-style: none; font-weight: 600; font-size: .95rem; }
+details.site-det > summary::-webkit-details-marker { display: none; }
+details.site-det > summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: 4px; font: 600 .85rem/1 var(--mono); color: var(--muted); flex: none; }
+details.site-det[open] > summary::before { content: "–"; }
+details.site-det > summary .who2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details.site-det > summary .sum-score { margin-left: auto; font: 600 .95rem/1 var(--mono); color: var(--ci); }
+details.site-det > summary .sum-score.nodata { font: 500 .82rem/1 var(--sans); color: var(--muted); }
+.checks { width: 100%; border-collapse: collapse; font-size: .89rem; margin: 0 0 14px; }
+.checks th, .checks td { padding: 8px; border-top: 1px solid var(--line); vertical-align: top; text-align: left; }
+.checks thead th { font-size: .74rem; color: var(--muted); font-weight: 600; border-top: 0; padding-top: 0; }
+.checks .st { white-space: nowrap; font-weight: 650; width: 6.8rem; color: var(--ci); }
+.checks .st::before { content: "●"; font-size: .72em; margin-right: 6px; }
+.checks .lbl { font-weight: 550; }
+.checks .wt { width: 3.4rem; text-align: right; font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+.checks .dt { color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .checks thead { display: none; }
+  .checks, .checks tbody, .checks tr, .checks td { display: block; }
+  .checks tr { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .checks td { border: 0; padding: 0; }
+  .checks .st { grid-column: 1; grid-row: 1; width: auto; }
+  .checks .lbl { grid-column: 2; grid-row: 1; }
+  .checks .wt { grid-column: 1; grid-row: 2; text-align: left; }
+  .checks .dt { grid-column: 2; grid-row: 2; }
+}
+
+/* TTFB */
+.ttfb-row { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2.4fr) auto; gap: 6px 18px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ttfb-row .who3 { font-weight: 600; font-size: .95rem; }
+.ttfb-row .who3 small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.ttfb-track { position: relative; height: 36px; border-radius: 4px; overflow: hidden; background: linear-gradient(90deg, var(--good-wash) 0 var(--z1), var(--mid-wash) var(--z1) var(--z2), var(--low-wash) var(--z2) 100%); }
+.ttfb-track .zone { position: absolute; top: 2px; font-size: .68rem; line-height: 1.2; color: var(--muted); white-space: nowrap; padding-left: 5px; }
+.ttfb-track .tick { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(14, 33, 30, .22); }
+.ttfb-track .bar { position: absolute; left: 0; bottom: 6px; height: 9px; width: var(--v); min-width: 3px; background: var(--c); border-radius: 0 4px 4px 0; }
+.ttfb-val { font: 600 .95rem/1.25 var(--mono); text-align: right; white-space: nowrap; color: var(--ci); }
+.ttfb-val small { display: block; font: 400 .74rem/1.35 var(--sans); color: var(--muted); }
+.samples { font: 400 .8rem/1.5 var(--mono); color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .82rem; color: var(--ink-soft); margin: 0 0 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 640px) {
+  .ttfb-row { grid-template-columns: 1fr auto; }
+  .ttfb-track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Tabel umum (Lighthouse, profil) */
+.data { width: 100%; border-collapse: collapse; min-width: 680px; }
+.data th, .data td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+.data thead th { font-size: .82rem; color: var(--ink-soft); font-weight: 600; border-bottom-color: var(--line-strong); white-space: nowrap; }
+.data th:first-child, .data td:first-child { text-align: left; }
+.data td.num { font: 600 .95rem/1.5 var(--mono); white-space: nowrap; color: var(--ci, inherit); }
+.data td.txt { color: var(--ink-soft); font-size: .9rem; }
+.data tr.sub td { border-bottom: 1px solid var(--line-strong); }
+.lh-issues { margin: 4px 0 0; padding-left: 18px; font-size: .86rem; color: var(--ink-soft); }
+.note { font-size: .88rem; color: var(--ink-soft); max-width: 74ch; }
+.empty { padding: 14px 16px; border-radius: 6px; background: var(--mid-wash); color: var(--mid); font-size: .92rem; }
+
+/* Metodologi */
+.method { display: grid; gap: 0; max-width: 820px; }
+.method .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.method .row b { font-weight: 650; }
+.method .row span { color: var(--ink-soft); font-size: .92rem; grid-column: 1; }
+.method .row em { font: 600 .9rem/1.6 var(--mono); font-style: normal; color: var(--muted); grid-row: 1; grid-column: 2; }
+.method ul { margin: 16px 0 0; padding-left: 20px; color: var(--ink-soft); font-size: .92rem; max-width: 74ch; }
+.method li { margin-bottom: 6px; }
+
+.foot { margin-top: 58px; padding-top: 15px; border-top: 1px solid var(--line-strong); color: var(--muted); font-size: .82rem; display: flex; flex-wrap: wrap; gap: 4px 22px; justify-content: space-between; }
+@media (max-width: 560px) {
+  .wrap { padding: 20px 16px 56px; }
+  .hero { padding-top: 32px; }
+}
+@media print {
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  details.site-det { break-inside: avoid; }
+  details.site-det > summary::before { display: none; }
+  .meter i { animation: none !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <span><strong>seo-geo-audit</strong> · search visibility audit report</span>
+  <span class="lang"><a href="index.html" hreflang="id" lang="id" onclick="try{localStorage.setItem('sga-lang','id')}catch(e){}">ID</a><a href="index.en.html" hreflang="en" lang="en" aria-current='true' onclick="try{localStorage.setItem('sga-lang','en')}catch(e){}">EN</a></span>
+  <span>Saturday, 19 December 2026 · 21:52 WIB</span>
+</header>
+<section class="hero">
+  <h1>Audit for desiccanto.shop</h1>
+  <p class="dek">Standalone audit of desiccanto.shop across seven measures: Lighthouse, TTFB, on-page SEO, structured data, AEO, GEO, and AIO. Add competitors in <code>targets.json</code> to compare.</p>
+  
+</section>
+
+<section class="section" id="peringkat">
+  <h2>Overall ranking</h2>
+  <p class="lead">The total is the weighted average of seven categories (see <a href="#metodologi">how scoring works</a>): Lighthouse 20%, TTFB 15%, on-page SEO 15%, structured data 10%, AEO 10%, GEO 15%, AIO 15%.</p>
+  <ol class="board">
+  <li class="mid primary">
+    <span class="rank">1</span>
+    <div class="who">
+      <span class="name">desiccanto.shop</span>
+      <a class="url" href="https://desiccanto.shop/" rel="noopener nofollow">desiccanto.shop</a>
+    </div>
+    <span class="meter"><i style="--v:66%;--i:0"></i></span>
+    <span class="big">66<small>/100</small></span>
+    <span class="verdict">Fair</span>
+  </li>
+  </ol>
+</section>
+
+<section class="section" id="kategori">
+  <h2>Scores by category</h2>
+  <p class="lead">The cobalt cell with a small dot marks the best value in that category. A dash “–” means data is unavailable (e.g. Lighthouse failed or the site blocked measurement).</p>
+  <div class="tablewrap">
+    <table class="matrix">
+      <thead><tr><th scope="col">Kategori</th><th scope="col">desiccanto.shop</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Lighthouse<small>weight 20%</small></th><td class="mid best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">73</span><span class="b" aria-hidden="true"><i style="--v:73%"></i></span></div></td></tr>
+      <tr><th scope="row">TTFB<small>weight 15%</small></th><td class="good best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">84</span><span class="b" aria-hidden="true"><i style="--v:84%"></i></span></div></td></tr>
+      <tr><th scope="row">On-page SEO<small>weight 15%</small></th><td class="good best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">80</span><span class="b" aria-hidden="true"><i style="--v:80%"></i></span></div></td></tr>
+      <tr><th scope="row">Structured data<small>weight 10%</small></th><td class="low best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">37</span><span class="b" aria-hidden="true"><i style="--v:37%"></i></span></div></td></tr>
+      <tr><th scope="row">AEO<small>weight 10%</small></th><td class="low best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">32</span><span class="b" aria-hidden="true"><i style="--v:32%"></i></span></div></td></tr>
+      <tr><th scope="row">GEO<small>weight 15%</small></th><td class="mid best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">66</span><span class="b" aria-hidden="true"><i style="--v:66%"></i></span></div></td></tr>
+      <tr><th scope="row">AIO<small>weight 15%</small></th><td class="mid best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">65</span><span class="b" aria-hidden="true"><i style="--v:65%"></i></span></div></td></tr>
+      <tr class="total"><th scope="row">Overall score</th><td class="mid best"><div class="cell"><span class="n">66</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="peluang">
+  <h2>What to fix</h2>
+  <p class="lead"><strong>desiccanto.shop</strong> ranks 1 of 1 with an overall score of 66 (fair). Ordered by the points that can be recovered in each category.</p>
+  <ol class="opps">
+    <li>
+      <span class="t">Blok FAQ (schema FAQPage / &lt;details&gt; / kelas faq) <span class="cat">· AEO</span></span>
+      <span class="pts">+15 pts</span>
+      <span class="d">tidak ditemukan di beranda</span>
+      
+    </li>
+    <li>
+      <span class="t">Heading berbentuk pertanyaan (H2/H3) <span class="cat">· AEO</span></span>
+      <span class="pts">+15 pts</span>
+      <span class="d">0 heading pertanyaan</span>
+      
+    </li>
+    <li>
+      <span class="t">Jawaban ringkas (15–90 kata) tepat setelah pertanyaan <span class="cat">· AEO</span></span>
+      <span class="pts">+15 pts</span>
+      <span class="d">tidak ada heading pertanyaan</span>
+      
+    </li>
+    <li>
+      <span class="t">Performance <span class="cat">· Lighthouse</span></span>
+      <span class="pts">+14 pts</span>
+      <span class="d">skor 52</span>
+      
+    </li>
+    <li>
+      <span class="t">Organization / LocalBusiness <span class="cat">· Structured data</span></span>
+      <span class="pts">+12 pts</span>
+      <span class="d">tidak ada — mesin pencari sulit mengenali entitas bisnis</span>
+      
+    </li>
+    <li>
+      <span class="t">BreadcrumbList <span class="cat">· Structured data</span></span>
+      <span class="pts">+10 pts</span>
+      <span class="d">tidak ada</span>
+      
+    </li>
+    <li>
+      <span class="t">Core Web Vitals lab (LCP ≤ 2,5 dtk · CLS ≤ 0,1 · TBT ≤ 200 ms) <span class="cat">· Lighthouse</span></span>
+      <span class="pts">+10 pts</span>
+      <span class="d">LCP 4.5 dtk · CLS 0.00 · TBT 1088 ms</span>
+      
+    </li>
+    <li>
+      <span class="t">Konten tersedia dalam markdown <span class="cat">· AIO</span></span>
+      <span class="pts">+10 pts</span>
+      <span class="d">tidak ada</span>
+      
+    </li>
+    <li>
+      <span class="t">Langkah-langkah (HowTo / daftar bernomor) <span class="cat">· AEO</span></span>
+      <span class="pts">+10 pts</span>
+      <span class="d">tidak ada</span>
+      
+    </li>
+    <li>
+      <span class="t">Schema kaya (≥ 3 tipe berbeda) <span class="cat">· AIO</span></span>
+      <span class="pts">+9 pts</span>
+      <span class="d">1 tipe: WebSite</span>
+      
+    </li>
+    <li>
+      <span class="t">Kedalaman konten <span class="cat">· On-page SEO</span></span>
+      <span class="pts">+8 pts</span>
+      <span class="d">411 kata di konten utama</span>
+      
+    </li>
+    <li>
+      <span class="t">Kesegaran konten (diperbarui ≤ 1 tahun) <span class="cat">· GEO</span></span>
+      <span class="pts">+8 pts</span>
+      <span class="d">tidak ada tanggal modified</span>
+      
+    </li>
+  </ol>
+</section>
+
+<section class="section" id="ttfb">
+  <h2>Response speed (TTFB)</h2>
+  <p class="lead">Bars show the median TTFB of 4 spaced requests 1.2 seconds apart. Zone limits follow common guidance: ≤ 0.8 s good, 0.8–1.8 s watch, above 1.8 s needs work.</p>
+  <div class="legend" aria-hidden="true">
+    <span><i style="background:var(--good-wash)"></i>good (≤ 0.8 s)</span>
+    <span><i style="background:var(--mid-wash)"></i>watch (0.8–1.8 s)</span>
+    <span><i style="background:var(--low-wash)"></i>needs work (&gt; 1.8 s)</span>
+    <span><i style="background:var(--good)"></i>site median</span>
+  </div>
+  
+  <div class="ttfb-row good">
+    <div class="who3">desiccanto.shop<small>desiccanto.shop</small></div>
+    <div class="ttfb-track" role="img" aria-label="median TTFB 323 milliseconds for desiccanto.shop">
+      <span class="zone" style="left:0">good</span>
+      <span class="zone" style="left:40.0%">watch</span>
+      <span class="zone" style="left:90.0%">needs work</span>
+      <span class="tick" style="left:40.0%"></span>
+      <span class="tick" style="left:90.0%"></span>
+      <span class="bar" style="--v:16.2%"></span>
+    </div>
+    <div class="ttfb-val">323 ms<small>samples: 493 · 404 · 235 · 242 ms</small></div>
+  </div>
+  <p class="note" style="margin-top:14px">Cache info comes from the last response headers: desiccanto.shop: hcdn-cache-status=HIT · age=3 · server=hcdn.</p>
+</section>
+
+<section class="section" id="lighthouse">
+  <h2>Lighthouse (mobile)</h2>
+  <p class="lead">Four Lighthouse category scores and three lab Core Web Vitals metrics. The LCP, CLS, and TBT columns come straight from the Lighthouse report.</p>
+  <div class="tablewrap">
+    <table class="data">
+      <thead><tr><th scope="col">Site</th><th scope="col">Performance</th><th scope="col">SEO</th><th scope="col">Accessibility</th><th scope="col">Best Practices</th><th scope="col">LCP</th><th scope="col">CLS</th><th scope="col">TBT</th></tr></thead>
+      <tbody><tr><th scope="row">desiccanto.shop<small style="display:block;font-weight:400;color:var(--muted)">desiccanto.shop</small></th><td class="num low">52</td><td class="num good">92</td><td class="num good">98</td><td class="num good">96</td><td class="num">4.5 s</td><td class="num">0</td><td class="num">1,090 ms</td></tr></tbody>
+    </table>
+  </div>
+  
+  <details class="site-det">
+    <summary><span class="who2">desiccanto.shop</span><span class="sum-score low">Perf 52</span></summary>
+    <ul class="lh-issues"><li>Avoid multiple page redirects — <span>Est savings of 890 ms</span> (save ≈894 ms)</li><li>Avoid serving legacy JavaScript to modern browsers — <span>Est savings of 9 KiB</span></li><li>Eliminate render-blocking resources — <span>Est savings of 0 ms</span></li><li>Reduce unused CSS — <span>Est savings of 40 KiB</span></li><li>Reduce unused JavaScript — <span>Est savings of 587 KiB</span></li></ul>
+  </details>
+</section>
+
+<section class="section" id="profil">
+  <h2>Profile of the audited page</h2>
+  <p class="lead">Summary of the homepage content and the supporting files machines read. Text is taken from raw HTML (no JavaScript) — the same view a crawler gets.</p>
+  <div class="tablewrap">
+    <table class="data" style="min-width:820px">
+      <thead><tr><th scope="col">Site</th><th scope="col" style="text-align:left">Title &amp; meta description</th><th scope="col">Content</th><th scope="col">llms.txt</th><th scope="col">llms-full.txt</th><th scope="col">Sitemap</th><th scope="col">AI bots allowed</th></tr></thead>
+      <tbody>
+      <tr>
+        <th scope="row">desiccanto.shop
+          <small style="display:block;font-weight:400;color:var(--muted)">HTTP 200 · 277 KB · hcdn-cache-status=HIT · age=3 · server=hcdn</small></th>
+        <td class="txt"><b>Desiccant &amp; Silica Gel Murah tapi Berkualitas Tinggi | DESICCANTO</b><br>Kami menyediakan desiccant dan silica gel berkualitas tinggi untuk menjaga barang-barang Anda tetap kering dan aman. Dengan pengalaman bertahun-tahun, kami memahami pentingnya menjaga kualitas produk Anda dengan bahan pe</td>
+        <td class="num">417<br><small>words</small></td>
+        <td class="num">7,6 KB</td>
+        <td class="num">none</td>
+        <td class="num">42 URL</td>
+        <td class="num good">8/8</td>
+      </tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="detail">
+  <h2>Check details</h2>
+  <p class="lead">Open a site name to see every check: status, weight within the category, and the measured figures. “Partial” means some criteria are met (for example a meta description exists but its length is outside the ideal range).</p>
+  
+<article class="cat" id="detail-lighthouse">
+  <h3>Lighthouse <span class="w">weight 20%</span></h3>
+  <p>Lighthouse mobile scores: Performance, SEO, Accessibility, Best Practices, plus lab Core Web Vitals (LCP, CLS, TBT).</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">desiccanto.shop</span><span class="sum-score mid">73 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">Performance</td><td class="wt">30</td><td class="dt">skor 52</td></tr><tr><td class="st mid">Partial</td><td class="lbl">SEO (Lighthouse)</td><td class="wt">25</td><td class="dt">skor 92</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Accessibility</td><td class="wt">15</td><td class="dt">skor 98</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Best Practices</td><td class="wt">15</td><td class="dt">skor 96</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Core Web Vitals lab (LCP ≤ 2,5 dtk · CLS ≤ 0,1 · TBT ≤ 200 ms)</td><td class="wt">15</td><td class="dt">LCP 4.5 dtk · CLS 0.00 · TBT 1088 ms</td></tr></tbody>
+</table>
+  </details>
+</article>
+<article class="cat" id="detail-ttfb">
+  <h3>TTFB <span class="w">weight 15%</span></h3>
+  <p>Time to first byte (median of 4 spaced requests). Good target ≤ 800 ms; poor &gt; 1,800 ms.</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">desiccanto.shop</span><span class="sum-score good">84 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">TTFB median</td><td class="wt">70</td><td class="dt">323 ms (skor 92) — target baik ≤ 800 ms · hcdn-cache-status=HIT · age=3 · server=hcdn</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Konsistensi antar-permintaan</td><td class="wt">20</td><td class="dt">min 235 ms · maks 493 ms · selisih 258 ms</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Permintaan pertama (cache dingin)</td><td class="wt">10</td><td class="dt">493 ms</td></tr></tbody>
+</table>
+  </details>
+</article>
+<article class="cat" id="detail-seo">
+  <h3>On-page SEO <span class="w">weight 15%</span></h3>
+  <p>Title, meta description, canonical, headings, content depth, image alt text, Open Graph, internal links.</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">desiccanto.shop</span><span class="sum-score good">80 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">Judul halaman (title)</td><td class="wt">10</td><td class="dt">65 karakter</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Meta description</td><td class="wt">10</td><td class="dt">250 karakter — ideal 70–165 karakter</td></tr><tr><td class="st good">Pass</td><td class="lbl">Canonical menunjuk ke URL ini</td><td class="wt">8</td><td class="dt">https://www.desiccanto.shop/</td></tr><tr><td class="st good">Pass</td><td class="lbl">Halaman boleh diindeks</td><td class="wt">5</td><td class="dt">tidak ada meta robots (boleh diindeks)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tepat satu H1</td><td class="wt">8</td><td class="dt">H1: “DESICCANTO SHOP”</td></tr><tr><td class="st low">Fail</td><td class="lbl">Struktur subjudul (H2)</td><td class="wt">5</td><td class="dt">0 H2</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Urutan heading tanpa lompatan</td><td class="wt">4</td><td class="dt">4 lompatan level (mis. H2 langsung ke H4)</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Kedalaman konten</td><td class="wt">15</td><td class="dt">411 kata di konten utama</td></tr><tr><td class="st good">Pass</td><td class="lbl">Atribut bahasa (&lt;html lang&gt;)</td><td class="wt">4</td><td class="dt">lang=id</td></tr><tr><td class="st good">Pass</td><td class="lbl">Meta viewport responsif</td><td class="wt">4</td><td class="dt">width=device-width, initial-scale=1.0</td></tr><tr><td class="st good">Pass</td><td class="lbl">Gambar punya atribut alt</td><td class="wt">8</td><td class="dt">18/18 gambar ber-alt</td></tr><tr><td class="st good">Pass</td><td class="lbl">Open Graph lengkap</td><td class="wt">7</td><td class="dt">4/4 tag</td></tr><tr><td class="st good">Pass</td><td class="lbl">Twitter/X card</td><td class="wt">4</td><td class="dt">summary_large_image</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tautan internal</td><td class="wt">5</td><td class="dt">28 tautan internal</td></tr><tr><td class="st good">Pass</td><td class="lbl">URL bersih &amp; mudah dibaca</td><td class="wt">3</td><td class="dt">tanpa query, huruf kecil, tanpa garis bawah</td></tr></tbody>
+</table>
+  </details>
+</article>
+<article class="cat" id="detail-schema">
+  <h3>Structured data <span class="w">weight 10%</span></h3>
+  <p>Valid, complete JSON-LD: Organization, WebSite, BreadcrumbList, WebPage, FAQ/HowTo, sameAs, dates.</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">desiccanto.shop</span><span class="sum-score low">37 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">JSON-LD ada di halaman</td><td class="wt">10</td><td class="dt">1 blok &lt;script type=application/ld+json&gt;</td></tr><tr><td class="st good">Pass</td><td class="lbl">Semua blok JSON-LD valid</td><td class="wt">10</td><td class="dt">1/1 blok valid</td></tr><tr><td class="st low">Fail</td><td class="lbl">Organization / LocalBusiness</td><td class="wt">12</td><td class="dt">tidak ada — mesin pencari sulit mengenali entitas bisnis</td></tr><tr><td class="st good">Pass</td><td class="lbl">WebSite</td><td class="wt">8</td><td class="dt">ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">BreadcrumbList</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">WebPage / CollectionPage</td><td class="wt">8</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">FAQPage / HowTo (tanya-jawab)</td><td class="wt">6</td><td class="dt">tidak ada di beranda</td></tr><tr><td class="st low">Fail</td><td class="lbl">@id dipakai untuk node utama</td><td class="wt">6</td><td class="dt">0/1 node punya @id</td></tr><tr><td class="st low">Fail</td><td class="lbl">Organization lengkap (name, url, logo, sameAs)</td><td class="wt">8</td><td class="dt">tidak ada Organization</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tidak ada tipe ganda di blok terpisah</td><td class="wt">6</td><td class="dt">tidak ada duplikat</td></tr><tr><td class="st low">Fail</td><td class="lbl">Microdata / RDFa</td><td class="wt">3</td><td class="dt">tidak dipakai (cukup JSON-LD bila lengkap)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Jumlah blok wajar (1–6)</td><td class="wt">3</td><td class="dt">1 blok</td></tr><tr><td class="st low">Fail</td><td class="lbl">sameAs (profil sosial / entitas)</td><td class="wt">5</td><td class="dt">tidak ada sameAs</td></tr><tr><td class="st low">Fail</td><td class="lbl">Tanggal modified / published di schema</td><td class="wt">5</td><td class="dt">tidak ada tanggal</td></tr></tbody>
+</table>
+  </details>
+</article>
+<article class="cat" id="detail-aeo">
+  <h3>AEO <span class="w">weight 10%</span></h3>
+  <p>Answer Engine Optimization: ready to be quoted as a direct answer (FAQ, question headings, concise answers, lists, tables).</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">desiccanto.shop</span><span class="sum-score low">32 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st low">Fail</td><td class="lbl">Blok FAQ (schema FAQPage / &lt;details&gt; / kelas faq)</td><td class="wt">15</td><td class="dt">tidak ditemukan di beranda</td></tr><tr><td class="st low">Fail</td><td class="lbl">Heading berbentuk pertanyaan (H2/H3)</td><td class="wt">15</td><td class="dt">0 heading pertanyaan</td></tr><tr><td class="st low">Fail</td><td class="lbl">Jawaban ringkas (15–90 kata) tepat setelah pertanyaan</td><td class="wt">15</td><td class="dt">tidak ada heading pertanyaan</td></tr><tr><td class="st good">Pass</td><td class="lbl">Daftar poin (bullet / bernomor)</td><td class="wt">8</td><td class="dt">5 daftar</td></tr><tr><td class="st low">Fail</td><td class="lbl">Tabel perbandingan / data</td><td class="wt">8</td><td class="dt">0 tabel</td></tr><tr><td class="st low">Fail</td><td class="lbl">Langkah-langkah (HowTo / daftar bernomor)</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st good">Pass</td><td class="lbl">Paragraf ringkas (≤ 80 kata)</td><td class="wt">8</td><td class="dt">7/7 paragraf ringkas</td></tr><tr><td class="st good">Pass</td><td class="lbl">Pembuka setelah H1 siap jadi cuplikan (30–80 kata)</td><td class="wt">8</td><td class="dt">paragraf pembuka 33 kata</td></tr><tr><td class="st good">Pass</td><td class="lbl">Kalimat definisi (“X adalah …”)</td><td class="wt">8</td><td class="dt">4 kalimat definisi</td></tr><tr><td class="st low">Fail</td><td class="lbl">Penanda speakable</td><td class="wt">5</td><td class="dt">tidak ada (opsional)</td></tr></tbody>
+</table>
+  </details>
+</article>
+<article class="cat" id="detail-geo">
+  <h3>GEO <span class="w">weight 15%</span></h3>
+  <p>Generative Engine Optimization: AI bot access in robots.txt, llms.txt, sources/citations, freshness, entities, data, markdown negotiation.</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">desiccanto.shop</span><span class="sum-score mid">66 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">Bot AI diizinkan di robots.txt</td><td class="wt">20</td><td class="dt">8/8 bot diizinkan</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tanpa meta noai / noimageai</td><td class="wt">5</td><td class="dt">tidak ada pemblokiran AI</td></tr><tr><td class="st good">Pass</td><td class="lbl">/llms.txt (peta konten untuk LLM)</td><td class="wt">15</td><td class="dt">HTTP 200 · 7757 B</td></tr><tr><td class="st low">Fail</td><td class="lbl">/llms-full.txt (isi lengkap untuk LLM)</td><td class="wt">5</td><td class="dt">HTTP 404 (tidak ada)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Sitemap terbaca</td><td class="wt">5</td><td class="dt">42 URL (0 sub-sitemap)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Rujukan / tautan keluar (sumber, standar, data)</td><td class="wt">8</td><td class="dt">3 tautan keluar non-sosial (mis. shopee.co.id)</td></tr><tr><td class="st low">Fail</td><td class="lbl">Kesegaran konten (diperbarui ≤ 1 tahun)</td><td class="wt">8</td><td class="dt">tidak ada tanggal modified</td></tr><tr><td class="st low">Fail</td><td class="lbl">Penulis / identitas entitas jelas</td><td class="wt">8</td><td class="dt">tidak ada penulis / sameAs</td></tr><tr><td class="st low">Fail</td><td class="lbl">Angka, satuan, data konkret</td><td class="wt">6</td><td class="dt">0 data numerik</td></tr><tr><td class="st good">Pass</td><td class="lbl">Nilai unik: tabel / kalkulator / interaksi</td><td class="wt">5</td><td class="dt">ada form / input interaktif</td></tr><tr><td class="st good">Pass</td><td class="lbl">Nama entitas konsisten (schema &amp; title)</td><td class="wt">5</td><td class="dt">nama entitas “DESICCANTO” ada di title</td></tr><tr><td class="st low">Fail</td><td class="lbl">Negosiasi konten markdown untuk LLM</td><td class="wt">5</td><td class="dt">tidak ada negosiasi markdown</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Konten terbaca tanpa JavaScript</td><td class="wt">5</td><td class="dt">411 kata di HTML mentah</td></tr></tbody>
+</table>
+  </details>
+</article>
+<article class="cat" id="detail-aio">
+  <h3>AIO <span class="w">weight 15%</span></h3>
+  <p>AI Optimization: machine readability — rich schema, semantic HTML, llms.txt, sitemap, feeds, content without JS.</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">desiccanto.shop</span><span class="sum-score mid">65 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">Schema kaya (≥ 3 tipe berbeda)</td><td class="wt">15</td><td class="dt">1 tipe: WebSite</td></tr><tr><td class="st mid">Partial</td><td class="lbl">HTML semantik (header, nav, main, footer/article)</td><td class="wt">10</td><td class="dt">3/5: header, nav, main</td></tr><tr><td class="st mid">Partial</td><td class="lbl">llms.txt + llms-full.txt</td><td class="wt">15</td><td class="dt">hanya llms.txt</td></tr><tr><td class="st low">Fail</td><td class="lbl">Konten tersedia dalam markdown</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st good">Pass</td><td class="lbl">Sitemap XML valid (≥ 5 URL)</td><td class="wt">10</td><td class="dt">42 URL</td></tr><tr><td class="st good">Pass</td><td class="lbl">robots.txt: bot AI diizinkan + sitemap disebut</td><td class="wt">10</td><td class="dt">bot AI 100% · sitemap disebut</td></tr><tr><td class="st good">Pass</td><td class="lbl">Open Graph lengkap</td><td class="wt">5</td><td class="dt">4/4 tag</td></tr><tr><td class="st low">Fail</td><td class="lbl">Feed RSS / Atom / JSON</td><td class="wt">5</td><td class="dt">tidak ada &lt;link rel=alternate&gt; feed</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Konten utama ada di HTML (tanpa JS)</td><td class="wt">10</td><td class="dt">411 kata</td></tr><tr><td class="st good">Pass</td><td class="lbl">HTTPS + kompresi respons</td><td class="wt">5</td><td class="dt">HTTPS · gzip</td></tr><tr><td class="st good">Pass</td><td class="lbl">Canonical + robots.txt + sitemap konsisten ada</td><td class="wt">5</td><td class="dt">canonical ✓ · robots ✓ · sitemap ✓</td></tr></tbody>
+</table>
+  </details>
+</article>
+</section>
+
+<section class="section" id="metodologi">
+  <h2>How scoring works</h2>
+  <p class="lead">Each category holds weighted checks that add up to a 0–100 score. The overall score is the weighted average of the categories with data; if Lighthouse did not run for a site, its weight is shared across the other categories and its column is marked “–”.</p>
+  <div class="method">
+    <div class="row"><b>Lighthouse</b><em>20%</em><span>Lighthouse mobile scores: Performance, SEO, Accessibility, Best Practices, plus lab Core Web Vitals (LCP, CLS, TBT).</span></div><div class="row"><b>TTFB</b><em>15%</em><span>Time to first byte (median of 4 spaced requests). Good target ≤ 800 ms; poor &gt; 1,800 ms.</span></div><div class="row"><b>On-page SEO</b><em>15%</em><span>Title, meta description, canonical, headings, content depth, image alt text, Open Graph, internal links.</span></div><div class="row"><b>Structured data</b><em>10%</em><span>Valid, complete JSON-LD: Organization, WebSite, BreadcrumbList, WebPage, FAQ/HowTo, sameAs, dates.</span></div><div class="row"><b>AEO</b><em>10%</em><span>Answer Engine Optimization: ready to be quoted as a direct answer (FAQ, question headings, concise answers, lists, tables).</span></div><div class="row"><b>GEO</b><em>15%</em><span>Generative Engine Optimization: AI bot access in robots.txt, llms.txt, sources/citations, freshness, entities, data, markdown negotiation.</span></div><div class="row"><b>AIO</b><em>15%</em><span>AI Optimization: machine readability — rich schema, semantic HTML, llms.txt, sitemap, feeds, content without JS.</span></div>
+  </div>
+  <ul>
+    <li><b>Scope:</b> each site's homepage only (one URL per site). Product or article pages are not crawled.</li>
+    <li><b>Measurement:</b> Mobile Lighthouse (Lighthouse 12.8.2). TTFB is measured from the GitHub Actions runner's location; location can affect absolute numbers, so compare sites consistently within the same report.</li>
+    <li><b>Content:</b> HTML is fetched without executing JavaScript. GEO/AEO/AIO scores are rule-based heuristics — not official Google or OpenAI tools.</li>
+    <li><b>Unreachable sites:</b> if a site blocks the runner (403/429), it is marked “unreachable” and left unranked. Try again on the next run.</li>
+    <li><b>Crawl etiquette:</b> public GET requests only (fewer than 12 per site), sequential, with pauses; no logins and no form submissions.</li>
+  </ul>
+</section>
+<footer class="foot">
+  <span>Generated automatically by <strong>seo-geo-audit</strong> · 2026-12-19T14:52:47+00:00</span>
+  <span>The full interactive report lives in the <code>report/</code> folder and the GitHub Actions artifact.</span>
+</footer>
+</div>
+</body>
+</html>
