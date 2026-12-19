@@ -1,6 +1,6 @@
 # seo-geo-audit
 
-Audit **SEO modern, GEO, AEO, AIO, Lighthouse, dan TTFB** untuk satu situs utama + maksimal **3 kompetitor**, berjalan otomatis di GitHub Actions dan menghasilkan satu halaman laporan HTML yang bisa dibuka lewat GitHub Pages.
+Audit **SEO modern, GEO, AEO, AIO, Lighthouse, dan TTFB** untuk satu situs utama + maksimal **4 kompetitor**, berjalan otomatis di GitHub Actions dan menghasilkan satu halaman laporan HTML yang bisa dibuka lewat GitHub Pages.
 
 - Tanpa API key, tanpa secret, tanpa database.
 - Engine Python hanya memakai pustaka standar (tanpa `pip install`); Lighthouse memakai Node.
@@ -32,14 +32,15 @@ Skor total = rata-rata tertimbang kategori yang datanya tersedia. Setiap butir p
      "competitors": [
        { "name": "Kompetitor A", "url": "https://kompetitor-a.co.id/" },
        { "name": "Kompetitor B", "url": "https://kompetitor-b.co.id/" },
-       { "name": "Kompetitor C", "url": "https://kompetitor-c.co.id/" }
+       { "name": "Kompetitor C", "url": "https://kompetitor-c.co.id/" },
+       { "name": "Kompetitor D", "url": "https://kompetitor-d.co.id/" }
      ]
    }
    ```
 
-   Maksimal 3 kompetitor (lebih dari itu ditolak). Nama bebas; bila `name` tidak diisi, dipakai nama host.
+   Maksimal 4 kompetitor (lebih dari itu ditolak). Nama bebas; bila `name` tidak diisi, dipakai nama host.
 3. Di repo → **Settings → Pages** → *Build and deployment* → *Deploy from a branch* → branch `main`, folder `/docs` → Save.
-4. Tab **Actions** → **SEO GEO Audit (4 situs)** → **Run workflow**.
+4. Tab **Actions** → **SEO GEO Audit (5 situs)** → **Run workflow**.
 5. Setelah selesai (± 4–8 menit):
    - Laporan interaktif: `https://<username>.github.io/<repo>/` (folder `docs/index.html` diperbarui otomatis).
    - Ringkasan tabel: tab **Summary** run + file `docs/summary.md`.
@@ -71,7 +72,7 @@ python3 -m unittest discover -s tests -v
 ```
 audit.py                         orkestrator: target → data → skor → laporan
 lh_run.mjs                       Lighthouse mobile via Node (tulis out/lighthouse/<slug>.json)
-targets.json                     1 situs utama + maks 3 kompetitor
+targets.json                     1 situs utama + maks 4 kompetitor
 seo_audit/
   http.py                        klien HTTP (TTFB, redirect, gzip/deflate)
   dom.py                         parser HTML -> pohon Node
