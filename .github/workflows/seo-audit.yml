@@ -1,0 +1,76 @@
+name: SEO GEO Audit (4 situs)
+
+# Harian 02:00 UTC = 09:00 WIB, atau jalankan manual dari tab Actions → Run workflow.
+# Tidak butuh secret apa pun. Laporan HTML dipublikasikan ke docs/ (GitHub Pages)
+# dan diunggah sebagai artifact.
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-geo-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Tes cepat (server fixture lokal, tanpa internet)
+        run: python3 -m unittest discover -s tests
+
+      - name: Pasang Lighthouse
+        run: npm install --no-audit --no-fund
+
+      - name: Lighthouse mobile untuk tiap situs
+        run: node lh_run.mjs --targets targets.json --out out/lighthouse
+
+      - name: Audit konten, TTFB, dan susun laporan
+        run: python3 audit.py --targets targets.json --lighthouse out/lighthouse --out report
+
+      - name: Unggah artifact laporan
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit-report
+          path: |
+            report/index.html
+            report/data.json
+            report/summary.md
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Publikasikan ke docs/ (GitHub Pages)
+        if: always()
+        run: |
+          mkdir -p docs
+          if [ -f report/index.html ]; then cp report/index.html docs/index.html; fi
+          if [ -f report/summary.md ]; then cp report/summary.md docs/summary.md; fi
+          if [ -f report/data.json ]; then cp report/data.json docs/data.json; fi
+          git add docs
+          if git diff --cached --quiet; then
+            echo "docs/ tidak berubah."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: perbarui laporan audit ($(date -u +%Y-%m-%d))"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push
