@@ -196,6 +196,27 @@ class EndToEndTests(unittest.TestCase):
         self.assertIn("Lighthouse", html)
         self.assertNotIn("None</", html)
         self.assertNotIn(">None<", html)
+        # versi Inggris + tombol bahasa
+        report["meta"]["title_en"] = "Scoreboard for test"
+        en = report_html.render(report, lang="en", switch=True)
+        self.assertIn('<html lang="en">', en)
+        self.assertIn("Scoreboard for test", en)
+        self.assertIn("(ours)", en)
+        self.assertNotIn("(kita)", en)
+        self.assertIn("sga-lang", en)
+        self.assertIn("index.en.html", en)
+        for txt in ("Good", "Fair", "Needs work", "Overall ranking", "How scoring works", "What to fix"):
+            if txt in ("Good", "Fair", "Needs work"):
+                report["sites"][0]["overall"] = 50
+                en2 = report_html.render(report, lang="en", switch=True)
+                self.assertTrue(any(w in en2 for w in ("Good", "Fair", "Needs work")), txt)
+            else:
+                self.assertIn(txt, en)
+        en_md = report_md.render(report, lang="en")
+        self.assertIn("Scoreboard for test", en_md)
+        self.assertIn("(ours)", en_md)
+        self.assertIn("Needs work", en_md)
+        self.assertIn("Biggest opportunities", en_md)
 
 
 if __name__ == "__main__":
