@@ -3,5 +3,10 @@
     "name": "silicagel.id",
     "url": "https://silicagel.id/"
   },
-  "competitors": []
+  "competitors": [
+    { "name": "Silicagel Indonesia", "url": "https://silicagelindonesia.com/" },
+    { "name": "CV Ady Water (Indotrading)", "url": "https://cvadywater.web.indotrading.com/" },
+    { "name": "Silicagel.co.id", "url": "https://silicagel.co.id/" },
+    { "name": "Lakban.co.id", "url": "https://lakban.co.id/" }
+  ]
 }
