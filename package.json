@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Audit SEO, GEO, AEO, AIO, Lighthouse dan TTFB untuk 1 situs + maksimal 3 kompetitor.",
+  "description": "Audit SEO, GEO, AEO, AIO, Lighthouse dan TTFB untuk 1 situs + maksimal 4 kompetitor.",
   "scripts": {
     "lighthouse": "node lh_run.mjs --targets targets.json --out out/lighthouse",
     "audit": "python3 audit.py --targets targets.json --lighthouse out/lighthouse --out report",
