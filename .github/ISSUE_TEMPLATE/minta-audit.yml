@@ -1,0 +1,35 @@
+name: Minta audit website
+description: Minta audit SEO, GEO, AEO, AIO, Lighthouse & TTFB untuk website Anda. Gratis, dibatasi 1× per akun GitHub.
+title: "Minta audit website"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Isi URL halaman utama website Anda, centang konfirmasi, lalu klik **Create**.
+
+        Setelah dikirim, robot akan mengaudit situs Anda (Lighthouse mobile, TTFB, SEO on-page, structured data, AEO, GEO, AIO) selama ± 1–3 menit, membalas tautan laporannya di issue ini, lalu menutup issue. Satu akun GitHub hanya bisa memakai **satu kali**.
+
+        Jangan mengisi data pribadi, kata sandi, atau tautan yang butuh login.
+  - type: input
+    id: url
+    attributes:
+      label: URL website
+      description: Alamat halaman utama (http atau https). Contoh https://contoh.com/
+      placeholder: https://contoh.com/
+    validations:
+      required: true
+  - type: checkboxes
+    id: konfirmasi
+    attributes:
+      label: Konfirmasi
+      options:
+        - label: Website ini milik saya atau saya punya izin untuk mengauditnya, dan saya paham permintaan ini dibatasi satu kali per akun GitHub.
+          required: true
+  - type: textarea
+    id: catatan
+    attributes:
+      label: Catatan (opsional)
+      description: Konteks tambahan, misalnya halaman atau kata kunci yang ingin diperhatikan. Tidak wajib.
+      placeholder: Tidak wajib.
+    validations:
+      required: false
