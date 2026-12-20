@@ -118,41 +118,96 @@ def _looks_like_sitemap(text: str) -> bool:
     return "<urlset" in head or "<sitemapindex" in head
 
 
+def _is_html(resp) -> bool:
+    """True bila respons adalah dokumen HTML (2xx, ada isi, content-type HTML atau isi diawali tag)."""
+    if not resp or not resp.ok or not resp.body:
+        return False
+    ctype = (resp.headers.get("content-type") or "").lower()
+    if "html" in ctype:
+        return True
+    if ctype:
+        return False
+    return resp.text.lstrip()[:200].lower().startswith(("<!doctype", "<html"))
+
+
+def _cache_buster(url: str) -> str:
+    """URL yang sama dengan satu parameter unik agar melewati cache halaman (seperti ?cb=...)."""
+    parts = urlsplit(url)
+    token = f"_sgaudit={int(time.time() * 1000)}"
+    query = f"{parts.query}&{token}" if parts.query else token
+    return parts._replace(query=query).geturl()
+
+
 def collect(url: str, *, samples: int = 4, gap: float = 1.2, timeout: float = 25, log=None) -> tuple[dict, str]:
-    """Ukur TTFB beberapa kali lalu ambil resource pendukung. Mengembalikan (data, html)."""
+    """Ukur TTFB beberapa kali lalu ambil resource pendukung. Mengembalikan (data, html).
+
+    Bila server menyajikan varian non-HTML (mis. cache LiteSpeed yang menyimpan versi
+    text/markdown untuk URL beranda) ke klien ber-Accept: text/html, varian itu dicatat
+    di "variant", lalu HTML diambil ulang sekali dengan URL ber-parameter unik supaya
+    konten dinilai dari HTML sebenarnya, bukan dari varian yang tertukar.
+    """
     ttfb_samples: list[dict] = []
     html_resp = None
+    variant: dict | None = None
     for i in range(samples):
         if i:
             time.sleep(gap)
         resp = fetch(url, timeout=timeout)
+        ctype = (resp.headers.get("content-type") or "").lower()
         ttfb_samples.append({
             "ttfb_ms": round(resp.ttfb * 1000) if resp.status else None,
             "status": resp.status,
             "bytes": len(resp.body),
+            "ctype": ctype.split(";")[0][:40],
             "cache": cache_hint(resp.headers),
             "error": resp.error,
         })
-        ctype = resp.headers.get("content-type", "").lower()
-        if resp.ok and resp.body and ("html" in ctype or html_resp is None):
+        if _is_html(resp):
             html_resp = resp
+        elif resp.ok and resp.body and variant is None:
+            variant = {"content_type": ctype[:60], "bytes": len(resp.body), "sample": i + 1,
+                       "cache": cache_hint(resp.headers)}
         if log:
             taken = f"{round(resp.ttfb * 1000)} ms" if resp.status else f"gagal ({resp.error[:60]})"
-            log(f"  TTFB {i + 1}/{samples}: HTTP {resp.status or '-'} · {taken}")
+            log(f"  TTFB {i + 1}/{samples}: HTTP {resp.status or '-'} · {taken}"
+                + (f" · {ctype.split(';')[0]}" if ctype else ""))
 
+    retried = False
+    retry_url = None
+    if html_resp is None and variant is None and any(s["status"] for s in ttfb_samples):
+        # Sukses HTTP tetapi tanpa content-type HTML — tetap coba sekali dengan URL unik.
+        variant = {"content_type": ttfb_samples[0].get("ctype") or "(tanpa content-type)",
+                   "bytes": ttfb_samples[0].get("bytes") or 0, "sample": 1, "cache": ttfb_samples[0].get("cache", "")}
+    if variant is not None and (html_resp is None or not _is_html(html_resp)):
+        retry_url = _cache_buster(url)
+        if log:
+            log(f"  varian non-HTML dari {url}: {variant['content_type']} {variant['bytes']} B — ambil ulang HTML dengan URL unik")
+        r2 = fetch(retry_url, timeout=timeout,
+                   headers={"Cache-Control": "no-cache", "Pragma": "no-cache"})
+        retried = True
+        if _is_html(r2):
+            html_resp = r2
+        else:
+            if log:
+                log(f"  HTML tetap tidak didapat ({r2.status or r2.error[:50]})")
+    served_html = bool(html_resp is not None and _is_html(html_resp))
     good_ms = [s["ttfb_ms"] for s in ttfb_samples if s["status"] and s["ttfb_ms"] is not None]
-    html = html_resp.text if html_resp else ""
-    final_url = html_resp.url if html_resp else url
+    html = html_resp.text if served_html else ""
+    # URL final untuk laporan: pakai URL asli bila HTML hanya didapat lewat parameter cache-buster.
+    final_url = url if (not served_html or (retried and html_resp.url == retry_url)) else html_resp.url
     data: dict = {
         "url": url,
         "final_url": final_url,
-        "status": html_resp.status if html_resp else (ttfb_samples[-1]["status"] if ttfb_samples else 0),
-        "error": "" if html_resp else (ttfb_samples[-1]["error"] if ttfb_samples else "tidak ada respons"),
-        "bytes": len(html_resp.body) if html_resp else 0,
-        "cache": cache_hint(html_resp.headers) if html_resp else "",
-        "encoding": html_resp.headers.get("content-encoding", "") if html_resp else "",
-        "server": html_resp.headers.get("server", "") if html_resp else "",
-        "redirects": html_resp.history if html_resp else [],
+        "content_type": ((html_resp.headers.get("content-type") or "") if served_html else "").split(";")[0][:60],
+        "variant": variant,
+        "variant_retry": {"used": retried, "got_html": bool(retried and served_html)},
+        "status": html_resp.status if served_html else (ttfb_samples[-1]["status"] if ttfb_samples else 0),
+        "error": "" if served_html else (ttfb_samples[-1]["error"] if ttfb_samples else "tidak ada respons"),
+        "bytes": len(html_resp.body) if served_html else 0,
+        "cache": cache_hint(html_resp.headers) if served_html else "",
+        "encoding": html_resp.headers.get("content-encoding", "") if served_html else "",
+        "server": html_resp.headers.get("server", "") if served_html else "",
+        "redirects": html_resp.history if served_html else [],
         "ttfb": {
             "samples": ttfb_samples,
             "first_ms": ttfb_samples[0]["ttfb_ms"] if ttfb_samples else None,
