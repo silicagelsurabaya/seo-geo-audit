@@ -4,28 +4,792 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Audit report not available yet · Laporan audit belum tersedia</title>
-<script>(function(){try{var en=/\.en\.html$/.test(location.pathname),w=localStorage.getItem('sga-lang')||((navigator.language||'id').toLowerCase().indexOf('id')===0?'id':'en');if((w==='en')!==en){location.replace(en?location.pathname.replace(/\.en\.html$/,'.html'):location.pathname.replace(/\.html$/,'.en.html'));}}catch(e){}})();</script>
+<title>Search visibility scoreboard — Sunday, 20 December 2026 · 07:29 WIB</title>
+<script>(function(){try{var k='sga-lang',p=location.pathname,en=/\.en\.html$/.test(p);var w=localStorage.getItem(k)||((navigator.language||'id').toLowerCase().indexOf('id')===0?'id':'en');if((w==='en')!==en){location.replace(en?p.replace(/\.en\.html$/,'.html')+location.search:p.replace(/\.html$/,'.en.html')+location.search);}}catch(e){}})();</script>
 <style>
-  :root { --paper:#F1F4F2; --ink:#0E211E; --soft:#3D504C; --line:#AEBCB6; --good:#1B4ED8; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:56px 22px; }
-  .rule { border-top:1px solid var(--line); padding-top:14px; font-size:.88rem; color:var(--soft); }
-  h1 { font:600 clamp(2rem,5vw,3.2rem)/1.08 "Iowan Old Style",Palatino,Georgia,serif; letter-spacing:-.015em; margin:42px 0 16px; }
-  p { color:var(--soft); max-width:60ch; }
-  code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.9em; }
-  a { color:var(--good); text-underline-offset:2px; }
+/* Laporan audit — "indikator kelembapan": kobalt = baik, kuning = cukup, merah muda = perlu perbaikan. */
+:root {
+  --paper: #F1F4F2;
+  --panel: #FBFCFB;
+  --ink: #0E211E;
+  --ink-soft: #3D504C;
+  --muted: #556762;
+  --line: #D2DBD7;
+  --line-strong: #AEBCB6;
+  --good: #1B4ED8;
+  --good-ink: #13379B;
+  --good-wash: #E3EAFC;
+  --mid: #86580A;
+  --mid-wash: #F7EDD7;
+  --low: #B2345D;
+  --low-wash: #F8E3EA;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 26px 22px 72px; }
+a { color: var(--good-ink); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--good); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.good { --c: var(--good); --ci: var(--good-ink); }
+.mid { --c: var(--mid); --ci: var(--mid); }
+.low { --c: var(--low); --ci: var(--low); }
+.none { --c: var(--muted); --ci: var(--muted); }
+
+/* Kepala laporan */
+.mast { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; justify-content: space-between; padding-bottom: 13px; border-bottom: 1px solid var(--line-strong); font-size: .88rem; color: var(--ink-soft); }
+.lang { display: inline-flex; gap: 2px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; font-size: .78rem; font-weight: 650; letter-spacing: .04em; }
+.lang a { display: inline-block; padding: 3px 10px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; }
+.lang a:hover { color: var(--ink); }
+.lang a[aria-current="true"] { background: var(--good); color: #fff; }
+.mast strong { font-weight: 650; color: var(--ink); }
+.hero { padding: 42px 0 6px; }
+.hero h1 { font: 600 clamp(2.25rem, 5.4vw, 4rem)/1.04 var(--serif); letter-spacing: -.015em; margin: 0 0 18px; max-width: 19ch; text-wrap: balance; }
+.dek { font-size: 1.08rem; color: var(--ink-soft); max-width: 64ch; margin: 0; }
+.mode { display: inline-flex; gap: 10px; align-items: flex-start; margin-top: 22px; padding: 9px 14px; border-radius: 6px; background: var(--mid-wash); color: var(--mid); font-size: .9rem; font-weight: 550; max-width: 70ch; }
+.mode b { font-weight: 700; }
+
+/* Seksi */
+.section { margin-top: 58px; }
+.section > h2 { font: 600 clamp(1.42rem, 2.6vw, 1.9rem)/1.2 var(--serif); letter-spacing: -.01em; margin: 0 0 6px; }
+.section > .lead { margin: 0 0 22px; color: var(--ink-soft); max-width: 72ch; }
+.section > .lead strong { color: var(--ink); }
+
+/* Papan peringkat */
+.board { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.board li { display: grid; grid-template-columns: 2rem minmax(0, 1.25fr) minmax(90px, 1fr) auto 7.6rem; grid-template-areas: "rank who meter score verdict"; align-items: center; gap: 6px 18px; padding: 15px 18px 15px 13px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid transparent; border-radius: 7px; }
+.board li.primary { border-color: var(--line-strong); border-left-color: var(--good); background: linear-gradient(90deg, var(--good-wash), var(--panel) 58%); }
+.rank { grid-area: rank; font: 600 1.05rem/1 var(--mono); color: var(--muted); }
+.who { grid-area: who; min-width: 0; }
+.who .name { font-weight: 650; font-size: 1.06rem; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who .url { display: block; color: var(--muted); font-size: .8rem; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who .url:hover { text-decoration: underline; }
+.who .mark { display: inline-block; margin-left: 7px; padding: 1px 8px; border-radius: 999px; background: var(--good); color: #fff; font-size: .72rem; font-weight: 600; vertical-align: 2px; }
+.who .why { display: block; color: var(--low); font-size: .8rem; margin-top: 2px; }
+.big { grid-area: score; font: 600 2.15rem/1 var(--serif); font-variant-numeric: tabular-nums; text-align: right; color: var(--ci); white-space: nowrap; }
+.big small { font: 500 .78rem/1 var(--sans); color: var(--muted); margin-left: 2px; }
+.meter { grid-area: meter; height: 8px; background: #E0E7E3; border-radius: 999px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: var(--v); background: var(--c); border-radius: 999px; }
+@media (prefers-reduced-motion: no-preference) {
+  .meter i { animation: grow .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 120ms); }
+  @keyframes grow { from { width: 0; } }
+}
+.verdict { grid-area: verdict; font-size: .85rem; font-weight: 600; color: var(--ci); text-align: right; white-space: nowrap; }
+@media (max-width: 720px) {
+  .board li { grid-template-columns: 1.8rem minmax(0, 1fr) auto; grid-template-areas: "rank who score" ". meter meter" ". verdict verdict"; row-gap: 8px; padding: 13px 14px 12px 10px; }
+  .verdict { text-align: left; }
+  .meter { height: 6px; }
+}
+
+/* Tabel matriks */
+.tablewrap { position: relative; overflow-x: auto; }
+.matrix { width: 100%; border-collapse: collapse; min-width: 620px; }
+.matrix th, .matrix td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+.matrix thead th { font-size: .84rem; font-weight: 600; color: var(--ink-soft); vertical-align: bottom; border-bottom-color: var(--line-strong); white-space: nowrap; }
+.matrix thead th:first-child { text-align: left; }
+.matrix tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.matrix tbody th small { display: block; font-weight: 400; color: var(--muted); font-size: .76rem; }
+.matrix td { color: var(--ci, inherit); }
+.matrix td .cell { display: flex; align-items: center; justify-content: flex-end; gap: 9px; }
+.matrix td .n { font: 600 1.02rem/1 var(--mono); min-width: 2ch; }
+.matrix td .b { width: 40px; height: 5px; background: #DFE6E2; border-radius: 99px; overflow: hidden; flex: none; }
+.matrix td .b i { display: block; height: 100%; width: var(--v); background: var(--c); }
+.matrix td.best { background: var(--good-wash); }
+.matrix td.best .n { color: var(--good-ink); }
+.matrix td.best .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); flex: none; }
+.matrix tr.total th, .matrix tr.total td { border-top: 2px solid var(--line-strong); border-bottom: 0; font-weight: 700; padding-top: 13px; font-size: 1.05rem; }
+.matrix tr.total td .n { font-size: 1.08rem; }
+
+/* Peluang */
+.opps { list-style: none; counter-reset: opp; margin: 0; padding: 0; }
+.opps li { counter-increment: opp; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 2px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.opps li::before { content: counter(opp); grid-row: 1 / span 3; font: 600 1rem/1.55 var(--mono); color: var(--muted); }
+.opps .t { font-weight: 650; }
+.opps .d { grid-column: 2; color: var(--ink-soft); font-size: .92rem; }
+.opps .pts { grid-column: 3; grid-row: 1; font: 600 .86rem/1.7 var(--mono); color: var(--low); white-space: nowrap; text-align: right; }
+.opps .already { grid-column: 2 / -1; font-size: .82rem; color: var(--good-ink); }
+.opps .cat { font-weight: 500; color: var(--muted); font-size: .86rem; }
+
+/* Detail kategori */
+.cat { margin-top: 32px; }
+.cat > h3 { font: 600 1.24rem/1.25 var(--serif); margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.cat > h3 .w { font: 500 .78rem/1 var(--sans); color: var(--muted); }
+.cat > p { margin: 0 0 12px; color: var(--ink-soft); font-size: .93rem; max-width: 74ch; }
+details.site-det { border-top: 1px solid var(--line); }
+details.site-det:last-of-type { border-bottom: 1px solid var(--line); }
+details.site-det > summary { cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 10px 2px; list-style: none; font-weight: 600; font-size: .95rem; }
+details.site-det > summary::-webkit-details-marker { display: none; }
+details.site-det > summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: 4px; font: 600 .85rem/1 var(--mono); color: var(--muted); flex: none; }
+details.site-det[open] > summary::before { content: "–"; }
+details.site-det > summary .who2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details.site-det > summary .sum-score { margin-left: auto; font: 600 .95rem/1 var(--mono); color: var(--ci); }
+details.site-det > summary .sum-score.nodata { font: 500 .82rem/1 var(--sans); color: var(--muted); }
+.checks { width: 100%; border-collapse: collapse; font-size: .89rem; margin: 0 0 14px; }
+.checks th, .checks td { padding: 8px; border-top: 1px solid var(--line); vertical-align: top; text-align: left; }
+.checks thead th { font-size: .74rem; color: var(--muted); font-weight: 600; border-top: 0; padding-top: 0; }
+.checks .st { white-space: nowrap; font-weight: 650; width: 6.8rem; color: var(--ci); }
+.checks .st::before { content: "●"; font-size: .72em; margin-right: 6px; }
+.checks .lbl { font-weight: 550; }
+.checks .wt { width: 3.4rem; text-align: right; font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+.checks .dt { color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .checks thead { display: none; }
+  .checks, .checks tbody, .checks tr, .checks td { display: block; }
+  .checks tr { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .checks td { border: 0; padding: 0; }
+  .checks .st { grid-column: 1; grid-row: 1; width: auto; }
+  .checks .lbl { grid-column: 2; grid-row: 1; }
+  .checks .wt { grid-column: 1; grid-row: 2; text-align: left; }
+  .checks .dt { grid-column: 2; grid-row: 2; }
+}
+
+/* TTFB */
+.ttfb-row { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2.4fr) auto; gap: 6px 18px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ttfb-row .who3 { font-weight: 600; font-size: .95rem; }
+.ttfb-row .who3 small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.ttfb-track { position: relative; height: 36px; border-radius: 4px; overflow: hidden; background: linear-gradient(90deg, var(--good-wash) 0 var(--z1), var(--mid-wash) var(--z1) var(--z2), var(--low-wash) var(--z2) 100%); }
+.ttfb-track .zone { position: absolute; top: 2px; font-size: .68rem; line-height: 1.2; color: var(--muted); white-space: nowrap; padding-left: 5px; }
+.ttfb-track .tick { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(14, 33, 30, .22); }
+.ttfb-track .bar { position: absolute; left: 0; bottom: 6px; height: 9px; width: var(--v); min-width: 3px; background: var(--c); border-radius: 0 4px 4px 0; }
+.ttfb-val { font: 600 .95rem/1.25 var(--mono); text-align: right; white-space: nowrap; color: var(--ci); }
+.ttfb-val small { display: block; font: 400 .74rem/1.35 var(--sans); color: var(--muted); }
+.samples { font: 400 .8rem/1.5 var(--mono); color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .82rem; color: var(--ink-soft); margin: 0 0 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 640px) {
+  .ttfb-row { grid-template-columns: 1fr auto; }
+  .ttfb-track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Tabel umum (Lighthouse, profil) */
+.data { width: 100%; border-collapse: collapse; min-width: 680px; }
+.data th, .data td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+.data thead th { font-size: .82rem; color: var(--ink-soft); font-weight: 600; border-bottom-color: var(--line-strong); white-space: nowrap; }
+.data th:first-child, .data td:first-child { text-align: left; }
+.data td.num { font: 600 .95rem/1.5 var(--mono); white-space: nowrap; color: var(--ci, inherit); }
+.data td.txt { color: var(--ink-soft); font-size: .9rem; }
+.data tr.sub td { border-bottom: 1px solid var(--line-strong); }
+.lh-issues { margin: 4px 0 0; padding-left: 18px; font-size: .86rem; color: var(--ink-soft); }
+.note { font-size: .88rem; color: var(--ink-soft); max-width: 74ch; }
+.empty { padding: 14px 16px; border-radius: 6px; background: var(--mid-wash); color: var(--mid); font-size: .92rem; }
+
+/* Metodologi */
+.method { display: grid; gap: 0; max-width: 820px; }
+.method .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.method .row b { font-weight: 650; }
+.method .row span { color: var(--ink-soft); font-size: .92rem; grid-column: 1; }
+.method .row em { font: 600 .9rem/1.6 var(--mono); font-style: normal; color: var(--muted); grid-row: 1; grid-column: 2; }
+.method ul { margin: 16px 0 0; padding-left: 20px; color: var(--ink-soft); font-size: .92rem; max-width: 74ch; }
+.method li { margin-bottom: 6px; }
+
+.foot { margin-top: 58px; padding-top: 15px; border-top: 1px solid var(--line-strong); color: var(--muted); font-size: .82rem; display: flex; flex-wrap: wrap; gap: 4px 22px; justify-content: space-between; }
+@media (max-width: 560px) {
+  .wrap { padding: 20px 16px 56px; }
+  .hero { padding-top: 32px; }
+}
+@media print {
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  details.site-det { break-inside: avoid; }
+  details.site-det > summary::before { display: none; }
+  .meter i { animation: none !important; }
+}
+
 </style>
 </head>
 <body>
-<main>
-  <div class="rule">seo-geo-audit · <a href="index.html" hreflang="id" lang="id" onclick="try{localStorage.setItem('sga-lang','id')}catch(e){}">ID</a> · <a href="index.en.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('sga-lang','en')}catch(e){}">EN</a></div>
-  <h1>Audit report not available yet</h1>
-  <p>This page will be filled in automatically by the <strong>SEO GEO Audit (5 situs)</strong> workflow on the Actions tab. Open the Actions tab, pick that workflow, press <strong>Run workflow</strong>, then reload this page.</p>
-  <p>See also the <a href="summary.en.md">Markdown summary</a> after the first run.</p>
-  <hr style="border:0;border-top:1px solid var(--line);margin:28px 0 18px">
-  <p lang="id"><strong>Bahasa Indonesia:</strong> Laporan pertama belum dijalankan. Buka tab Actions, pilih workflow <strong>SEO GEO Audit (5 situs)</strong>, tekan <strong>Run workflow</strong>, lalu muat ulang halaman ini. Laporan versi Indonesia ada di <a href="index.html">index.html</a>.</p>
-</main>
+<div class="wrap">
+
+<header class="mast">
+  <span><strong>seo-geo-audit</strong> · search visibility audit report</span>
+  <span class="lang"><a href="index.html" hreflang="id" lang="id" onclick="try{localStorage.setItem('sga-lang','id')}catch(e){}">ID</a><a href="index.en.html" hreflang="en" lang="en" aria-current='true' onclick="try{localStorage.setItem('sga-lang','en')}catch(e){}">EN</a></span>
+  <span>Sunday, 20 December 2026 · 07:29 WIB</span>
+</header>
+<section class="hero">
+  <h1>Search visibility scoreboard</h1>
+  <p class="dek">silicagel.id compared with 4 competitors across seven measures: Lighthouse, TTFB, on-page SEO, structured data, AEO, GEO, and AIO. Scores run 0–100; higher is better.</p>
+  
+</section>
+
+<section class="section" id="peringkat">
+  <h2>Overall ranking</h2>
+  <p class="lead">The total is the weighted average of seven categories (see <a href="#metodologi">how scoring works</a>): Lighthouse 20%, TTFB 15%, on-page SEO 15%, structured data 10%, AEO 10%, GEO 15%, AIO 15%.</p>
+  <ol class="board">
+  <li class="mid">
+    <span class="rank">1</span>
+    <div class="who">
+      <span class="name">Lakban.co.id</span>
+      <a class="url" href="https://lakban.co.id/" rel="noopener nofollow">lakban.co.id</a>
+    </div>
+    <span class="meter"><i style="--v:75%;--i:0"></i></span>
+    <span class="big">75<small>/100</small></span>
+    <span class="verdict">Fair</span>
+  </li>
+  <li class="mid">
+    <span class="rank">2</span>
+    <div class="who">
+      <span class="name">CV Ady Water (Indotrading)</span>
+      <a class="url" href="https://cvadywater.web.indotrading.com/" rel="noopener nofollow">cvadywater.web.indotrading.com</a>
+    </div>
+    <span class="meter"><i style="--v:69%;--i:1"></i></span>
+    <span class="big">69<small>/100</small></span>
+    <span class="verdict">Fair</span>
+  </li>
+  <li class="mid">
+    <span class="rank">3</span>
+    <div class="who">
+      <span class="name">Silicagel.co.id</span>
+      <a class="url" href="https://silicagel.co.id/" rel="noopener nofollow">silicagel.co.id</a>
+    </div>
+    <span class="meter"><i style="--v:69%;--i:2"></i></span>
+    <span class="big">69<small>/100</small></span>
+    <span class="verdict">Fair</span>
+  </li>
+  <li class="low primary">
+    <span class="rank">4</span>
+    <div class="who">
+      <span class="name">silicagel.id<span class="mark">our site</span></span>
+      <a class="url" href="https://silicagel.id/" rel="noopener nofollow">silicagel.id</a>
+    </div>
+    <span class="meter"><i style="--v:44%;--i:3"></i></span>
+    <span class="big">44<small>/100</small></span>
+    <span class="verdict">Needs work</span>
+  </li>
+  <li class="none">
+    <span class="rank">–</span>
+    <div class="who">
+      <span class="name">Silicagel Indonesia</span>
+      <a class="url" href="https://silicagelindonesia.com/" rel="noopener nofollow">silicagelindonesia.com</a><span class="why">Unreachable: TimeoutError: timed out</span>
+    </div>
+    <span class="meter" aria-hidden="true"></span>
+    <span class="big">–<small>/100</small></span>
+    <span class="verdict">Unreachable</span>
+  </li>
+  </ol>
+</section>
+
+<section class="section" id="kategori">
+  <h2>Scores by category</h2>
+  <p class="lead">The cobalt cell with a small dot marks the best value in that category. A dash “–” means data is unavailable (e.g. Lighthouse failed or the site blocked measurement).</p>
+  <div class="tablewrap">
+    <table class="matrix">
+      <thead><tr><th scope="col">Kategori</th><th scope="col">silicagel.id<br><small>our site</small></th><th scope="col">Silicagel Indonesia</th><th scope="col">CV Ady Water (Indotrading)</th><th scope="col">Silicagel.co.id</th><th scope="col">Lakban.co.id</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Lighthouse<small>weight 20%</small></th><td class="none">–</td><td class="none">–</td><td class="good"><div class="cell"><span class="n">86</span><span class="b" aria-hidden="true"><i style="--v:86%"></i></span></div></td><td class="good best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">92</span><span class="b" aria-hidden="true"><i style="--v:92%"></i></span></div></td><td class="mid"><div class="cell"><span class="n">71</span><span class="b" aria-hidden="true"><i style="--v:71%"></i></span></div></td></tr>
+      <tr><th scope="row">TTFB<small>weight 15%</small></th><td class="mid"><div class="cell"><span class="n">67</span><span class="b" aria-hidden="true"><i style="--v:67%"></i></span></div></td><td class="none">–</td><td class="mid"><div class="cell"><span class="n">67</span><span class="b" aria-hidden="true"><i style="--v:67%"></i></span></div></td><td class="mid"><div class="cell"><span class="n">70</span><span class="b" aria-hidden="true"><i style="--v:70%"></i></span></div></td><td class="mid best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">78</span><span class="b" aria-hidden="true"><i style="--v:78%"></i></span></div></td></tr>
+      <tr><th scope="row">On-page SEO<small>weight 15%</small></th><td class="low"><div class="cell"><span class="n">35</span><span class="b" aria-hidden="true"><i style="--v:35%"></i></span></div></td><td class="none">–</td><td class="good"><div class="cell"><span class="n">97</span><span class="b" aria-hidden="true"><i style="--v:97%"></i></span></div></td><td class="good"><div class="cell"><span class="n">92</span><span class="b" aria-hidden="true"><i style="--v:92%"></i></span></div></td><td class="good best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">98</span><span class="b" aria-hidden="true"><i style="--v:98%"></i></span></div></td></tr>
+      <tr><th scope="row">Structured data<small>weight 10%</small></th><td class="low"><div class="cell"><span class="n">6</span><span class="b" aria-hidden="true"><i style="--v:6%"></i></span></div></td><td class="none">–</td><td class="mid"><div class="cell"><span class="n">61</span><span class="b" aria-hidden="true"><i style="--v:61%"></i></span></div></td><td class="mid"><div class="cell"><span class="n">61</span><span class="b" aria-hidden="true"><i style="--v:61%"></i></span></div></td><td class="good best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">94</span><span class="b" aria-hidden="true"><i style="--v:94%"></i></span></div></td></tr>
+      <tr><th scope="row">AEO<small>weight 10%</small></th><td class="low"><div class="cell"><span class="n">8</span><span class="b" aria-hidden="true"><i style="--v:8%"></i></span></div></td><td class="none">–</td><td class="low"><div class="cell"><span class="n">37</span><span class="b" aria-hidden="true"><i style="--v:37%"></i></span></div></td><td class="low"><div class="cell"><span class="n">35</span><span class="b" aria-hidden="true"><i style="--v:35%"></i></span></div></td><td class="low best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">43</span><span class="b" aria-hidden="true"><i style="--v:43%"></i></span></div></td></tr>
+      <tr><th scope="row">GEO<small>weight 15%</small></th><td class="mid"><div class="cell"><span class="n">60</span><span class="b" aria-hidden="true"><i style="--v:60%"></i></span></div></td><td class="none">–</td><td class="low"><div class="cell"><span class="n">52</span><span class="b" aria-hidden="true"><i style="--v:52%"></i></span></div></td><td class="low"><div class="cell"><span class="n">46</span><span class="b" aria-hidden="true"><i style="--v:46%"></i></span></div></td><td class="mid best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">67</span><span class="b" aria-hidden="true"><i style="--v:67%"></i></span></div></td></tr>
+      <tr><th scope="row">AIO<small>weight 15%</small></th><td class="mid"><div class="cell"><span class="n">63</span><span class="b" aria-hidden="true"><i style="--v:63%"></i></span></div></td><td class="none">–</td><td class="mid"><div class="cell"><span class="n">62</span><span class="b" aria-hidden="true"><i style="--v:62%"></i></span></div></td><td class="mid"><div class="cell"><span class="n">66</span><span class="b" aria-hidden="true"><i style="--v:66%"></i></span></div></td><td class="mid best"><div class="cell"><span class="sr">best in this category: </span><span class="dot" aria-hidden="true"></span><span class="n">70</span><span class="b" aria-hidden="true"><i style="--v:70%"></i></span></div></td></tr>
+      <tr class="total"><th scope="row">Overall score</th><td class="low"><div class="cell"><span class="n">44</span></div></td><td class="none">–</td><td class="mid"><div class="cell"><span class="n">69</span></div></td><td class="mid"><div class="cell"><span class="n">69</span></div></td><td class="mid best"><div class="cell"><span class="n">75</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="peluang">
+  <h2>What to fix</h2>
+  <p class="lead"><strong>silicagel.id</strong> ranks 4 of 4 with an overall score of 44 (needs work). Trails in: TTFB (67 vs 78), On-page SEO (35 vs 98), Structured data (6 vs 94), AEO (8 vs 43), GEO (60 vs 67), AIO (63 vs 70). Ordered by the points that can be recovered in each category.</p>
+  <ol class="opps">
+    <li>
+      <span class="t">TTFB median <span class="cat">· TTFB</span></span>
+      <span class="pts">+29 pts</span>
+      <span class="d">826 ms (skor 59) — target baik ≤ 800 ms · litespeed-cache=hit · hcdn-cache-status=MISS · server=hcdn</span>
+      
+    </li>
+    <li>
+      <span class="t">Blok FAQ (schema FAQPage / &lt;details&gt; / kelas faq) <span class="cat">· AEO</span></span>
+      <span class="pts">+15 pts</span>
+      <span class="d">tidak ditemukan di beranda</span>
+      <span class="already">Already done by competitors: Lakban.co.id</span>
+    </li>
+    <li>
+      <span class="t">Heading berbentuk pertanyaan (H2/H3) <span class="cat">· AEO</span></span>
+      <span class="pts">+15 pts</span>
+      <span class="d">0 heading pertanyaan</span>
+      
+    </li>
+    <li>
+      <span class="t">Jawaban ringkas (15–90 kata) tepat setelah pertanyaan <span class="cat">· AEO</span></span>
+      <span class="pts">+15 pts</span>
+      <span class="d">tidak ada heading pertanyaan</span>
+      
+    </li>
+    <li>
+      <span class="t">Schema kaya (≥ 3 tipe berbeda) <span class="cat">· AIO</span></span>
+      <span class="pts">+15 pts</span>
+      <span class="d">tidak ada tipe schema</span>
+      <span class="already">Already done by competitors: Lakban.co.id</span>
+    </li>
+    <li>
+      <span class="t">Organization / LocalBusiness <span class="cat">· Structured data</span></span>
+      <span class="pts">+12 pts</span>
+      <span class="d">tidak ada — mesin pencari sulit mengenali entitas bisnis</span>
+      <span class="already">Already done by competitors: CV Ady Water (Indotrading), Silicagel.co.id, Lakban.co.id</span>
+    </li>
+    <li>
+      <span class="t">BreadcrumbList <span class="cat">· Structured data</span></span>
+      <span class="pts">+10 pts</span>
+      <span class="d">tidak ada</span>
+      <span class="already">Already done by competitors: Lakban.co.id</span>
+    </li>
+    <li>
+      <span class="t">HTML semantik (header, nav, main, footer/article) <span class="cat">· AIO</span></span>
+      <span class="pts">+10 pts</span>
+      <span class="d">0/5: -</span>
+      <span class="already">Already done by competitors: CV Ady Water (Indotrading), Silicagel.co.id</span>
+    </li>
+    <li>
+      <span class="t">JSON-LD ada di halaman <span class="cat">· Structured data</span></span>
+      <span class="pts">+10 pts</span>
+      <span class="d">tidak ada JSON-LD</span>
+      <span class="already">Already done by competitors: CV Ady Water (Indotrading), Silicagel.co.id, Lakban.co.id</span>
+    </li>
+    <li>
+      <span class="t">Judul halaman (title) <span class="cat">· On-page SEO</span></span>
+      <span class="pts">+10 pts</span>
+      <span class="d">0 karakter (tidak ada)</span>
+      <span class="already">Already done by competitors: CV Ady Water (Indotrading), Silicagel.co.id, Lakban.co.id</span>
+    </li>
+    <li>
+      <span class="t">Langkah-langkah (HowTo / daftar bernomor) <span class="cat">· AEO</span></span>
+      <span class="pts">+10 pts</span>
+      <span class="d">tidak ada</span>
+      <span class="already">Already done by competitors: CV Ady Water (Indotrading)</span>
+    </li>
+    <li>
+      <span class="t">Meta description <span class="cat">· On-page SEO</span></span>
+      <span class="pts">+10 pts</span>
+      <span class="d">tidak ada</span>
+      <span class="already">Already done by competitors: CV Ady Water (Indotrading), Silicagel.co.id, Lakban.co.id</span>
+    </li>
+  </ol>
+</section>
+
+<section class="section" id="ttfb">
+  <h2>Response speed (TTFB)</h2>
+  <p class="lead">Bars show the median TTFB of 4 spaced requests 1.2 seconds apart. Zone limits follow common guidance: ≤ 0.8 s good, 0.8–1.8 s watch, above 1.8 s needs work.</p>
+  <div class="legend" aria-hidden="true">
+    <span><i style="background:var(--good-wash)"></i>good (≤ 0.8 s)</span>
+    <span><i style="background:var(--mid-wash)"></i>watch (0.8–1.8 s)</span>
+    <span><i style="background:var(--low-wash)"></i>needs work (&gt; 1.8 s)</span>
+    <span><i style="background:var(--good)"></i>site median</span>
+  </div>
+  
+  <div class="ttfb-row low">
+    <div class="who3">silicagel.id<small>silicagel.id</small></div>
+    <div class="ttfb-track" role="img" aria-label="median TTFB 826 milliseconds for silicagel.id">
+      <span class="zone" style="left:0">good</span>
+      <span class="zone" style="left:40.0%">watch</span>
+      <span class="zone" style="left:90.0%">needs work</span>
+      <span class="tick" style="left:40.0%"></span>
+      <span class="tick" style="left:90.0%"></span>
+      <span class="bar" style="--v:41.3%"></span>
+    </div>
+    <div class="ttfb-val">826 ms<small>samples: 858 · 874 · 787 · 793 ms</small></div>
+  </div>
+  <div class="ttfb-row none">
+    <div class="who3">Silicagel Indonesia<small>silicagelindonesia.com</small></div>
+    <div class="ttfb-track" aria-hidden="true"></div>
+    <div class="ttfb-val">–<small>no successful response</small></div>
+  </div>
+  <div class="ttfb-row low">
+    <div class="who3">CV Ady Water (Indotrading)<small>cvadywater.web.indotrading.com</small></div>
+    <div class="ttfb-track" role="img" aria-label="median TTFB 829 milliseconds for CV Ady Water (Indotrading)">
+      <span class="zone" style="left:0">good</span>
+      <span class="zone" style="left:40.0%">watch</span>
+      <span class="zone" style="left:90.0%">needs work</span>
+      <span class="tick" style="left:40.0%"></span>
+      <span class="tick" style="left:90.0%"></span>
+      <span class="bar" style="--v:41.4%"></span>
+    </div>
+    <div class="ttfb-val">829 ms<small>samples: 832 · 826 · 875 · 787 ms</small></div>
+  </div>
+  <div class="ttfb-row mid">
+    <div class="who3">Silicagel.co.id<small>silicagel.co.id</small></div>
+    <div class="ttfb-track" role="img" aria-label="median TTFB 762 milliseconds for Silicagel.co.id">
+      <span class="zone" style="left:0">good</span>
+      <span class="zone" style="left:40.0%">watch</span>
+      <span class="zone" style="left:90.0%">needs work</span>
+      <span class="tick" style="left:40.0%"></span>
+      <span class="tick" style="left:90.0%"></span>
+      <span class="bar" style="--v:38.1%"></span>
+    </div>
+    <div class="ttfb-val">762 ms<small>samples: 714 · 811 · 810 · 657 ms</small></div>
+  </div>
+  <div class="ttfb-row good">
+    <div class="who3">Lakban.co.id<small>lakban.co.id</small></div>
+    <div class="ttfb-track" role="img" aria-label="median TTFB 463 milliseconds for Lakban.co.id">
+      <span class="zone" style="left:0">good</span>
+      <span class="zone" style="left:40.0%">watch</span>
+      <span class="zone" style="left:90.0%">needs work</span>
+      <span class="tick" style="left:40.0%"></span>
+      <span class="tick" style="left:90.0%"></span>
+      <span class="bar" style="--v:23.2%"></span>
+    </div>
+    <div class="ttfb-val">463 ms<small>samples: 460 · 456 · 790 · 466 ms</small></div>
+  </div>
+  <p class="note" style="margin-top:14px">Cache info comes from the last response headers: silicagel.id: litespeed-cache=hit · hcdn-cache-status=MISS · server=hcdn, CV Ady Water (Indotrading): server=nginx/1.24.0 (Ubuntu), Silicagel.co.id: server=nginx/1.28.3 (Ubuntu), Lakban.co.id: server=Apache.</p>
+</section>
+
+<section class="section" id="lighthouse">
+  <h2>Lighthouse (mobile)</h2>
+  <p class="lead">Four Lighthouse category scores and three lab Core Web Vitals metrics. The LCP, CLS, and TBT columns come straight from the Lighthouse report.</p>
+  <div class="tablewrap">
+    <table class="data">
+      <thead><tr><th scope="col">Site</th><th scope="col">Performance</th><th scope="col">SEO</th><th scope="col">Accessibility</th><th scope="col">Best Practices</th><th scope="col">LCP</th><th scope="col">CLS</th><th scope="col">TBT</th></tr></thead>
+      <tbody><tr><th scope="row">Silicagel Indonesia<small style="display:block;font-weight:400;color:var(--muted)">silicagelindonesia.com</small></th><td class="num low">36</td><td class="num good">92</td><td class="num mid">68</td><td class="num low">54</td><td class="num">6.0 s</td><td class="num">0.67</td><td class="num">120 ms</td></tr><tr><th scope="row">CV Ady Water (Indotrading)<small style="display:block;font-weight:400;color:var(--muted)">cvadywater.web.indotrading.com</small></th><td class="num mid">76</td><td class="num good">100</td><td class="num good">95</td><td class="num good">96</td><td class="num">5.0 s</td><td class="num">0</td><td class="num">50 ms</td></tr><tr><th scope="row">Silicagel.co.id<small style="display:block;font-weight:400;color:var(--muted)">silicagel.co.id</small></th><td class="num good">89</td><td class="num good">100</td><td class="num good">100</td><td class="num good">100</td><td class="num">3.6 s</td><td class="num">0.013</td><td class="num">0 ms</td></tr><tr><th scope="row">Lakban.co.id<small style="display:block;font-weight:400;color:var(--muted)">lakban.co.id</small></th><td class="num low">56</td><td class="num good">92</td><td class="num good">95</td><td class="num mid">79</td><td class="num">7.5 s</td><td class="num">0</td><td class="num">480 ms</td></tr></tbody>
+    </table>
+  </div>
+  
+  <details class="site-det">
+    <summary><span class="who2">Silicagel Indonesia</span><span class="sum-score low">Perf 36</span></summary>
+    <ul class="lh-issues"><li>Avoid multiple page redirects — <span>Est savings of 2,700 ms</span> (save ≈2697 ms)</li><li>Eliminate render-blocking resources — <span>Est savings of 1,260 ms</span> (save ≈1263 ms)</li><li>Reduce unused JavaScript — <span>Est savings of 27 KiB</span> (save ≈340 ms)</li><li>Serve images in next-gen formats — <span>Est savings of 199 KiB</span> (save ≈340 ms)</li><li>Preconnect to required origins — <span>Est savings of 320 ms</span> (save ≈323 ms)</li></ul>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">CV Ady Water (Indotrading)</span><span class="sum-score mid">Perf 76</span></summary>
+    <ul class="lh-issues"><li>Reduce initial server response time — <span>Root document took 670 ms</span> (save ≈571 ms)</li><li>Reduce unused CSS — <span>Est savings of 41 KiB</span> (save ≈160 ms)</li><li>Reduce unused JavaScript — <span>Est savings of 137 KiB</span> (save ≈160 ms)</li><li>Eliminate render-blocking resources — <span>Est savings of 30 ms</span> (save ≈32 ms)</li><li>Avoid serving legacy JavaScript to modern browsers — <span>Est savings of 11 KiB</span></li></ul>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">Silicagel.co.id</span><span class="sum-score good">Perf 89</span></summary>
+    <ul class="lh-issues"><li>Properly size images — <span>Est savings of 267 KiB</span> (save ≈630 ms)</li><li>Eliminate render-blocking resources — <span>Est savings of 60 ms</span> (save ≈64 ms)</li><li>Reduce unused CSS — <span>Est savings of 12 KiB</span></li></ul>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">Lakban.co.id</span><span class="sum-score low">Perf 56</span></summary>
+    <ul class="lh-issues"><li>Eliminate render-blocking resources — <span>Est savings of 2,110 ms</span> (save ≈2105 ms)</li><li>Properly size images — <span>Est savings of 104 KiB</span> (save ≈550 ms)</li><li>Use HTTP/2 — <span>31 requests not served via HTTP/2</span> (save ≈550 ms)</li><li>Reduce unused CSS — <span>Est savings of 116 KiB</span> (save ≈480 ms)</li><li>Preload Largest Contentful Paint image — <span>Est savings of 190 ms</span> (save ≈186 ms)</li></ul>
+  </details>
+</section>
+
+<section class="section" id="profil">
+  <h2>Profile of the audited page</h2>
+  <p class="lead">Summary of the homepage content and the supporting files machines read. Text is taken from raw HTML (no JavaScript) — the same view a crawler gets.</p>
+  <div class="tablewrap">
+    <table class="data" style="min-width:820px">
+      <thead><tr><th scope="col">Site</th><th scope="col" style="text-align:left">Title &amp; meta description</th><th scope="col">Content</th><th scope="col">llms.txt</th><th scope="col">llms-full.txt</th><th scope="col">Sitemap</th><th scope="col">AI bots allowed</th></tr></thead>
+      <tbody>
+      <tr>
+        <th scope="row">silicagel.id <span class="mark" style="font-size:.7rem;background:var(--good);color:#fff;padding:1px 7px;border-radius:99px">ours</span>
+          <small style="display:block;font-weight:400;color:var(--muted)">HTTP 200 · 9 KB · litespeed-cache=hit · hcdn-cache-status=MISS · server=hcdn</small></th>
+        <td class="txt"><b>no title</b><br>no meta description</td>
+        <td class="num">1160<br><small>words</small></td>
+        <td class="num">10,0 KB</td>
+        <td class="num">758,4 KB</td>
+        <td class="num">66 URL</td>
+        <td class="num good">8/8</td>
+      </tr><tr><th scope="row">Silicagel Indonesia</th><td class="txt" colspan="6">Unreachable — TimeoutError: timed out</td></tr>
+      <tr>
+        <th scope="row">CV Ady Water (Indotrading)
+          <small style="display:block;font-weight:400;color:var(--muted)">HTTP 200 · 173 KB · server=nginx/1.24.0 (Ubuntu)</small></th>
+        <td class="txt"><b>Distributor Molecular Sieve | Ady Water</b><br>Ady Water adalah distributor molecular sieve, pasir silika, karbon aktif, resin kation, dan pasir aktif. Kirim kebutuhan pengolahan air, gas, atau udara.</td>
+        <td class="num">702<br><small>words</small></td>
+        <td class="num">none</td>
+        <td class="num">none</td>
+        <td class="num">12804 URL</td>
+        <td class="num low">3/8</td>
+      </tr>
+      <tr>
+        <th scope="row">Silicagel.co.id
+          <small style="display:block;font-weight:400;color:var(--muted)">HTTP 200 · 35 KB · server=nginx/1.28.3 (Ubuntu)</small></th>
+        <td class="txt"><b>Silica Gel, Oxygen &amp; Ethylene Absorber | Silicagel.co.id</b><br>Produsen silica gel, oxygen absorber, dan ethylene absorber di Jakarta. Tersedia kemasan custom dengan logo brand Anda. Konsultasi dan minta sampel gratis.</td>
+        <td class="num">374<br><small>words</small></td>
+        <td class="num">none</td>
+        <td class="num">none</td>
+        <td class="num">48 URL</td>
+        <td class="num good">8/8</td>
+      </tr>
+      <tr>
+        <th scope="row">Lakban.co.id
+          <small style="display:block;font-weight:400;color:var(--muted)">HTTP 200 · 134 KB · server=Apache</small></th>
+        <td class="txt"><b>PT Tunas Mitra Makmur - Supplier Lakban &amp; Packaging Industri</b><br>Supplier B2B lakban &amp; material packaging industri untuk area Jakarta, Tangerang, Banten, Bogor, Depok. Distributor resmi brand TURA. Minta sampel gratis!</td>
+        <td class="num">953<br><small>words</small></td>
+        <td class="num">none</td>
+        <td class="num">none</td>
+        <td class="num">214 URL</td>
+        <td class="num good">8/8</td>
+      </tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="detail">
+  <h2>Check details</h2>
+  <p class="lead">Open a site name to see every check: status, weight within the category, and the measured figures. “Partial” means some criteria are met (for example a meta description exists but its length is outside the ideal range).</p>
+  
+<article class="cat" id="detail-lighthouse">
+  <h3>Lighthouse <span class="w">weight 20%</span></h3>
+  <p>Lighthouse mobile scores: Performance, SEO, Accessibility, Best Practices, plus lab Core Web Vitals (LCP, CLS, TBT).</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">Lakban.co.id</span><span class="sum-score mid">71 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">Performance</td><td class="wt">30</td><td class="dt">skor 56</td></tr><tr><td class="st mid">Partial</td><td class="lbl">SEO (Lighthouse)</td><td class="wt">25</td><td class="dt">skor 92</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Accessibility</td><td class="wt">15</td><td class="dt">skor 95</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Best Practices</td><td class="wt">15</td><td class="dt">skor 79</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Core Web Vitals lab (LCP ≤ 2,5 dtk · CLS ≤ 0,1 · TBT ≤ 200 ms)</td><td class="wt">15</td><td class="dt">LCP 7.5 dtk · CLS 0.00 · TBT 483 ms</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">CV Ady Water (Indotrading)</span><span class="sum-score good">86 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">Performance</td><td class="wt">30</td><td class="dt">skor 76</td></tr><tr><td class="st good">Pass</td><td class="lbl">SEO (Lighthouse)</td><td class="wt">25</td><td class="dt">skor 100</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Accessibility</td><td class="wt">15</td><td class="dt">skor 95</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Best Practices</td><td class="wt">15</td><td class="dt">skor 96</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Core Web Vitals lab (LCP ≤ 2,5 dtk · CLS ≤ 0,1 · TBT ≤ 200 ms)</td><td class="wt">15</td><td class="dt">LCP 5.0 dtk · CLS 0.00 · TBT 45 ms</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">Silicagel.co.id</span><span class="sum-score good">92 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">Performance</td><td class="wt">30</td><td class="dt">skor 89</td></tr><tr><td class="st good">Pass</td><td class="lbl">SEO (Lighthouse)</td><td class="wt">25</td><td class="dt">skor 100</td></tr><tr><td class="st good">Pass</td><td class="lbl">Accessibility</td><td class="wt">15</td><td class="dt">skor 100</td></tr><tr><td class="st good">Pass</td><td class="lbl">Best Practices</td><td class="wt">15</td><td class="dt">skor 100</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Core Web Vitals lab (LCP ≤ 2,5 dtk · CLS ≤ 0,1 · TBT ≤ 200 ms)</td><td class="wt">15</td><td class="dt">LCP 3.6 dtk · CLS 0.01 · TBT 0 ms</td></tr></tbody>
+</table>
+  </details><details class="site-det"><summary><span class="who2">silicagel.id</span><span class="sum-score nodata">no data</span></summary></details><details class="site-det"><summary><span class="who2">Silicagel Indonesia</span><span class="sum-score nodata">no data</span></summary></details>
+</article>
+<article class="cat" id="detail-ttfb">
+  <h3>TTFB <span class="w">weight 15%</span></h3>
+  <p>Time to first byte (median of 4 spaced requests). Good target ≤ 800 ms; poor &gt; 1,800 ms.</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">Lakban.co.id</span><span class="sum-score mid">78 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">TTFB median</td><td class="wt">70</td><td class="dt">463 ms (skor 82) — target baik ≤ 800 ms · server=Apache</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Konsistensi antar-permintaan</td><td class="wt">20</td><td class="dt">min 456 ms · maks 790 ms · selisih 334 ms</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Permintaan pertama (cache dingin)</td><td class="wt">10</td><td class="dt">460 ms</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">CV Ady Water (Indotrading)</span><span class="sum-score mid">67 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">TTFB median</td><td class="wt">70</td><td class="dt">829 ms (skor 59) — target baik ≤ 800 ms · server=nginx/1.24.0 (Ubuntu)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konsistensi antar-permintaan</td><td class="wt">20</td><td class="dt">min 787 ms · maks 875 ms · selisih 88 ms</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Permintaan pertama (cache dingin)</td><td class="wt">10</td><td class="dt">832 ms</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">Silicagel.co.id</span><span class="sum-score mid">70 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">TTFB median</td><td class="wt">70</td><td class="dt">762 ms (skor 63) — target baik ≤ 800 ms · server=nginx/1.28.3 (Ubuntu)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konsistensi antar-permintaan</td><td class="wt">20</td><td class="dt">min 657 ms · maks 811 ms · selisih 154 ms</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Permintaan pertama (cache dingin)</td><td class="wt">10</td><td class="dt">714 ms</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">silicagel.id (ours)</span><span class="sum-score mid">67 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">TTFB median</td><td class="wt">70</td><td class="dt">826 ms (skor 59) — target baik ≤ 800 ms · litespeed-cache=hit · hcdn-cache-status=MISS · server=hcdn</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konsistensi antar-permintaan</td><td class="wt">20</td><td class="dt">min 787 ms · maks 874 ms · selisih 87 ms</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Permintaan pertama (cache dingin)</td><td class="wt">10</td><td class="dt">858 ms</td></tr></tbody>
+</table>
+  </details><details class="site-det"><summary><span class="who2">Silicagel Indonesia</span><span class="sum-score nodata">no data</span></summary></details>
+</article>
+<article class="cat" id="detail-seo">
+  <h3>On-page SEO <span class="w">weight 15%</span></h3>
+  <p>Title, meta description, canonical, headings, content depth, image alt text, Open Graph, internal links.</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">Lakban.co.id</span><span class="sum-score good">98 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">Judul halaman (title)</td><td class="wt">10</td><td class="dt">60 karakter</td></tr><tr><td class="st good">Pass</td><td class="lbl">Meta description</td><td class="wt">10</td><td class="dt">153 karakter</td></tr><tr><td class="st good">Pass</td><td class="lbl">Canonical menunjuk ke URL ini</td><td class="wt">8</td><td class="dt">https://lakban.co.id/</td></tr><tr><td class="st good">Pass</td><td class="lbl">Halaman boleh diindeks</td><td class="wt">5</td><td class="dt">meta robots: index, follow, max-image-preview:large, </td></tr><tr><td class="st good">Pass</td><td class="lbl">Tepat satu H1</td><td class="wt">8</td><td class="dt">H1: “Looking for adhesive solutions but not sure which is best fi”</td></tr><tr><td class="st good">Pass</td><td class="lbl">Struktur subjudul (H2)</td><td class="wt">5</td><td class="dt">8 H2</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Urutan heading tanpa lompatan</td><td class="wt">4</td><td class="dt">1 lompatan level (mis. H2 langsung ke H4)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Kedalaman konten</td><td class="wt">15</td><td class="dt">945 kata di konten utama</td></tr><tr><td class="st good">Pass</td><td class="lbl">Atribut bahasa (&lt;html lang&gt;)</td><td class="wt">4</td><td class="dt">lang=id</td></tr><tr><td class="st good">Pass</td><td class="lbl">Meta viewport responsif</td><td class="wt">4</td><td class="dt">width=device-width, initial-scale=1</td></tr><tr><td class="st good">Pass</td><td class="lbl">Gambar punya atribut alt</td><td class="wt">8</td><td class="dt">35/35 gambar ber-alt</td></tr><tr><td class="st good">Pass</td><td class="lbl">Open Graph lengkap</td><td class="wt">7</td><td class="dt">4/4 tag</td></tr><tr><td class="st good">Pass</td><td class="lbl">Twitter/X card</td><td class="wt">4</td><td class="dt">summary_large_image</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tautan internal</td><td class="wt">5</td><td class="dt">33 tautan internal</td></tr><tr><td class="st good">Pass</td><td class="lbl">URL bersih &amp; mudah dibaca</td><td class="wt">3</td><td class="dt">tanpa query, huruf kecil, tanpa garis bawah</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">CV Ady Water (Indotrading)</span><span class="sum-score good">97 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">Judul halaman (title)</td><td class="wt">10</td><td class="dt">39 karakter</td></tr><tr><td class="st good">Pass</td><td class="lbl">Meta description</td><td class="wt">10</td><td class="dt">153 karakter</td></tr><tr><td class="st good">Pass</td><td class="lbl">Canonical menunjuk ke URL ini</td><td class="wt">8</td><td class="dt">https://cvadywater.web.indotrading.com</td></tr><tr><td class="st good">Pass</td><td class="lbl">Halaman boleh diindeks</td><td class="wt">5</td><td class="dt">tidak ada meta robots (boleh diindeks)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tepat satu H1</td><td class="wt">8</td><td class="dt">H1: “Distributor Molecular Sieve”</td></tr><tr><td class="st good">Pass</td><td class="lbl">Struktur subjudul (H2)</td><td class="wt">5</td><td class="dt">11 H2</td></tr><tr><td class="st good">Pass</td><td class="lbl">Urutan heading tanpa lompatan</td><td class="wt">4</td><td class="dt">rapi</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Kedalaman konten</td><td class="wt">15</td><td class="dt">700 kata di konten utama</td></tr><tr><td class="st good">Pass</td><td class="lbl">Atribut bahasa (&lt;html lang&gt;)</td><td class="wt">4</td><td class="dt">lang=id</td></tr><tr><td class="st good">Pass</td><td class="lbl">Meta viewport responsif</td><td class="wt">4</td><td class="dt">width=device-width, initial-scale=1</td></tr><tr><td class="st good">Pass</td><td class="lbl">Gambar punya atribut alt</td><td class="wt">8</td><td class="dt">27/27 gambar ber-alt</td></tr><tr><td class="st good">Pass</td><td class="lbl">Open Graph lengkap</td><td class="wt">7</td><td class="dt">4/4 tag</td></tr><tr><td class="st good">Pass</td><td class="lbl">Twitter/X card</td><td class="wt">4</td><td class="dt">summary_large_image</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tautan internal</td><td class="wt">5</td><td class="dt">49 tautan internal</td></tr><tr><td class="st good">Pass</td><td class="lbl">URL bersih &amp; mudah dibaca</td><td class="wt">3</td><td class="dt">tanpa query, huruf kecil, tanpa garis bawah</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">Silicagel.co.id</span><span class="sum-score good">92 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">Judul halaman (title)</td><td class="wt">10</td><td class="dt">56 karakter</td></tr><tr><td class="st good">Pass</td><td class="lbl">Meta description</td><td class="wt">10</td><td class="dt">155 karakter</td></tr><tr><td class="st good">Pass</td><td class="lbl">Canonical menunjuk ke URL ini</td><td class="wt">8</td><td class="dt">https://silicagel.co.id/</td></tr><tr><td class="st good">Pass</td><td class="lbl">Halaman boleh diindeks</td><td class="wt">5</td><td class="dt">meta robots: index,follow</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tepat satu H1</td><td class="wt">8</td><td class="dt">H1: “Silica gel &amp; desiccant, dari produksi hingga custom branding”</td></tr><tr><td class="st good">Pass</td><td class="lbl">Struktur subjudul (H2)</td><td class="wt">5</td><td class="dt">9 H2</td></tr><tr><td class="st good">Pass</td><td class="lbl">Urutan heading tanpa lompatan</td><td class="wt">4</td><td class="dt">rapi</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Kedalaman konten</td><td class="wt">15</td><td class="dt">371 kata di konten utama</td></tr><tr><td class="st good">Pass</td><td class="lbl">Atribut bahasa (&lt;html lang&gt;)</td><td class="wt">4</td><td class="dt">lang=id</td></tr><tr><td class="st good">Pass</td><td class="lbl">Meta viewport responsif</td><td class="wt">4</td><td class="dt">width=device-width,initial-scale=1</td></tr><tr><td class="st good">Pass</td><td class="lbl">Gambar punya atribut alt</td><td class="wt">8</td><td class="dt">20/20 gambar ber-alt</td></tr><tr><td class="st good">Pass</td><td class="lbl">Open Graph lengkap</td><td class="wt">7</td><td class="dt">4/4 tag</td></tr><tr><td class="st good">Pass</td><td class="lbl">Twitter/X card</td><td class="wt">4</td><td class="dt">summary_large_image</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tautan internal</td><td class="wt">5</td><td class="dt">76 tautan internal</td></tr><tr><td class="st good">Pass</td><td class="lbl">URL bersih &amp; mudah dibaca</td><td class="wt">3</td><td class="dt">tanpa query, huruf kecil, tanpa garis bawah</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">silicagel.id (ours)</span><span class="sum-score low">35 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st low">Fail</td><td class="lbl">Judul halaman (title)</td><td class="wt">10</td><td class="dt">0 karakter (tidak ada)</td></tr><tr><td class="st low">Fail</td><td class="lbl">Meta description</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">Canonical menunjuk ke URL ini</td><td class="wt">8</td><td class="dt">tidak ada &lt;link rel=canonical&gt;</td></tr><tr><td class="st good">Pass</td><td class="lbl">Halaman boleh diindeks</td><td class="wt">5</td><td class="dt">tidak ada meta robots (boleh diindeks)</td></tr><tr><td class="st low">Fail</td><td class="lbl">Tepat satu H1</td><td class="wt">8</td><td class="dt">tidak ada H1</td></tr><tr><td class="st low">Fail</td><td class="lbl">Struktur subjudul (H2)</td><td class="wt">5</td><td class="dt">0 H2</td></tr><tr><td class="st good">Pass</td><td class="lbl">Urutan heading tanpa lompatan</td><td class="wt">4</td><td class="dt">rapi</td></tr><tr><td class="st good">Pass</td><td class="lbl">Kedalaman konten</td><td class="wt">15</td><td class="dt">1.090 kata di konten utama</td></tr><tr><td class="st low">Fail</td><td class="lbl">Atribut bahasa (&lt;html lang&gt;)</td><td class="wt">4</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">Meta viewport responsif</td><td class="wt">4</td><td class="dt">tidak ada</td></tr><tr><td class="st good">Pass</td><td class="lbl">Gambar punya atribut alt</td><td class="wt">8</td><td class="dt">tidak ada gambar di konten</td></tr><tr><td class="st low">Fail</td><td class="lbl">Open Graph lengkap</td><td class="wt">7</td><td class="dt">0/4 tag (kurang: og:title, og:description, og:image, og:url)</td></tr><tr><td class="st low">Fail</td><td class="lbl">Twitter/X card</td><td class="wt">4</td><td class="dt">tidak ada twitter:card</td></tr><tr><td class="st low">Fail</td><td class="lbl">Tautan internal</td><td class="wt">5</td><td class="dt">0 tautan internal</td></tr><tr><td class="st good">Pass</td><td class="lbl">URL bersih &amp; mudah dibaca</td><td class="wt">3</td><td class="dt">tanpa query, huruf kecil, tanpa garis bawah</td></tr></tbody>
+</table>
+  </details><details class="site-det"><summary><span class="who2">Silicagel Indonesia</span><span class="sum-score nodata">no data</span></summary></details>
+</article>
+<article class="cat" id="detail-schema">
+  <h3>Structured data <span class="w">weight 10%</span></h3>
+  <p>Valid, complete JSON-LD: Organization, WebSite, BreadcrumbList, WebPage, FAQ/HowTo, sameAs, dates.</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">Lakban.co.id</span><span class="sum-score good">94 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">JSON-LD ada di halaman</td><td class="wt">10</td><td class="dt">1 blok &lt;script type=application/ld+json&gt;</td></tr><tr><td class="st good">Pass</td><td class="lbl">Semua blok JSON-LD valid</td><td class="wt">10</td><td class="dt">1/1 blok valid</td></tr><tr><td class="st good">Pass</td><td class="lbl">Organization / LocalBusiness</td><td class="wt">12</td><td class="dt">ada: Organization</td></tr><tr><td class="st good">Pass</td><td class="lbl">WebSite</td><td class="wt">8</td><td class="dt">ada</td></tr><tr><td class="st good">Pass</td><td class="lbl">BreadcrumbList</td><td class="wt">10</td><td class="dt">ada</td></tr><tr><td class="st good">Pass</td><td class="lbl">WebPage / CollectionPage</td><td class="wt">8</td><td class="dt">WebPage</td></tr><tr><td class="st low">Fail</td><td class="lbl">FAQPage / HowTo (tanya-jawab)</td><td class="wt">6</td><td class="dt">tidak ada di beranda</td></tr><tr><td class="st good">Pass</td><td class="lbl">@id dipakai untuk node utama</td><td class="wt">6</td><td class="dt">5/5 node punya @id</td></tr><tr><td class="st good">Pass</td><td class="lbl">Organization lengkap (name, url, logo, sameAs)</td><td class="wt">8</td><td class="dt">4/4: name, url, logo, sameAs</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tidak ada tipe ganda di blok terpisah</td><td class="wt">6</td><td class="dt">tidak ada duplikat</td></tr><tr><td class="st good">Pass</td><td class="lbl">Microdata / RDFa</td><td class="wt">3</td><td class="dt">itemscope ditemukan</td></tr><tr><td class="st good">Pass</td><td class="lbl">Jumlah blok wajar (1–6)</td><td class="wt">3</td><td class="dt">1 blok</td></tr><tr><td class="st good">Pass</td><td class="lbl">sameAs (profil sosial / entitas)</td><td class="wt">5</td><td class="dt">5 tautan sameAs</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tanggal modified / published di schema</td><td class="wt">5</td><td class="dt">modified 2026-06-30 · published 2020-11-24</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">CV Ady Water (Indotrading)</span><span class="sum-score mid">61 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">JSON-LD ada di halaman</td><td class="wt">10</td><td class="dt">2 blok &lt;script type=application/ld+json&gt;</td></tr><tr><td class="st good">Pass</td><td class="lbl">Semua blok JSON-LD valid</td><td class="wt">10</td><td class="dt">2/2 blok valid</td></tr><tr><td class="st good">Pass</td><td class="lbl">Organization / LocalBusiness</td><td class="wt">12</td><td class="dt">ada: LocalBusiness</td></tr><tr><td class="st good">Pass</td><td class="lbl">WebSite</td><td class="wt">8</td><td class="dt">ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">BreadcrumbList</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">WebPage / CollectionPage</td><td class="wt">8</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">FAQPage / HowTo (tanya-jawab)</td><td class="wt">6</td><td class="dt">tidak ada di beranda</td></tr><tr><td class="st good">Pass</td><td class="lbl">@id dipakai untuk node utama</td><td class="wt">6</td><td class="dt">1/2 node punya @id</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Organization lengkap (name, url, logo, sameAs)</td><td class="wt">8</td><td class="dt">3/4: name, url, logo — kurang: sameAs</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tidak ada tipe ganda di blok terpisah</td><td class="wt">6</td><td class="dt">tidak ada duplikat</td></tr><tr><td class="st low">Fail</td><td class="lbl">Microdata / RDFa</td><td class="wt">3</td><td class="dt">tidak dipakai (cukup JSON-LD bila lengkap)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Jumlah blok wajar (1–6)</td><td class="wt">3</td><td class="dt">2 blok</td></tr><tr><td class="st low">Fail</td><td class="lbl">sameAs (profil sosial / entitas)</td><td class="wt">5</td><td class="dt">tidak ada sameAs</td></tr><tr><td class="st low">Fail</td><td class="lbl">Tanggal modified / published di schema</td><td class="wt">5</td><td class="dt">tidak ada tanggal</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">Silicagel.co.id</span><span class="sum-score mid">61 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">JSON-LD ada di halaman</td><td class="wt">10</td><td class="dt">2 blok &lt;script type=application/ld+json&gt;</td></tr><tr><td class="st good">Pass</td><td class="lbl">Semua blok JSON-LD valid</td><td class="wt">10</td><td class="dt">2/2 blok valid</td></tr><tr><td class="st good">Pass</td><td class="lbl">Organization / LocalBusiness</td><td class="wt">12</td><td class="dt">ada: Organization</td></tr><tr><td class="st good">Pass</td><td class="lbl">WebSite</td><td class="wt">8</td><td class="dt">ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">BreadcrumbList</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">WebPage / CollectionPage</td><td class="wt">8</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">FAQPage / HowTo (tanya-jawab)</td><td class="wt">6</td><td class="dt">tidak ada di beranda</td></tr><tr><td class="st good">Pass</td><td class="lbl">@id dipakai untuk node utama</td><td class="wt">6</td><td class="dt">2/2 node punya @id</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Organization lengkap (name, url, logo, sameAs)</td><td class="wt">8</td><td class="dt">3/4: name, url, logo — kurang: sameAs</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tidak ada tipe ganda di blok terpisah</td><td class="wt">6</td><td class="dt">tidak ada duplikat</td></tr><tr><td class="st low">Fail</td><td class="lbl">Microdata / RDFa</td><td class="wt">3</td><td class="dt">tidak dipakai (cukup JSON-LD bila lengkap)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Jumlah blok wajar (1–6)</td><td class="wt">3</td><td class="dt">2 blok</td></tr><tr><td class="st low">Fail</td><td class="lbl">sameAs (profil sosial / entitas)</td><td class="wt">5</td><td class="dt">tidak ada sameAs</td></tr><tr><td class="st low">Fail</td><td class="lbl">Tanggal modified / published di schema</td><td class="wt">5</td><td class="dt">tidak ada tanggal</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">silicagel.id (ours)</span><span class="sum-score low">6 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st low">Fail</td><td class="lbl">JSON-LD ada di halaman</td><td class="wt">10</td><td class="dt">tidak ada JSON-LD</td></tr><tr><td class="st low">Fail</td><td class="lbl">Semua blok JSON-LD valid</td><td class="wt">10</td><td class="dt">tidak ada blok</td></tr><tr><td class="st low">Fail</td><td class="lbl">Organization / LocalBusiness</td><td class="wt">12</td><td class="dt">tidak ada — mesin pencari sulit mengenali entitas bisnis</td></tr><tr><td class="st low">Fail</td><td class="lbl">WebSite</td><td class="wt">8</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">BreadcrumbList</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">WebPage / CollectionPage</td><td class="wt">8</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">FAQPage / HowTo (tanya-jawab)</td><td class="wt">6</td><td class="dt">tidak ada di beranda</td></tr><tr><td class="st low">Fail</td><td class="lbl">@id dipakai untuk node utama</td><td class="wt">6</td><td class="dt">0/0 node punya @id</td></tr><tr><td class="st low">Fail</td><td class="lbl">Organization lengkap (name, url, logo, sameAs)</td><td class="wt">8</td><td class="dt">tidak ada Organization</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tidak ada tipe ganda di blok terpisah</td><td class="wt">6</td><td class="dt">tidak ada duplikat</td></tr><tr><td class="st low">Fail</td><td class="lbl">Microdata / RDFa</td><td class="wt">3</td><td class="dt">tidak dipakai (cukup JSON-LD bila lengkap)</td></tr><tr><td class="st low">Fail</td><td class="lbl">Jumlah blok wajar (1–6)</td><td class="wt">3</td><td class="dt">tidak ada blok</td></tr><tr><td class="st low">Fail</td><td class="lbl">sameAs (profil sosial / entitas)</td><td class="wt">5</td><td class="dt">tidak ada sameAs</td></tr><tr><td class="st low">Fail</td><td class="lbl">Tanggal modified / published di schema</td><td class="wt">5</td><td class="dt">tidak ada tanggal</td></tr></tbody>
+</table>
+  </details><details class="site-det"><summary><span class="who2">Silicagel Indonesia</span><span class="sum-score nodata">no data</span></summary></details>
+</article>
+<article class="cat" id="detail-aeo">
+  <h3>AEO <span class="w">weight 10%</span></h3>
+  <p>Answer Engine Optimization: ready to be quoted as a direct answer (FAQ, question headings, concise answers, lists, tables).</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">Lakban.co.id</span><span class="sum-score low">43 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">Blok FAQ (schema FAQPage / &lt;details&gt; / kelas faq)</td><td class="wt">15</td><td class="dt">ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">Heading berbentuk pertanyaan (H2/H3)</td><td class="wt">15</td><td class="dt">0 heading pertanyaan</td></tr><tr><td class="st low">Fail</td><td class="lbl">Jawaban ringkas (15–90 kata) tepat setelah pertanyaan</td><td class="wt">15</td><td class="dt">tidak ada heading pertanyaan</td></tr><tr><td class="st good">Pass</td><td class="lbl">Daftar poin (bullet / bernomor)</td><td class="wt">8</td><td class="dt">6 daftar</td></tr><tr><td class="st low">Fail</td><td class="lbl">Tabel perbandingan / data</td><td class="wt">8</td><td class="dt">0 tabel</td></tr><tr><td class="st low">Fail</td><td class="lbl">Langkah-langkah (HowTo / daftar bernomor)</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st good">Pass</td><td class="lbl">Paragraf ringkas (≤ 80 kata)</td><td class="wt">8</td><td class="dt">16/16 paragraf ringkas</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Pembuka setelah H1 siap jadi cuplikan (30–80 kata)</td><td class="wt">8</td><td class="dt">paragraf pembuka 16 kata (ideal 30–80)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Kalimat definisi (“X adalah …”)</td><td class="wt">8</td><td class="dt">7 kalimat definisi</td></tr><tr><td class="st low">Fail</td><td class="lbl">Penanda speakable</td><td class="wt">5</td><td class="dt">tidak ada (opsional)</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">CV Ady Water (Indotrading)</span><span class="sum-score low">37 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st low">Fail</td><td class="lbl">Blok FAQ (schema FAQPage / &lt;details&gt; / kelas faq)</td><td class="wt">15</td><td class="dt">tidak ditemukan di beranda</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Heading berbentuk pertanyaan (H2/H3)</td><td class="wt">15</td><td class="dt">1 heading pertanyaan (mis. “Butuh penawaran harga?”)</td></tr><tr><td class="st low">Fail</td><td class="lbl">Jawaban ringkas (15–90 kata) tepat setelah pertanyaan</td><td class="wt">15</td><td class="dt">0 dari 1 heading pertanyaan punya jawaban ringkas</td></tr><tr><td class="st good">Pass</td><td class="lbl">Daftar poin (bullet / bernomor)</td><td class="wt">8</td><td class="dt">6 daftar</td></tr><tr><td class="st low">Fail</td><td class="lbl">Tabel perbandingan / data</td><td class="wt">8</td><td class="dt">0 tabel</td></tr><tr><td class="st good">Pass</td><td class="lbl">Langkah-langkah (HowTo / daftar bernomor)</td><td class="wt">10</td><td class="dt">daftar bernomor 4 langkah</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Paragraf ringkas (≤ 80 kata)</td><td class="wt">8</td><td class="dt">1/2 paragraf ringkas</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Pembuka setelah H1 siap jadi cuplikan (30–80 kata)</td><td class="wt">8</td><td class="dt">paragraf pembuka 22 kata (ideal 30–80)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Kalimat definisi (“X adalah …”)</td><td class="wt">8</td><td class="dt">2 kalimat definisi</td></tr><tr><td class="st low">Fail</td><td class="lbl">Penanda speakable</td><td class="wt">5</td><td class="dt">tidak ada (opsional)</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">Silicagel.co.id</span><span class="sum-score low">35 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st low">Fail</td><td class="lbl">Blok FAQ (schema FAQPage / &lt;details&gt; / kelas faq)</td><td class="wt">15</td><td class="dt">tidak ditemukan di beranda</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Heading berbentuk pertanyaan (H2/H3)</td><td class="wt">15</td><td class="dt">1 heading pertanyaan (mis. “Siap melindungi produk Anda?”)</td></tr><tr><td class="st low">Fail</td><td class="lbl">Jawaban ringkas (15–90 kata) tepat setelah pertanyaan</td><td class="wt">15</td><td class="dt">0 dari 1 heading pertanyaan punya jawaban ringkas</td></tr><tr><td class="st good">Pass</td><td class="lbl">Daftar poin (bullet / bernomor)</td><td class="wt">8</td><td class="dt">2 daftar</td></tr><tr><td class="st low">Fail</td><td class="lbl">Tabel perbandingan / data</td><td class="wt">8</td><td class="dt">0 tabel</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Langkah-langkah (HowTo / daftar bernomor)</td><td class="wt">10</td><td class="dt">daftar bernomor 6 langkah</td></tr><tr><td class="st good">Pass</td><td class="lbl">Paragraf ringkas (≤ 80 kata)</td><td class="wt">8</td><td class="dt">3/3 paragraf ringkas</td></tr><tr><td class="st good">Pass</td><td class="lbl">Pembuka setelah H1 siap jadi cuplikan (30–80 kata)</td><td class="wt">8</td><td class="dt">paragraf pembuka 37 kata</td></tr><tr><td class="st low">Fail</td><td class="lbl">Kalimat definisi (“X adalah …”)</td><td class="wt">8</td><td class="dt">0 kalimat definisi</td></tr><tr><td class="st low">Fail</td><td class="lbl">Penanda speakable</td><td class="wt">5</td><td class="dt">tidak ada (opsional)</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">silicagel.id (ours)</span><span class="sum-score low">8 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st low">Fail</td><td class="lbl">Blok FAQ (schema FAQPage / &lt;details&gt; / kelas faq)</td><td class="wt">15</td><td class="dt">tidak ditemukan di beranda</td></tr><tr><td class="st low">Fail</td><td class="lbl">Heading berbentuk pertanyaan (H2/H3)</td><td class="wt">15</td><td class="dt">0 heading pertanyaan</td></tr><tr><td class="st low">Fail</td><td class="lbl">Jawaban ringkas (15–90 kata) tepat setelah pertanyaan</td><td class="wt">15</td><td class="dt">tidak ada heading pertanyaan</td></tr><tr><td class="st low">Fail</td><td class="lbl">Daftar poin (bullet / bernomor)</td><td class="wt">8</td><td class="dt">0 daftar</td></tr><tr><td class="st low">Fail</td><td class="lbl">Tabel perbandingan / data</td><td class="wt">8</td><td class="dt">0 tabel</td></tr><tr><td class="st low">Fail</td><td class="lbl">Langkah-langkah (HowTo / daftar bernomor)</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">Paragraf ringkas (≤ 80 kata)</td><td class="wt">8</td><td class="dt">tidak ada paragraf ≥ 20 kata</td></tr><tr><td class="st low">Fail</td><td class="lbl">Pembuka setelah H1 siap jadi cuplikan (30–80 kata)</td><td class="wt">8</td><td class="dt">tidak ada paragraf setelah H1</td></tr><tr><td class="st good">Pass</td><td class="lbl">Kalimat definisi (“X adalah …”)</td><td class="wt">8</td><td class="dt">2 kalimat definisi</td></tr><tr><td class="st low">Fail</td><td class="lbl">Penanda speakable</td><td class="wt">5</td><td class="dt">tidak ada (opsional)</td></tr></tbody>
+</table>
+  </details><details class="site-det"><summary><span class="who2">Silicagel Indonesia</span><span class="sum-score nodata">no data</span></summary></details>
+</article>
+<article class="cat" id="detail-geo">
+  <h3>GEO <span class="w">weight 15%</span></h3>
+  <p>Generative Engine Optimization: AI bot access in robots.txt, llms.txt, sources/citations, freshness, entities, data, markdown negotiation.</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">Lakban.co.id</span><span class="sum-score mid">67 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">Bot AI diizinkan di robots.txt</td><td class="wt">20</td><td class="dt">8/8 bot diizinkan</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tanpa meta noai / noimageai</td><td class="wt">5</td><td class="dt">tidak ada pemblokiran AI</td></tr><tr><td class="st low">Fail</td><td class="lbl">/llms.txt (peta konten untuk LLM)</td><td class="wt">15</td><td class="dt">HTTP 404 (tidak ada)</td></tr><tr><td class="st low">Fail</td><td class="lbl">/llms-full.txt (isi lengkap untuk LLM)</td><td class="wt">5</td><td class="dt">HTTP 404 (tidak ada)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Sitemap terbaca</td><td class="wt">5</td><td class="dt">214 URL (3 sub-sitemap)</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Rujukan / tautan keluar (sumber, standar, data)</td><td class="wt">8</td><td class="dt">2 tautan keluar non-sosial (mis. maps.google.com)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Kesegaran konten (diperbarui ≤ 1 tahun)</td><td class="wt">8</td><td class="dt">2026-06-30 (173 hari lalu)</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Penulis / identitas entitas jelas</td><td class="wt">8</td><td class="dt">profil entitas: 5 sameAs</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Angka, satuan, data konkret</td><td class="wt">6</td><td class="dt">3 data numerik (mis. 90%, 240%, 20 tahun)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Nilai unik: tabel / kalkulator / interaksi</td><td class="wt">5</td><td class="dt">ada form / input interaktif</td></tr><tr><td class="st good">Pass</td><td class="lbl">Nama entitas konsisten (schema &amp; title)</td><td class="wt">5</td><td class="dt">nama entitas “Tunas Mitra Makmur” ada di title</td></tr><tr><td class="st low">Fail</td><td class="lbl">Negosiasi konten markdown untuk LLM</td><td class="wt">5</td><td class="dt">tidak ada negosiasi markdown</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konten terbaca tanpa JavaScript</td><td class="wt">5</td><td class="dt">945 kata di HTML mentah</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">CV Ady Water (Indotrading)</span><span class="sum-score low">52 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">Bot AI diizinkan di robots.txt</td><td class="wt">20</td><td class="dt">3/8 bot diizinkan · diblokir: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tanpa meta noai / noimageai</td><td class="wt">5</td><td class="dt">tidak ada pemblokiran AI</td></tr><tr><td class="st low">Fail</td><td class="lbl">/llms.txt (peta konten untuk LLM)</td><td class="wt">15</td><td class="dt">HTTP 404 (tidak ada)</td></tr><tr><td class="st low">Fail</td><td class="lbl">/llms-full.txt (isi lengkap untuk LLM)</td><td class="wt">5</td><td class="dt">HTTP 404 (tidak ada)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Sitemap terbaca</td><td class="wt">5</td><td class="dt">12804 URL (0 sub-sitemap)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Rujukan / tautan keluar (sumber, standar, data)</td><td class="wt">8</td><td class="dt">13 tautan keluar non-sosial (mis. indotrading.com)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Kesegaran konten (diperbarui ≤ 1 tahun)</td><td class="wt">8</td><td class="dt">2026-09-23 (88 hari lalu)</td></tr><tr><td class="st low">Fail</td><td class="lbl">Penulis / identitas entitas jelas</td><td class="wt">8</td><td class="dt">tidak ada penulis / sameAs</td></tr><tr><td class="st good">Pass</td><td class="lbl">Angka, satuan, data konkret</td><td class="wt">6</td><td class="dt">10 data numerik (mis. 14 Tahun, 9.999)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Nilai unik: tabel / kalkulator / interaksi</td><td class="wt">5</td><td class="dt">ada form / input interaktif</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Nama entitas konsisten (schema &amp; title)</td><td class="wt">5</td><td class="dt">nama entitas ada di schema tapi tidak di title</td></tr><tr><td class="st low">Fail</td><td class="lbl">Negosiasi konten markdown untuk LLM</td><td class="wt">5</td><td class="dt">tidak ada negosiasi markdown</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konten terbaca tanpa JavaScript</td><td class="wt">5</td><td class="dt">763 kata di HTML mentah</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">Silicagel.co.id</span><span class="sum-score low">46 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">Bot AI diizinkan di robots.txt</td><td class="wt">20</td><td class="dt">8/8 bot diizinkan</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tanpa meta noai / noimageai</td><td class="wt">5</td><td class="dt">tidak ada pemblokiran AI</td></tr><tr><td class="st low">Fail</td><td class="lbl">/llms.txt (peta konten untuk LLM)</td><td class="wt">15</td><td class="dt">HTTP 404 (tidak ada)</td></tr><tr><td class="st low">Fail</td><td class="lbl">/llms-full.txt (isi lengkap untuk LLM)</td><td class="wt">5</td><td class="dt">HTTP 404 (tidak ada)</td></tr><tr><td class="st good">Pass</td><td class="lbl">Sitemap terbaca</td><td class="wt">5</td><td class="dt">48 URL (0 sub-sitemap)</td></tr><tr><td class="st low">Fail</td><td class="lbl">Rujukan / tautan keluar (sumber, standar, data)</td><td class="wt">8</td><td class="dt">0 tautan keluar non-sosial</td></tr><tr><td class="st low">Fail</td><td class="lbl">Kesegaran konten (diperbarui ≤ 1 tahun)</td><td class="wt">8</td><td class="dt">tidak ada tanggal modified</td></tr><tr><td class="st low">Fail</td><td class="lbl">Penulis / identitas entitas jelas</td><td class="wt">8</td><td class="dt">tidak ada penulis / sameAs</td></tr><tr><td class="st good">Pass</td><td class="lbl">Angka, satuan, data konkret</td><td class="wt">6</td><td class="dt">7 data numerik (mis. 100 g, 250 g, 5 g, 100 gram)</td></tr><tr><td class="st low">Fail</td><td class="lbl">Nilai unik: tabel / kalkulator / interaksi</td><td class="wt">5</td><td class="dt">tidak ada elemen interaktif</td></tr><tr><td class="st good">Pass</td><td class="lbl">Nama entitas konsisten (schema &amp; title)</td><td class="wt">5</td><td class="dt">nama entitas “Silicagel.co.id” ada di title</td></tr><tr><td class="st low">Fail</td><td class="lbl">Negosiasi konten markdown untuk LLM</td><td class="wt">5</td><td class="dt">tidak ada negosiasi markdown</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konten terbaca tanpa JavaScript</td><td class="wt">5</td><td class="dt">531 kata di HTML mentah</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">silicagel.id (ours)</span><span class="sum-score mid">60 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">Bot AI diizinkan di robots.txt</td><td class="wt">20</td><td class="dt">8/8 bot diizinkan</td></tr><tr><td class="st good">Pass</td><td class="lbl">Tanpa meta noai / noimageai</td><td class="wt">5</td><td class="dt">tidak ada pemblokiran AI</td></tr><tr><td class="st good">Pass</td><td class="lbl">/llms.txt (peta konten untuk LLM)</td><td class="wt">15</td><td class="dt">HTTP 200 · 10242 B</td></tr><tr><td class="st good">Pass</td><td class="lbl">/llms-full.txt (isi lengkap untuk LLM)</td><td class="wt">5</td><td class="dt">HTTP 200 · 776579 B</td></tr><tr><td class="st good">Pass</td><td class="lbl">Sitemap terbaca</td><td class="wt">5</td><td class="dt">66 URL (3 sub-sitemap)</td></tr><tr><td class="st low">Fail</td><td class="lbl">Rujukan / tautan keluar (sumber, standar, data)</td><td class="wt">8</td><td class="dt">0 tautan keluar non-sosial</td></tr><tr><td class="st low">Fail</td><td class="lbl">Kesegaran konten (diperbarui ≤ 1 tahun)</td><td class="wt">8</td><td class="dt">tidak ada tanggal modified</td></tr><tr><td class="st low">Fail</td><td class="lbl">Penulis / identitas entitas jelas</td><td class="wt">8</td><td class="dt">tidak ada penulis / sameAs</td></tr><tr><td class="st low">Fail</td><td class="lbl">Angka, satuan, data konkret</td><td class="wt">6</td><td class="dt">0 data numerik</td></tr><tr><td class="st low">Fail</td><td class="lbl">Nilai unik: tabel / kalkulator / interaksi</td><td class="wt">5</td><td class="dt">tidak ada elemen interaktif</td></tr><tr><td class="st low">Fail</td><td class="lbl">Nama entitas konsisten (schema &amp; title)</td><td class="wt">5</td><td class="dt">tidak ada nama entitas di schema</td></tr><tr><td class="st good">Pass</td><td class="lbl">Negosiasi konten markdown untuk LLM</td><td class="wt">5</td><td class="dt">Accept: text/markdown → text/markdown; charset=utf-8</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konten terbaca tanpa JavaScript</td><td class="wt">5</td><td class="dt">1090 kata di HTML mentah</td></tr></tbody>
+</table>
+  </details><details class="site-det"><summary><span class="who2">Silicagel Indonesia</span><span class="sum-score nodata">no data</span></summary></details>
+</article>
+<article class="cat" id="detail-aio">
+  <h3>AIO <span class="w">weight 15%</span></h3>
+  <p>AI Optimization: machine readability — rich schema, semantic HTML, llms.txt, sitemap, feeds, content without JS.</p>
+  
+  <details class="site-det">
+    <summary><span class="who2">Lakban.co.id</span><span class="sum-score mid">70 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st good">Pass</td><td class="lbl">Schema kaya (≥ 3 tipe berbeda)</td><td class="wt">15</td><td class="dt">5 tipe: BreadcrumbList, ImageObject, Organization, WebPage, WebSite</td></tr><tr><td class="st mid">Partial</td><td class="lbl">HTML semantik (header, nav, main, footer/article)</td><td class="wt">10</td><td class="dt">2/5: header, footer</td></tr><tr><td class="st low">Fail</td><td class="lbl">llms.txt + llms-full.txt</td><td class="wt">15</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">Konten tersedia dalam markdown</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st good">Pass</td><td class="lbl">Sitemap XML valid (≥ 5 URL)</td><td class="wt">10</td><td class="dt">214 URL</td></tr><tr><td class="st good">Pass</td><td class="lbl">robots.txt: bot AI diizinkan + sitemap disebut</td><td class="wt">10</td><td class="dt">bot AI 100% · sitemap disebut</td></tr><tr><td class="st good">Pass</td><td class="lbl">Open Graph lengkap</td><td class="wt">5</td><td class="dt">4/4 tag</td></tr><tr><td class="st good">Pass</td><td class="lbl">Feed RSS / Atom / JSON</td><td class="wt">5</td><td class="dt">https://lakban.co.id/feed/</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konten utama ada di HTML (tanpa JS)</td><td class="wt">10</td><td class="dt">945 kata</td></tr><tr><td class="st good">Pass</td><td class="lbl">HTTPS + kompresi respons</td><td class="wt">5</td><td class="dt">HTTPS · gzip</td></tr><tr><td class="st good">Pass</td><td class="lbl">Canonical + robots.txt + sitemap konsisten ada</td><td class="wt">5</td><td class="dt">canonical ✓ · robots ✓ · sitemap ✓</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">CV Ady Water (Indotrading)</span><span class="sum-score mid">62 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">Schema kaya (≥ 3 tipe berbeda)</td><td class="wt">15</td><td class="dt">2 tipe: LocalBusiness, WebSite</td></tr><tr><td class="st good">Pass</td><td class="lbl">HTML semantik (header, nav, main, footer/article)</td><td class="wt">10</td><td class="dt">5/5: header, nav, main, footer, article</td></tr><tr><td class="st low">Fail</td><td class="lbl">llms.txt + llms-full.txt</td><td class="wt">15</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">Konten tersedia dalam markdown</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st good">Pass</td><td class="lbl">Sitemap XML valid (≥ 5 URL)</td><td class="wt">10</td><td class="dt">12804 URL</td></tr><tr><td class="st mid">Partial</td><td class="lbl">robots.txt: bot AI diizinkan + sitemap disebut</td><td class="wt">10</td><td class="dt">bot AI 38% · sitemap disebut · diblokir: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot</td></tr><tr><td class="st good">Pass</td><td class="lbl">Open Graph lengkap</td><td class="wt">5</td><td class="dt">4/4 tag</td></tr><tr><td class="st low">Fail</td><td class="lbl">Feed RSS / Atom / JSON</td><td class="wt">5</td><td class="dt">tidak ada &lt;link rel=alternate&gt; feed</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konten utama ada di HTML (tanpa JS)</td><td class="wt">10</td><td class="dt">763 kata</td></tr><tr><td class="st good">Pass</td><td class="lbl">HTTPS + kompresi respons</td><td class="wt">5</td><td class="dt">HTTPS · gzip</td></tr><tr><td class="st good">Pass</td><td class="lbl">Canonical + robots.txt + sitemap konsisten ada</td><td class="wt">5</td><td class="dt">canonical ✓ · robots ✓ · sitemap ✓</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">Silicagel.co.id</span><span class="sum-score mid">66 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st mid">Partial</td><td class="lbl">Schema kaya (≥ 3 tipe berbeda)</td><td class="wt">15</td><td class="dt">2 tipe: Organization, WebSite</td></tr><tr><td class="st good">Pass</td><td class="lbl">HTML semantik (header, nav, main, footer/article)</td><td class="wt">10</td><td class="dt">4/5: header, nav, main, footer</td></tr><tr><td class="st low">Fail</td><td class="lbl">llms.txt + llms-full.txt</td><td class="wt">15</td><td class="dt">tidak ada</td></tr><tr><td class="st low">Fail</td><td class="lbl">Konten tersedia dalam markdown</td><td class="wt">10</td><td class="dt">tidak ada</td></tr><tr><td class="st good">Pass</td><td class="lbl">Sitemap XML valid (≥ 5 URL)</td><td class="wt">10</td><td class="dt">48 URL</td></tr><tr><td class="st good">Pass</td><td class="lbl">robots.txt: bot AI diizinkan + sitemap disebut</td><td class="wt">10</td><td class="dt">bot AI 100% · sitemap disebut</td></tr><tr><td class="st good">Pass</td><td class="lbl">Open Graph lengkap</td><td class="wt">5</td><td class="dt">4/4 tag</td></tr><tr><td class="st low">Fail</td><td class="lbl">Feed RSS / Atom / JSON</td><td class="wt">5</td><td class="dt">tidak ada &lt;link rel=alternate&gt; feed</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konten utama ada di HTML (tanpa JS)</td><td class="wt">10</td><td class="dt">531 kata</td></tr><tr><td class="st good">Pass</td><td class="lbl">HTTPS + kompresi respons</td><td class="wt">5</td><td class="dt">HTTPS · gzip</td></tr><tr><td class="st good">Pass</td><td class="lbl">Canonical + robots.txt + sitemap konsisten ada</td><td class="wt">5</td><td class="dt">canonical ✓ · robots ✓ · sitemap ✓</td></tr></tbody>
+</table>
+  </details>
+  <details class="site-det">
+    <summary><span class="who2">silicagel.id (ours)</span><span class="sum-score mid">63 / 100</span></summary>
+    
+<table class="checks">
+  <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col" style="text-align:right">Weight</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr><td class="st low">Fail</td><td class="lbl">Schema kaya (≥ 3 tipe berbeda)</td><td class="wt">15</td><td class="dt">tidak ada tipe schema</td></tr><tr><td class="st low">Fail</td><td class="lbl">HTML semantik (header, nav, main, footer/article)</td><td class="wt">10</td><td class="dt">0/5: -</td></tr><tr><td class="st good">Pass</td><td class="lbl">llms.txt + llms-full.txt</td><td class="wt">15</td><td class="dt">keduanya ada</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konten tersedia dalam markdown</td><td class="wt">10</td><td class="dt">negosiasi Accept berhasil</td></tr><tr><td class="st good">Pass</td><td class="lbl">Sitemap XML valid (≥ 5 URL)</td><td class="wt">10</td><td class="dt">66 URL</td></tr><tr><td class="st good">Pass</td><td class="lbl">robots.txt: bot AI diizinkan + sitemap disebut</td><td class="wt">10</td><td class="dt">bot AI 100% · sitemap disebut</td></tr><tr><td class="st low">Fail</td><td class="lbl">Open Graph lengkap</td><td class="wt">5</td><td class="dt">0/4 tag</td></tr><tr><td class="st low">Fail</td><td class="lbl">Feed RSS / Atom / JSON</td><td class="wt">5</td><td class="dt">tidak ada &lt;link rel=alternate&gt; feed</td></tr><tr><td class="st good">Pass</td><td class="lbl">Konten utama ada di HTML (tanpa JS)</td><td class="wt">10</td><td class="dt">1090 kata</td></tr><tr><td class="st good">Pass</td><td class="lbl">HTTPS + kompresi respons</td><td class="wt">5</td><td class="dt">HTTPS · gzip</td></tr><tr><td class="st mid">Partial</td><td class="lbl">Canonical + robots.txt + sitemap konsisten ada</td><td class="wt">5</td><td class="dt">canonical ✗ · robots ✓ · sitemap ✓</td></tr></tbody>
+</table>
+  </details><details class="site-det"><summary><span class="who2">Silicagel Indonesia</span><span class="sum-score nodata">no data</span></summary></details>
+</article>
+</section>
+
+<section class="section" id="metodologi">
+  <h2>How scoring works</h2>
+  <p class="lead">Each category holds weighted checks that add up to a 0–100 score. The overall score is the weighted average of the categories with data; if Lighthouse did not run for a site, its weight is shared across the other categories and its column is marked “–”.</p>
+  <div class="method">
+    <div class="row"><b>Lighthouse</b><em>20%</em><span>Lighthouse mobile scores: Performance, SEO, Accessibility, Best Practices, plus lab Core Web Vitals (LCP, CLS, TBT).</span></div><div class="row"><b>TTFB</b><em>15%</em><span>Time to first byte (median of 4 spaced requests). Good target ≤ 800 ms; poor &gt; 1,800 ms.</span></div><div class="row"><b>On-page SEO</b><em>15%</em><span>Title, meta description, canonical, headings, content depth, image alt text, Open Graph, internal links.</span></div><div class="row"><b>Structured data</b><em>10%</em><span>Valid, complete JSON-LD: Organization, WebSite, BreadcrumbList, WebPage, FAQ/HowTo, sameAs, dates.</span></div><div class="row"><b>AEO</b><em>10%</em><span>Answer Engine Optimization: ready to be quoted as a direct answer (FAQ, question headings, concise answers, lists, tables).</span></div><div class="row"><b>GEO</b><em>15%</em><span>Generative Engine Optimization: AI bot access in robots.txt, llms.txt, sources/citations, freshness, entities, data, markdown negotiation.</span></div><div class="row"><b>AIO</b><em>15%</em><span>AI Optimization: machine readability — rich schema, semantic HTML, llms.txt, sitemap, feeds, content without JS.</span></div>
+  </div>
+  <ul>
+    <li><b>Scope:</b> each site's homepage only (one URL per site). Product or article pages are not crawled.</li>
+    <li><b>Measurement:</b> Mobile Lighthouse (Lighthouse 12.8.2). TTFB is measured from the GitHub Actions runner's location; location can affect absolute numbers, so compare sites consistently within the same report.</li>
+    <li><b>Content:</b> HTML is fetched without executing JavaScript. GEO/AEO/AIO scores are rule-based heuristics — not official Google or OpenAI tools.</li>
+    <li><b>Unreachable sites:</b> if a site blocks the runner (403/429), it is marked “unreachable” and left unranked. Try again on the next run.</li>
+    <li><b>Crawl etiquette:</b> public GET requests only (fewer than 12 per site), sequential, with pauses; no logins and no form submissions.</li>
+  </ul>
+</section>
+<footer class="foot">
+  <span>Generated automatically by <strong>seo-geo-audit</strong> · 2026-12-20T00:29:43+00:00</span>
+  <span>The full interactive report lives in the <code>report/</code> folder and the GitHub Actions artifact.</span>
+</footer>
+</div>
 </body>
 </html>
