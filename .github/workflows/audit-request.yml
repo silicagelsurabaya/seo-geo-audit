@@ -53,9 +53,13 @@ jobs:
         id: issue
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || github.event.inputs.issue_number || inputs.issue_number }}
         run: |
           set -euo pipefail
+          if [ -z "${ISSUE_NUMBER:-}" ]; then
+            echo "::error::Nomor issue kosong. Jalankan ulang lewat tab Actions → 'Audit permintaan (1x per akun)' → Run workflow, lalu isi kolom 'Nomor issue permintaan audit' (mis. 3)."
+            exit 1
+          fi
           gh issue view "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --json number,body,author,state,url > /tmp/issue.json
           jq -r '.body // ""' /tmp/issue.json > /tmp/issue.md
           {
