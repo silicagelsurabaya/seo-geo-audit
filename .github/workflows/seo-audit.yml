@@ -60,7 +60,9 @@ jobs:
           if-no-files-found: warn
 
       - name: Publikasikan ke docs/ (GitHub Pages)
-        if: always()
+        # Hanya terbitkan bila audit berhasil menilai situs utama; laporan dari run
+        # yang gagal (mis. jaringan runner putus) cukup masuk artifact, jangan menimpa docs/.
+        if: success()
         run: |
           mkdir -p docs
           # Versi Indonesia (index.html) + versi Inggris (index.en.html); halaman memilih sesuai bahasa browser.
