@@ -128,6 +128,20 @@ def run(page, site: dict) -> list[dict]:
         ratio, detail = 0.0, "tidak ada negosiasi markdown"
     out.append(chk("geo_markdown", "Negosiasi konten markdown untuk LLM", 5, ratio, detail))
 
+    # Kebalikannya: cache/proxy tidak boleh menyajikan markdown ke klien yang minta HTML.
+    variant = site.get("variant")
+    if not variant:
+        v_ratio, v_detail = 1.0, "semua permintaan Accept: text/html mendapat HTML"
+    else:
+        sam = (site.get("ttfb") or {}).get("samples") or []
+        bad = sum(1 for x in sam if x.get("ctype") and "html" not in x["ctype"])
+        v_detail = (f"{bad}/{len(sam)} permintaan HTML dapat {variant.get('content_type', '')[:40]} "
+                    f"({variant.get('bytes', 0)} B)")
+        if (site.get("variant_retry") or {}).get("got_html"):
+            v_detail += " — konten dinilai dari HTML setelah URL unik (cache-buster)"
+        v_ratio = 0.0
+    out.append(chk("geo_html_variant", "Beranda menyajikan HTML untuk Accept: text/html", 8, v_ratio, v_detail))
+
     words = word_count(page.body_text)
     out.append(chk("geo_no_js", "Konten terbaca tanpa JavaScript", 5,
                    1.0 if words >= 500 else (0.6 if words >= 250 else 0.2), f"{words} kata di HTML mentah"))
