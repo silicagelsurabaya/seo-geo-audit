@@ -217,6 +217,14 @@ class EndToEndTests(unittest.TestCase):
         self.assertIn("(ours)", en_md)
         self.assertIn("Needs work", en_md)
         self.assertIn("Biggest opportunities", en_md)
+        # situs tak terakses muncul sekali di tabel dan tidak dihitung di "rank X of Y"
+        report["sites"].append({**report["sites"][1], "slug": "mati", "name": "Situs Mati", "role": "competitor",
+                                "reachable": False, "error": "TimeoutError: timed out", "scores": {}, "overall": None, "rank": None})
+        report["sites"][0]["rank"] = 1
+        md2 = report_md.render(report)
+        self.assertEqual(md2.count("| – | Situs Mati |"), 1)
+        self.assertEqual(md2.count("Situs Mati"), 2)  # peringatan + satu baris tabel
+        self.assertIn("peringkat 1 dari 3", md2)
 
 
 if __name__ == "__main__":
