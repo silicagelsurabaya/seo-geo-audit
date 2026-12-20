@@ -28,6 +28,16 @@ def status_label(score, lang: str = "id") -> str:
     return {"kering": "Good", "waspada": "Fair", "lembap": "Needs work", "kosong": "No data"}[status_of(score)]
 
 
+def lighthouse_brief(site: dict) -> str:
+    """'Perf 36 · SEO 100 · A11y 72 · BP 71' dari data Lighthouse, atau '' bila tidak ada."""
+    lh = site.get("lighthouse") or {}
+    sc = lh.get("scores") or {}
+    if not sc:
+        return ""
+    return " · ".join(f"{label} {_n(sc.get(key))}" for key, label in
+                      (("performance", "Perf"), ("seo", "SEO"), ("accessibility", "A11y"), ("best-practices", "BP")))
+
+
 def render(report: dict, lang: str = "id") -> str:
     en = norm_lang(lang) == "en"
     t = (lambda id_text, en_text: en_text if en else id_text)
@@ -51,7 +61,20 @@ def render(report: dict, lang: str = "id") -> str:
         lines.append("")
         for s in sites:
             if s.get("error") and not s.get("reachable"):
-                lines.append(f"- ⚠️ **{s['name']}** {t('tidak dapat dinilai', 'could not be scored')}: {s['error'][:140]}")
+                note = ""
+                brief = lighthouse_brief(s)
+                if brief:
+                    note = t(f" — Lighthouse tetap terukur ({brief}), tidak dihitung ke total",
+                             f" — Lighthouse still ran ({brief}), not counted in the total")
+                lines.append(f"- ⚠️ **{s['name']}** {t('tidak dapat dinilai', 'could not be scored')}: {s['error'][:140]}{note}")
+    for s in sites:
+        v = s.get("variant")
+        if s.get("reachable") and v:
+            tail = ""
+            if (s.get("variant_retry") or {}).get("got_html"):
+                tail = t(" — konten dinilai dari HTML setelah URL unik", " — content scored from the HTML fetched with a unique URL")
+            lines.append(f"- ⚠️ **{s['name']}**: {t('beranda mengirim', 'homepage served')} {v.get('content_type', '')[:40]} "
+                         f"({v.get('bytes', 0)} B) {t('ke klien Accept: text/html', 'to an Accept: text/html client')}{tail}")
     lines.append("")
     lines.append(t("| # | Situs | Total | ", "| # | Site | Total | ") + " | ".join(c["short"] for c in cats) + " |")
     lines.append("|---:|---|---:|---:|" + "---:|" * len(cats))
@@ -62,7 +85,8 @@ def render(report: dict, lang: str = "id") -> str:
         lines.append("| " + " | ".join(row) + " |")
     unreachable = [s for s in sites if s.get("overall") is None]
     for s in unreachable:
-        lines.append("| – | " + s["name"] + " | – | " + " | ".join("–" for _ in cats) + " |")
+        sc = s.get("scores") or {}
+        lines.append("| – | " + s["name"] + " | – | " + " | ".join(_n(sc.get(c["id"])) for c in cats) + " |")
     lines.append("")
 
     primary = next((s for s in sites if s["role"] == "primary"), None)
@@ -77,7 +101,8 @@ def render(report: dict, lang: str = "id") -> str:
         leads, lags = [], []
         for c in cats:
             mine = primary["scores"].get(c["id"])
-            others = [s["scores"].get(c["id"]) for s in sites if s is not primary and s["scores"].get(c["id"]) is not None]
+            others = [s["scores"].get(c["id"]) for s in sites
+                      if s is not primary and s.get("reachable") and s["scores"].get(c["id"]) is not None]
             if mine is None or not others:
                 continue
             name = cat_label(c, lang)
