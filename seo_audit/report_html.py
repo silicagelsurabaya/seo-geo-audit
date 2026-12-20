@@ -5,7 +5,7 @@ import html
 import math
 from pathlib import Path
 
-from .report_md import opportunities, norm_lang, cat_label, cat_desc
+from .report_md import lighthouse_brief, opportunities, norm_lang, cat_label, cat_desc
 from .checks_ttfb import ttfb_score
 
 CSS_PATH = Path(__file__).with_name("report.css")
@@ -122,6 +122,21 @@ def _hero(report: dict) -> str:
             '<div class="mode"><span><b>Sample data.</b> This report was generated from a local test server to check the '
             'layout — it is not a measurement of real sites. Run the workflow on GitHub for real data.</span></div>',
         )
+    for s in sites:
+        v = s.get("variant")
+        if s.get("reachable") and v:
+            tail = ""
+            if (s.get("variant_retry") or {}).get("got_html"):
+                tail = tr(" Konten di bawah dinilai dari HTML yang diambil ulang dengan URL unik (cache-buster).",
+                          " The content below is scored from the HTML fetched again with a unique URL (cache-buster).")
+            banner += tr(
+                f'<div class="mode"><span><b>Varian cache tertukar.</b> {esc(s["name"])} mengirim '
+                f'<code>{esc(v.get("content_type", "")[:40])}</code> ({int(v.get("bytes", 0))} B) ke permintaan '
+                f'<code>Accept: text/html</code>.{tail} Ini masalah di server/cache situs, bukan di alat audit.</span></div>',
+                f'<div class="mode"><span><b>Cache served the wrong variant.</b> {esc(s["name"])} returned '
+                f'<code>{esc(v.get("content_type", "")[:40])}</code> ({int(v.get("bytes", 0))} B) for an '
+                f'<code>Accept: text/html</code> request.{tail} This is a server/cache issue, not an audit-tool issue.</span></div>',
+            )
     return f"""
 <header class="mast">
   <span><strong>seo-geo-audit</strong> · {tr("laporan audit visibilitas pencarian", "search visibility audit report")}</span>
@@ -146,6 +161,10 @@ def _board(report: dict) -> str:
         if not s.get("reachable"):
             extra = (f'<span class="why">{tr("Tidak dapat diakses", "Unreachable")}: '
                      f'{esc((s.get("error") or tr("tanpa keterangan", "no details"))[:90])}</span>')
+            brief = lighthouse_brief(s)
+            if brief:
+                extra += (f'<span class="why">{tr("Lighthouse tetap terukur", "Lighthouse still ran")}: '
+                          f'{esc(brief)} — {tr("tidak dihitung ke total karena kategori lain tidak tersedia", "not counted in the total because the other categories are unavailable")}</span>')
         verdict = (status_label(score) if score is not None
                    else (tr("Tidak dapat diakses", "Unreachable") if not s.get("reachable") else "–"))
         bar = "" if score is None else f'<span class="meter"><i style="--v:{score}%;--i:{i}"></i></span>'
@@ -350,8 +369,9 @@ def _lighthouse_section(report: dict) -> str:
         lcp = m.get("largest-contentful-paint", {}).get("display", "–")
         cls_v = m.get("cumulative-layout-shift", {}).get("display", "–")
         tbt = m.get("total-blocking-time", {}).get("display", "–")
+        partial = "" if s.get("reachable") else f' <sup title="{esc(tr("tidak dapat diakses", "unreachable"))}">†</sup>'
         rows.append(
-            f'<tr><th scope="row">{esc(s["name"])}<small style="display:block;font-weight:400;color:var(--muted)">{esc(s["host"])}</small></th>'
+            f'<tr><th scope="row">{esc(s["name"])}{partial}<small style="display:block;font-weight:400;color:var(--muted)">{esc(s["host"])}</small></th>'
             + cell("performance") + cell("seo") + cell("accessibility") + cell("best-practices")
             + f'<td class="num">{esc(lcp)}</td><td class="num">{esc(cls_v)}</td><td class="num">{esc(tbt)}</td></tr>'
         )
@@ -367,6 +387,11 @@ def _lighthouse_section(report: dict) -> str:
     <summary><span class="who2">{esc(s['name'])}</span><span class="sum-score {cls_of(sc.get('performance'))}">Perf {n(sc.get('performance'))}</span></summary>
     <ul class="lh-issues">{lis}</ul>
   </details>""")
+    partial_sites = [s for s in sites if not s.get("reachable")]
+    partial_note = ""
+    if partial_sites:
+        names = ", ".join(esc(s["name"]) for s in partial_sites)
+        partial_note = (f'<p class="note" style="margin-top:12px">† {tr("Halaman utama situs ini tidak dapat diambil runner untuk pemeriksaan konten, tetapi Lighthouse berhasil memuatnya. Skor Lighthouse-nya tetap ditampilkan di sini dan kolom kategori Lighthouse di matriks terisi; total tidak dihitung karena kategori lain tidak tersedia.", "The runner could not fetch this site’s homepage for the content checks, but Lighthouse did load it. Its Lighthouse scores are still shown here and the Lighthouse column in the matrix is filled; the total is not computed because the other categories are unavailable.")} ({names})</p>')
     return f"""
 <section class="section" id="lighthouse">
   <h2>Lighthouse (mobile)</h2>
@@ -377,6 +402,7 @@ def _lighthouse_section(report: dict) -> str:
       <tbody>{''.join(rows)}</tbody>
     </table>
   </div>
+  {partial_note}
   {''.join(details)}
 </section>"""
 
@@ -405,7 +431,7 @@ def _profile_section(report: dict) -> str:
         rows.append(f"""
       <tr>
         <th scope="row">{esc(s['name'])}{f' <span class="mark" style="font-size:.7rem;background:var(--good);color:#fff;padding:1px 7px;border-radius:99px">{tr("kita", "ours")}</span>' if _own(s, sites) else ''}
-          <small style="display:block;font-weight:400;color:var(--muted)">HTTP {esc(http.get('status'))} · {http.get('bytes', 0) / 1024:.0f} KB · {esc(http.get('cache') or tr('tanpa header cache', 'no cache header'))}</small></th>
+          <small style="display:block;font-weight:400;color:var(--muted)">HTTP {esc(http.get('status'))} · {esc(http.get('content_type') or '–')} · {http.get('bytes', 0) / 1024:.0f} KB · {esc(http.get('cache') or tr('tanpa header cache', 'no cache header'))}</small></th>
         <td class="txt"><b>{esc(page.get('title') or tr('tanpa title', 'no title'))}</b><br>{esc(page.get('description') or tr('tanpa meta description', 'no meta description'))}</td>
         <td class="num">{page.get('words', 0)}<br><small>{tr("kata", "words")}</small></td>
         <td class="num">{esc(size_str(llms))}</td>
@@ -503,7 +529,7 @@ def _methodology(report: dict) -> str:
     <li><b>{tr("Cakupan", "Scope")}:</b> {tr("hanya beranda tiap situs (satu URL per situs). Halaman produk/artikel tidak dirayapi.", "each site's homepage only (one URL per site). Product or article pages are not crawled.")}</li>
     <li><b>{tr("Pengukuran", "Measurement")}:</b> {tr("Lighthouse mobile", "Mobile Lighthouse")} ({lh_ver}). {tr("TTFB dari lokasi runner GitHub Actions; lokasi dapat memengaruhi angka absolut, jadi bandingkan tertib antar-situs pada laporan yang sama.", "TTFB is measured from the GitHub Actions runner's location; location can affect absolute numbers, so compare sites consistently within the same report.")}</li>
     <li><b>{tr("Konten", "Content")}:</b> {tr("HTML diambil tanpa mengeksekusi JavaScript. Skor GEO/AEO/AIO adalah heuristik berbasis aturan umum — bukan alat resmi Google atau OpenAI.", "HTML is fetched without executing JavaScript. GEO/AEO/AIO scores are rule-based heuristics — not official Google or OpenAI tools.")}</li>
-    <li><b>{tr("Situs yang tidak dapat diakses", "Unreachable sites")}:</b> {tr("bila sebuah situs memblokir runner (403/429), situs ditandai “tidak dapat diakses” dan tidak diberi peringkat. Coba lagi di run berikutnya.", "if a site blocks the runner (403/429), it is marked “unreachable” and left unranked. Try again on the next run.")}</li>
+    <li><b>{tr("Situs yang tidak dapat diakses", "Unreachable sites")}:</b> {tr("bila sebuah situs memblokir runner (403/429) atau permintaan HTTP gagal/timeout, situs ditandai “tidak dapat diakses” dan tidak diberi peringkat. Bila Lighthouse kebetulan masih berhasil memuat situs itu, skor Lighthouse-nya tetap ditampilkan (kategori Lighthouse terisi) tetapi tidak dihitung ke total. Coba lagi di run berikutnya.", "if a site blocks the runner (403/429) or the HTTP request fails/times out, it is marked “unreachable” and left unranked. If Lighthouse still managed to load it, its Lighthouse scores are shown (Lighthouse category filled) but not counted in the total. Try again on the next run.")}</li>
     <li><b>{tr("Etika crawl", "Crawl etiquette")}:</b> {tr("hanya permintaan GET publik (kurang dari 12 per situs), berurutan, dengan jeda; tidak ada login atau pengiriman form.", "public GET requests only (fewer than 12 per site), sequential, with pauses; no logins and no form submissions.")}</li>
   </ul>
 </section>"""
