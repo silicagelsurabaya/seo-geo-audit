@@ -34,7 +34,8 @@ def render(report: dict, lang: str = "id") -> str:
     meta = report["meta"]
     cats = report["categories"]
     sites = report["sites"]
-    ranked = sorted(sites, key=lambda s: (s.get("rank") is None, s.get("rank") or 99))
+    # Hanya situs yang benar-benar diberi peringkat; situs tak terakses ditulis sekali di bawah.
+    ranked = sorted((s for s in sites if s.get("rank") is not None), key=lambda s: s.get("rank") or 99)
 
     title = (meta.get("title_en") or meta["title"]) if en else meta["title"]
 
