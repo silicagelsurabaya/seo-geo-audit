@@ -87,11 +87,16 @@ def audit_site(target: dict, args, lh_dir: Path | None) -> dict:
             "final_url": data.get("final_url", target["url"]),
             "status": data.get("status", 0),
             "bytes": data.get("bytes", 0),
+            "content_type": data.get("content_type", ""),
             "cache": data.get("cache", ""),
             "encoding": data.get("encoding", ""),
             "server": data.get("server", ""),
             "redirects": data.get("redirects", []),
         },
+        # Varian non-HTML yang dikirim server ke klien Accept: text/html (mis. cache yang
+        # menyimpan versi markdown) — dicatat terpisah; konten tetap dinilai dari HTML.
+        "variant": data.get("variant"),
+        "variant_retry": data.get("variant_retry"),
         "ttfb": data.get("ttfb", {}),
         "resources": data.get("resources", {}),
         "page": {},
@@ -118,6 +123,15 @@ def audit_site(target: dict, args, lh_dir: Path | None) -> dict:
     if not html:
         status = data.get("status") or 0
         result["error"] = result["error"] or data.get("error") or f"HTTP {status} — halaman tidak dapat diambil"
+        # Lighthouse kadang tetap berhasil memuat halaman walau permintaan HTTP langsung gagal.
+        # Simpan skor kategori Lighthouse-nya supaya laporan konsisten: yang terukur ditampilkan,
+        # sisanya "–", dan situs tetap tanpa peringkat karena total butuh semua kategori.
+        if result.get("lighthouse"):
+            lh_checks = lh_mod.checks(result["lighthouse"])
+            result["checks"]["lighthouse"] = lh_checks
+            result["scores"]["lighthouse"] = _score(lh_checks)
+            print(f"  Lighthouse tetap terukur: skor kategori {result['scores']['lighthouse']} "
+                  "(tidak dihitung ke total)", flush=True)
         print(f"  TIDAK DAPAT DIAKSES: {result['error']}", flush=True)
         return result
 
@@ -147,6 +161,31 @@ def audit_site(target: dict, args, lh_dir: Path | None) -> dict:
     print("  skor: " + " · ".join(f"{cid}={result['scores'][cid]}" for cid in CATEGORY_IDS) +
           f" → total {result['overall']}", flush=True)
     return result
+
+
+def audit_targets(targets: list[dict], args, lh_dir: Path | None, *, retry_wait: float = 5.0) -> list[dict]:
+    """Audit semua target berurutan, lalu ulangi sekali situs yang gagal dihubungi.
+
+    Gangguan jaringan runner (TimeoutError / Errno 101 Network is unreachable) sering hanya
+    sesaat; tanpa putaran ulang, situs yang sebenarnya hidup ikut hilang dari laporan.
+    """
+    sites: list[dict] = []
+    for i, target in enumerate(targets):
+        if i:
+            time.sleep(args.site_gap)
+        sites.append(audit_site(target, args, lh_dir))
+
+    retry_idx = [i for i, s in enumerate(sites) if not s.get("reachable")]
+    for n, i in enumerate(retry_idx):
+        time.sleep(retry_wait if n == 0 else args.site_gap)
+        target = targets[i]
+        print(f"[ulang {n + 1}/{len(retry_idx)}] {target['name']} — belum bisa diakses, coba sekali lagi", flush=True)
+        again = audit_site(target, args, lh_dir)
+        if again.get("reachable"):
+            sites[i] = again
+        else:
+            print(f"  tetap tidak dapat diakses: {again.get('error', '')[:90]}", flush=True)
+    return sites
 
 
 def _score(checks: list[dict] | None) -> int | None:
@@ -214,11 +253,7 @@ def main() -> int:
     lh_dir = Path(args.lighthouse) if args.lighthouse else None
     out = Path(args.out)
 
-    sites = []
-    for i, target in enumerate(targets):
-        if i:
-            time.sleep(args.site_gap)
-        sites.append(audit_site(target, args, lh_dir))
+    sites = audit_targets(targets, args, lh_dir)
 
     report = build_report(targets, sites, args)
     out.mkdir(parents=True, exist_ok=True)
