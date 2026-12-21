@@ -3,8 +3,8 @@
   "title": "Papan skor visibilitas pencarian",
   "title_en": "Search visibility scoreboard",
   "mode": "live",
-  "generated_at": "2026-12-20T07:42:42+00:00",
-  "generated_label": "Sunday, 20 December 2026 · 14:42 WIB",
+  "generated_at": "2026-12-21T08:30:52+00:00",
+  "generated_label": "Monday, 21 December 2026 · 15:30 WIB",
   "lighthouse": true,
   "samples": 4,
   "gap": 1.2,
@@ -92,9 +92,9 @@
    "http": {
     "final_url": "https://silicagel.id/",
     "status": 200,
-    "bytes": 138672,
+    "bytes": 133462,
     "content_type": "text/html",
-    "cache": "litespeed-cache=hit · hcdn-cache-status=HIT · age=2382 · server=hcdn",
+    "cache": "litespeed-cache=hit · hcdn-cache-status=HIT · age=3 · server=hcdn",
     "encoding": "gzip",
     "server": "hcdn",
     "redirects": []
@@ -107,42 +107,42 @@
    "ttfb": {
     "samples": [
      {
-      "ttfb_ms": 399,
+      "ttfb_ms": 384,
       "status": 200,
-      "bytes": 138672,
+      "bytes": 133462,
       "ctype": "text/html",
-      "cache": "litespeed-cache=hit · hcdn-cache-status=MISS · age=2000 · server=hcdn",
+      "cache": "litespeed-cache=hit · hcdn-cache-status=MISS · age=14488 · server=hcdn",
       "error": ""
      },
      {
-      "ttfb_ms": 104,
+      "ttfb_ms": 325,
       "status": 200,
-      "bytes": 138672,
+      "bytes": 133462,
       "ctype": "text/html",
-      "cache": "litespeed-cache=hit · hcdn-cache-status=HIT · age=107 · server=hcdn",
+      "cache": "litespeed-cache=hit · hcdn-cache-status=MISS · age=12937 · server=hcdn",
       "error": ""
      },
      {
-      "ttfb_ms": 361,
+      "ttfb_ms": 332,
       "status": 200,
-      "bytes": 138672,
+      "bytes": 133462,
       "ctype": "text/html",
-      "cache": "litespeed-cache=hit · hcdn-cache-status=MISS · server=hcdn",
+      "cache": "litespeed-cache=hit · hcdn-cache-status=MISS · age=14491 · server=hcdn",
       "error": ""
      },
      {
-      "ttfb_ms": 169,
+      "ttfb_ms": 121,
       "status": 200,
-      "bytes": 138672,
+      "bytes": 133462,
       "ctype": "text/html",
-      "cache": "litespeed-cache=hit · hcdn-cache-status=HIT · age=2382 · server=hcdn",
+      "cache": "litespeed-cache=hit · hcdn-cache-status=HIT · age=3 · server=hcdn",
       "error": ""
      }
     ],
-    "first_ms": 399,
-    "median_ms": 265,
-    "min_ms": 104,
-    "max_ms": 399
+    "first_ms": 384,
+    "median_ms": 328,
+    "min_ms": 121,
+    "max_ms": 384
    },
    "resources": {
     "robots": {
@@ -363,24 +363,24 @@
     "llms": {
      "url": "https://silicagel.id/llms.txt",
      "status": 200,
-     "bytes": 10242,
+     "bytes": 10037,
      "is_html": false,
      "has_h1": true,
-     "link_count": 51
+     "link_count": 50
     },
     "llms_full": {
      "url": "https://silicagel.id/llms-full.txt",
      "status": 200,
-     "bytes": 776579,
+     "bytes": 703776,
      "is_html": false,
      "has_h1": true,
      "link_count": 4
     },
     "markdown": {
      "status": 200,
-     "content_type": "text/html; charset=utf-8",
-     "bytes": 138672,
-     "is_markdown": false,
+     "content_type": "text/markdown; charset=utf-8",
+     "bytes": 9116,
+     "is_markdown": true,
      "vary": "Accept"
     },
     "sitemap": {
@@ -390,10 +390,10 @@
      "count": 66,
      "sample": [
       "https://silicagel.id/",
+      "https://silicagel.id/masterdry-desiccant/",
       "https://silicagel.id/metode-menghitung-container-desiccant/",
       "https://silicagel.id/adsorpsi-vs-absorpsi/",
-      "https://silicagel.id/container-desiccant/",
-      "https://silicagel.id/magic-dry-desiccanto/"
+      "https://silicagel.id/container-desiccant/"
      ],
      "children": 3
     }
@@ -506,7 +506,7 @@
       "label": "Tautan internal",
       "weight": 5,
       "ratio": 1.0,
-      "detail": "124 tautan internal"
+      "detail": "122 tautan internal"
      },
      {
       "id": "seo_url_clean",
@@ -708,14 +708,14 @@
       "label": "/llms.txt (peta konten untuk LLM)",
       "weight": 15,
       "ratio": 1.0,
-      "detail": "HTTP 200 · 10242 B"
+      "detail": "HTTP 200 · 10037 B"
      },
      {
       "id": "geo_llms_full",
       "label": "/llms-full.txt (isi lengkap untuk LLM)",
       "weight": 5,
       "ratio": 1.0,
-      "detail": "HTTP 200 · 776579 B"
+      "detail": "HTTP 200 · 703776 B"
      },
      {
       "id": "geo_sitemap",
@@ -770,8 +770,8 @@
       "id": "geo_markdown",
       "label": "Negosiasi konten markdown untuk LLM",
       "weight": 5,
-      "ratio": 0.0,
-      "detail": "tidak ada negosiasi markdown"
+      "ratio": 1.0,
+      "detail": "Accept: text/markdown → text/markdown; charset=utf-8"
      },
      {
       "id": "geo_html_variant",
@@ -814,8 +814,8 @@
       "id": "aio_markdown",
       "label": "Konten tersedia dalam markdown",
       "weight": 10,
-      "ratio": 0.0,
-      "detail": "tidak ada"
+      "ratio": 1.0,
+      "detail": "negosiasi Accept berhasil"
      },
      {
       "id": "aio_sitemap",
@@ -872,36 +872,36 @@
       "id": "ttfb_median",
       "label": "TTFB median",
       "weight": 70,
-      "ratio": 0.957,
-      "detail": "265 ms (skor 96) — target baik ≤ 800 ms · litespeed-cache=hit · hcdn-cache-status=HIT · age=2382 · server=hcdn"
+      "ratio": 0.915,
+      "detail": "328 ms (skor 91) — target baik ≤ 800 ms · litespeed-cache=hit · hcdn-cache-status=HIT · age=3 · server=hcdn"
      },
      {
       "id": "ttfb_stability",
       "label": "Konsistensi antar-permintaan",
       "weight": 20,
       "ratio": 0.6,
-      "detail": "min 104 ms · maks 399 ms · selisih 295 ms"
+      "detail": "min 121 ms · maks 384 ms · selisih 263 ms"
      },
      {
       "id": "ttfb_first",
       "label": "Permintaan pertama (cache dingin)",
       "weight": 10,
-      "ratio": 0.867,
-      "detail": "399 ms"
+      "ratio": 0.877,
+      "detail": "384 ms"
      }
     ],
     "lighthouse": null
    },
    "scores": {
     "lighthouse": null,
-    "ttfb": 88,
+    "ttfb": 85,
     "seo": 100,
     "schema": 72,
     "aeo": 48,
-    "geo": 70,
-    "aio": 90
+    "geo": 75,
+    "aio": 100
    },
-   "overall": 80,
+   "overall": 82,
    "rank": 1,
    "status": "kering"
   },
@@ -911,17 +911,23 @@
    "url": "https://silicagelindonesia.com/",
    "host": "silicagelindonesia.com",
    "role": "competitor",
-   "reachable": false,
-   "error": "TimeoutError: timed out",
+   "reachable": true,
+   "error": "",
    "http": {
-    "final_url": "https://silicagelindonesia.com/",
-    "status": 0,
-    "bytes": 0,
-    "content_type": "",
-    "cache": "",
-    "encoding": "",
-    "server": "",
-    "redirects": []
+    "final_url": "https://www.silicagelindonesia.com/",
+    "status": 200,
+    "bytes": 45031,
+    "content_type": "text/html",
+    "cache": "server=nginx",
+    "encoding": "gzip",
+    "server": "nginx",
+    "redirects": [
+     {
+      "status": 301,
+      "url": "https://silicagelindonesia.com/",
+      "location": "https://www.silicagelindonesia.com/"
+     }
+    ]
    },
    "variant": null,
    "variant_retry": {
@@ -931,20 +937,20 @@
    "ttfb": {
     "samples": [
      {
-      "ttfb_ms": null,
-      "status": 0,
-      "bytes": 0,
-      "ctype": "",
-      "cache": "",
-      "error": "TimeoutError: timed out"
+      "ttfb_ms": 1994,
+      "status": 200,
+      "bytes": 45031,
+      "ctype": "text/html",
+      "cache": "server=nginx",
+      "error": ""
      },
      {
-      "ttfb_ms": null,
-      "status": 0,
-      "bytes": 0,
-      "ctype": "",
-      "cache": "",
-      "error": "TimeoutError: timed out"
+      "ttfb_ms": 1793,
+      "status": 200,
+      "bytes": 45031,
+      "ctype": "text/html",
+      "cache": "server=nginx",
+      "error": ""
      },
      {
       "ttfb_ms": null,
@@ -963,13 +969,62 @@
       "error": "TimeoutError: timed out"
      }
     ],
-    "first_ms": null,
-    "median_ms": null,
-    "min_ms": null,
-    "max_ms": null
+    "first_ms": 1994,
+    "median_ms": 1894,
+    "min_ms": 1793,
+    "max_ms": 1994
    },
-   "resources": {},
-   "page": {},
+   "resources": {
+    "robots": {
+     "url": "https://www.silicagelindonesia.com/robots.txt",
+     "status": 0,
+     "bytes": 0,
+     "groups": [],
+     "sitemaps": [],
+     "present": false,
+     "sitemap_declared": false
+    },
+    "llms": {
+     "url": "https://www.silicagelindonesia.com/llms.txt",
+     "status": 0,
+     "bytes": 0,
+     "is_html": false,
+     "has_h1": false,
+     "link_count": 0
+    },
+    "llms_full": {
+     "url": "https://www.silicagelindonesia.com/llms-full.txt",
+     "status": 0,
+     "bytes": 0,
+     "is_html": false,
+     "has_h1": false,
+     "link_count": 0
+    },
+    "markdown": {
+     "status": 0,
+     "content_type": "",
+     "bytes": 0,
+     "is_markdown": false,
+     "vary": ""
+    },
+    "sitemap": {
+     "found": false,
+     "url": "",
+     "count": 0,
+     "sample": [],
+     "status": 0,
+     "children": 0
+    }
+   },
+   "page": {
+    "title": "HOME - PT.DAMASES SEJAHTERA",
+    "description": "DAMASES SEJAHTERA Adalah perusahaan yang bergerak di bidang penyerap kelembaan (desiccant ) , yang berdiri di jawa tengah surakarta sejak tahun 2004. Kantor pusat kami berada di surakarta jawa tengah, hingga kini cab kam",
+    "h1": "",
+    "words": 211,
+    "lang": "en-US",
+    "canonical": "https://www.silicagelindonesia.com/",
+    "robots_meta": "max-image-preview:large"
+   },
    "lighthouse": {
     "scores": {
      "performance": 30,
@@ -980,38 +1035,38 @@
     "metrics": {
      "first-contentful-paint": {
       "label": "FCP",
-      "value": 5789.194259999999,
-      "display": "5.8 s",
-      "score": 0.04
+      "value": 6201.4404,
+      "display": "6.2 s",
+      "score": 0.03
      },
      "largest-contentful-paint": {
       "label": "LCP",
-      "value": 7159.530419999999,
-      "display": "7.2 s",
+      "value": 7292.9287,
+      "display": "7.3 s",
       "score": 0.05
      },
      "total-blocking-time": {
       "label": "TBT",
-      "value": 183,
-      "display": "180 ms",
-      "score": 0.91
+      "value": 226,
+      "display": "230 ms",
+      "score": 0.87
      },
      "cumulative-layout-shift": {
       "label": "CLS",
-      "value": 1.7384775094669043,
-      "display": "1.738",
-      "score": 0
+      "value": 1,
+      "display": "1",
+      "score": 0.02
      },
      "speed-index": {
       "label": "Speed Index",
-      "value": 10120.253175014099,
-      "display": "10.1 s",
-      "score": 0.09
+      "value": 9110.385076822515,
+      "display": "9.1 s",
+      "score": 0.14
      },
      "server-response-time": {
       "label": "TTFB (lab)",
-      "value": 422.54200000000003,
-      "display": "Root document took 420 ms",
+      "value": 366.4480000000001,
+      "display": "Root document took 370 ms",
       "score": 1
      }
     },
@@ -1020,44 +1075,525 @@
       "id": "redirects",
       "title": "Avoid multiple page redirects",
       "score": 0,
-      "display": "Est savings of 2,840 ms",
-      "savings_ms": 2845
+      "display": "Est savings of 2,780 ms",
+      "savings_ms": 2785
      },
      {
       "id": "render-blocking-resources",
       "title": "Eliminate render-blocking resources",
       "score": 0,
-      "display": "Est savings of 1,250 ms",
-      "savings_ms": 1254
+      "display": "Est savings of 1,780 ms",
+      "savings_ms": 1784
      },
      {
       "id": "modern-image-formats",
       "title": "Serve images in next-gen formats",
       "score": 0,
       "display": "Est savings of 199 KiB",
-      "savings_ms": 510
+      "savings_ms": 670
      },
      {
-      "id": "uses-rel-preconnect",
-      "title": "Preconnect to required origins",
+      "id": "uses-optimized-images",
+      "title": "Efficiently encode images",
       "score": 0,
-      "display": "Est savings of 340 ms",
-      "savings_ms": 344
+      "display": "Est savings of 58 KiB",
+      "savings_ms": 330
      },
      {
       "id": "uses-responsive-images",
       "title": "Properly size images",
       "score": 0,
       "display": "Est savings of 77 KiB",
-      "savings_ms": 240
+      "savings_ms": 330
      }
     ],
     "final_url": "https://www.silicagelindonesia.com/",
-    "fetch_time": "2026-12-20T07:37:31.091Z",
+    "fetch_time": "2026-12-21T08:25:45.707Z",
     "form_factor": "mobile",
     "lighthouse_version": "12.8.2"
    },
    "checks": {
+    "seo": [
+     {
+      "id": "seo_title",
+      "label": "Judul halaman (title)",
+      "weight": 10,
+      "ratio": 1.0,
+      "detail": "27 karakter"
+     },
+     {
+      "id": "seo_description",
+      "label": "Meta description",
+      "weight": 10,
+      "ratio": 0.5,
+      "detail": "340 karakter — ideal 70–165 karakter"
+     },
+     {
+      "id": "seo_canonical",
+      "label": "Canonical menunjuk ke URL ini",
+      "weight": 8,
+      "ratio": 1.0,
+      "detail": "https://www.silicagelindonesia.com/"
+     },
+     {
+      "id": "seo_indexable",
+      "label": "Halaman boleh diindeks",
+      "weight": 5,
+      "ratio": 1.0,
+      "detail": "meta robots: max-image-preview:large"
+     },
+     {
+      "id": "seo_h1",
+      "label": "Tepat satu H1",
+      "weight": 8,
+      "ratio": 0.0,
+      "detail": "tidak ada H1"
+     },
+     {
+      "id": "seo_h2",
+      "label": "Struktur subjudul (H2)",
+      "weight": 5,
+      "ratio": 0.5,
+      "detail": "1 H2"
+     },
+     {
+      "id": "seo_heading_order",
+      "label": "Urutan heading tanpa lompatan",
+      "weight": 4,
+      "ratio": 1.0,
+      "detail": "rapi"
+     },
+     {
+      "id": "seo_depth",
+      "label": "Kedalaman konten",
+      "weight": 15,
+      "ratio": 0.15,
+      "detail": "208 kata di konten utama"
+     },
+     {
+      "id": "seo_lang",
+      "label": "Atribut bahasa (<html lang>)",
+      "weight": 4,
+      "ratio": 1.0,
+      "detail": "lang=en-US"
+     },
+     {
+      "id": "seo_viewport",
+      "label": "Meta viewport responsif",
+      "weight": 4,
+      "ratio": 1.0,
+      "detail": "initial-scale = 1.0, maximum-scale = 1.0, user-sca"
+     },
+     {
+      "id": "seo_img_alt",
+      "label": "Gambar punya atribut alt",
+      "weight": 8,
+      "ratio": 1.0,
+      "detail": "12/12 gambar ber-alt"
+     },
+     {
+      "id": "seo_og",
+      "label": "Open Graph lengkap",
+      "weight": 7,
+      "ratio": 0.75,
+      "detail": "3/4 tag (kurang: og:image)"
+     },
+     {
+      "id": "seo_twitter",
+      "label": "Twitter/X card",
+      "weight": 4,
+      "ratio": 1.0,
+      "detail": "summary_large_image"
+     },
+     {
+      "id": "seo_internal_links",
+      "label": "Tautan internal",
+      "weight": 5,
+      "ratio": 1.0,
+      "detail": "17 tautan internal"
+     },
+     {
+      "id": "seo_url_clean",
+      "label": "URL bersih & mudah dibaca",
+      "weight": 3,
+      "ratio": 1.0,
+      "detail": "tanpa query, huruf kecil, tanpa garis bawah"
+     }
+    ],
+    "schema": [
+     {
+      "id": "schema_present",
+      "label": "JSON-LD ada di halaman",
+      "weight": 10,
+      "ratio": 1.0,
+      "detail": "1 blok <script type=application/ld+json>"
+     },
+     {
+      "id": "schema_valid",
+      "label": "Semua blok JSON-LD valid",
+      "weight": 10,
+      "ratio": 1.0,
+      "detail": "1/1 blok valid"
+     },
+     {
+      "id": "schema_org",
+      "label": "Organization / LocalBusiness",
+      "weight": 12,
+      "ratio": 1.0,
+      "detail": "ada: Organization"
+     },
+     {
+      "id": "schema_website",
+      "label": "WebSite",
+      "weight": 8,
+      "ratio": 1.0,
+      "detail": "ada"
+     },
+     {
+      "id": "schema_breadcrumb",
+      "label": "BreadcrumbList",
+      "weight": 10,
+      "ratio": 1.0,
+      "detail": "ada"
+     },
+     {
+      "id": "schema_webpage",
+      "label": "WebPage / CollectionPage",
+      "weight": 8,
+      "ratio": 1.0,
+      "detail": "WebPage"
+     },
+     {
+      "id": "schema_faq",
+      "label": "FAQPage / HowTo (tanya-jawab)",
+      "weight": 6,
+      "ratio": 0.0,
+      "detail": "tidak ada di beranda"
+     },
+     {
+      "id": "schema_id",
+      "label": "@id dipakai untuk node utama",
+      "weight": 6,
+      "ratio": 1.0,
+      "detail": "4/4 node punya @id"
+     },
+     {
+      "id": "schema_org_complete",
+      "label": "Organization lengkap (name, url, logo, sameAs)",
+      "weight": 8,
+      "ratio": 0.5,
+      "detail": "2/4: name, url — kurang: logo, sameAs"
+     },
+     {
+      "id": "schema_no_dupes",
+      "label": "Tidak ada tipe ganda di blok terpisah",
+      "weight": 6,
+      "ratio": 1.0,
+      "detail": "tidak ada duplikat"
+     },
+     {
+      "id": "schema_microdata",
+      "label": "Microdata / RDFa",
+      "weight": 3,
+      "ratio": 0.0,
+      "detail": "tidak dipakai (cukup JSON-LD bila lengkap)"
+     },
+     {
+      "id": "schema_block_count",
+      "label": "Jumlah blok wajar (1–6)",
+      "weight": 3,
+      "ratio": 1.0,
+      "detail": "1 blok"
+     },
+     {
+      "id": "schema_sameas",
+      "label": "sameAs (profil sosial / entitas)",
+      "weight": 5,
+      "ratio": 0.0,
+      "detail": "tidak ada sameAs"
+     },
+     {
+      "id": "schema_dates",
+      "label": "Tanggal modified / published di schema",
+      "weight": 5,
+      "ratio": 1.0,
+      "detail": "modified 2017-03-23 · published 2017-03-20"
+     }
+    ],
+    "aeo": [
+     {
+      "id": "aeo_faq",
+      "label": "Blok FAQ (schema FAQPage / <details> / kelas faq)",
+      "weight": 15,
+      "ratio": 0.0,
+      "detail": "tidak ditemukan di beranda"
+     },
+     {
+      "id": "aeo_question_headings",
+      "label": "Heading berbentuk pertanyaan (H2/H3)",
+      "weight": 15,
+      "ratio": 0.0,
+      "detail": "0 heading pertanyaan"
+     },
+     {
+      "id": "aeo_direct_answers",
+      "label": "Jawaban ringkas (15–90 kata) tepat setelah pertanyaan",
+      "weight": 15,
+      "ratio": 0.0,
+      "detail": "tidak ada heading pertanyaan"
+     },
+     {
+      "id": "aeo_lists",
+      "label": "Daftar poin (bullet / bernomor)",
+      "weight": 8,
+      "ratio": 0.0,
+      "detail": "0 daftar"
+     },
+     {
+      "id": "aeo_tables",
+      "label": "Tabel perbandingan / data",
+      "weight": 8,
+      "ratio": 0.0,
+      "detail": "0 tabel"
+     },
+     {
+      "id": "aeo_howto",
+      "label": "Langkah-langkah (HowTo / daftar bernomor)",
+      "weight": 10,
+      "ratio": 0.0,
+      "detail": "tidak ada"
+     },
+     {
+      "id": "aeo_concise",
+      "label": "Paragraf ringkas (≤ 80 kata)",
+      "weight": 8,
+      "ratio": 0.4,
+      "detail": "2/3 paragraf ringkas"
+     },
+     {
+      "id": "aeo_snippet_intro",
+      "label": "Pembuka setelah H1 siap jadi cuplikan (30–80 kata)",
+      "weight": 8,
+      "ratio": 0.0,
+      "detail": "tidak ada paragraf setelah H1"
+     },
+     {
+      "id": "aeo_definitions",
+      "label": "Kalimat definisi (“X adalah …”)",
+      "weight": 8,
+      "ratio": 1.0,
+      "detail": "3 kalimat definisi"
+     },
+     {
+      "id": "aeo_speakable",
+      "label": "Penanda speakable",
+      "weight": 5,
+      "ratio": 0.0,
+      "detail": "tidak ada (opsional)"
+     }
+    ],
+    "geo": [
+     {
+      "id": "geo_ai_bots",
+      "label": "Bot AI diizinkan di robots.txt",
+      "weight": 20,
+      "ratio": 1.0,
+      "detail": "8/8 bot diizinkan"
+     },
+     {
+      "id": "geo_no_noai",
+      "label": "Tanpa meta noai / noimageai",
+      "weight": 5,
+      "ratio": 1.0,
+      "detail": "tidak ada pemblokiran AI"
+     },
+     {
+      "id": "geo_llms",
+      "label": "/llms.txt (peta konten untuk LLM)",
+      "weight": 15,
+      "ratio": 0.0,
+      "detail": "HTTP 0 (tidak ada)"
+     },
+     {
+      "id": "geo_llms_full",
+      "label": "/llms-full.txt (isi lengkap untuk LLM)",
+      "weight": 5,
+      "ratio": 0.0,
+      "detail": "HTTP 0 (tidak ada)"
+     },
+     {
+      "id": "geo_sitemap",
+      "label": "Sitemap terbaca",
+      "weight": 5,
+      "ratio": 0.0,
+      "detail": "tidak ditemukan"
+     },
+     {
+      "id": "geo_citations",
+      "label": "Rujukan / tautan keluar (sumber, standar, data)",
+      "weight": 8,
+      "ratio": 0.6,
+      "detail": "1 tautan keluar non-sosial (mis. velocitydeveloper.com)"
+     },
+     {
+      "id": "geo_freshness",
+      "label": "Kesegaran konten (diperbarui ≤ 1 tahun)",
+      "weight": 8,
+      "ratio": 0.4,
+      "detail": "2017-03-23 (3560 hari lalu)"
+     },
+     {
+      "id": "geo_author_entity",
+      "label": "Penulis / identitas entitas jelas",
+      "weight": 8,
+      "ratio": 0.0,
+      "detail": "tidak ada penulis / sameAs"
+     },
+     {
+      "id": "geo_stats",
+      "label": "Angka, satuan, data konkret",
+      "weight": 6,
+      "ratio": 0.0,
+      "detail": "0 data numerik"
+     },
+     {
+      "id": "geo_interactive",
+      "label": "Nilai unik: tabel / kalkulator / interaksi",
+      "weight": 5,
+      "ratio": 0.0,
+      "detail": "tidak ada elemen interaktif"
+     },
+     {
+      "id": "geo_entity",
+      "label": "Nama entitas konsisten (schema & title)",
+      "weight": 5,
+      "ratio": 1.0,
+      "detail": "nama entitas “PT.DAMASES SEJAHTERA” ada di title"
+     },
+     {
+      "id": "geo_markdown",
+      "label": "Negosiasi konten markdown untuk LLM",
+      "weight": 5,
+      "ratio": 0.0,
+      "detail": "tidak ada negosiasi markdown"
+     },
+     {
+      "id": "geo_html_variant",
+      "label": "Beranda menyajikan HTML untuk Accept: text/html",
+      "weight": 8,
+      "ratio": 1.0,
+      "detail": "semua permintaan Accept: text/html mendapat HTML"
+     },
+     {
+      "id": "geo_no_js",
+      "label": "Konten terbaca tanpa JavaScript",
+      "weight": 5,
+      "ratio": 0.6,
+      "detail": "292 kata di HTML mentah"
+     }
+    ],
+    "aio": [
+     {
+      "id": "aio_schema_rich",
+      "label": "Schema kaya (≥ 3 tipe berbeda)",
+      "weight": 15,
+      "ratio": 1.0,
+      "detail": "4 tipe: BreadcrumbList, Organization, WebPage, WebSite"
+     },
+     {
+      "id": "aio_semantic",
+      "label": "HTML semantik (header, nav, main, footer/article)",
+      "weight": 10,
+      "ratio": 1.0,
+      "detail": "4/5: header, nav, footer, article"
+     },
+     {
+      "id": "aio_llms",
+      "label": "llms.txt + llms-full.txt",
+      "weight": 15,
+      "ratio": 0.0,
+      "detail": "tidak ada"
+     },
+     {
+      "id": "aio_markdown",
+      "label": "Konten tersedia dalam markdown",
+      "weight": 10,
+      "ratio": 0.0,
+      "detail": "tidak ada"
+     },
+     {
+      "id": "aio_sitemap",
+      "label": "Sitemap XML valid (≥ 5 URL)",
+      "weight": 10,
+      "ratio": 0.0,
+      "detail": "tidak ditemukan"
+     },
+     {
+      "id": "aio_robots",
+      "label": "robots.txt: bot AI diizinkan + sitemap disebut",
+      "weight": 10,
+      "ratio": 0.6,
+      "detail": "bot AI 100% · sitemap tidak disebut di robots.txt"
+     },
+     {
+      "id": "aio_og",
+      "label": "Open Graph lengkap",
+      "weight": 5,
+      "ratio": 0.75,
+      "detail": "3/4 tag"
+     },
+     {
+      "id": "aio_feed",
+      "label": "Feed RSS / Atom / JSON",
+      "weight": 5,
+      "ratio": 1.0,
+      "detail": "https://www.silicagelindonesia.com/feed/"
+     },
+     {
+      "id": "aio_no_js",
+      "label": "Konten utama ada di HTML (tanpa JS)",
+      "weight": 10,
+      "ratio": 0.6,
+      "detail": "292 kata"
+     },
+     {
+      "id": "aio_transport",
+      "label": "HTTPS + kompresi respons",
+      "weight": 5,
+      "ratio": 1.0,
+      "detail": "HTTPS · gzip"
+     },
+     {
+      "id": "aio_consistency",
+      "label": "Canonical + robots.txt + sitemap konsisten ada",
+      "weight": 5,
+      "ratio": 0.333,
+      "detail": "canonical ✓ · robots ✗ · sitemap ✗"
+     }
+    ],
+    "ttfb": [
+     {
+      "id": "ttfb_median",
+      "label": "TTFB median",
+      "weight": 70,
+      "ratio": 0.191,
+      "detail": "1894 ms (skor 19) — target baik ≤ 800 ms · server=nginx"
+     },
+     {
+      "id": "ttfb_stability",
+      "label": "Konsistensi antar-permintaan",
+      "weight": 20,
+      "ratio": 0.6,
+      "detail": "min 1793 ms · maks 1994 ms · selisih 201 ms"
+     },
+     {
+      "id": "ttfb_first",
+      "label": "Permintaan pertama (cache dingin)",
+      "weight": 10,
+      "ratio": 0.182,
+      "detail": "1994 ms"
+     }
+    ],
     "lighthouse": [
      {
       "id": "lh_performance",
@@ -1091,29 +1627,23 @@
       "id": "lh_cwv",
       "label": "Core Web Vitals lab (LCP ≤ 2,5 dtk · CLS ≤ 0,1 · TBT ≤ 200 ms)",
       "weight": 15,
-      "ratio": 0.333,
-      "detail": "LCP 7.2 dtk · CLS 1.74 · TBT 183 ms"
+      "ratio": 0.0,
+      "detail": "LCP 7.3 dtk · CLS 1.00 · TBT 226 ms"
      }
-    ],
-    "ttfb": null,
-    "seo": null,
-    "schema": null,
-    "aeo": null,
-    "geo": null,
-    "aio": null
+    ]
    },
    "scores": {
-    "lighthouse": 55,
-    "ttfb": null,
-    "seo": null,
-    "schema": null,
-    "aeo": null,
-    "geo": null,
-    "aio": null
+    "lighthouse": 50,
+    "ttfb": 27,
+    "seo": 70,
+    "schema": 82,
+    "aeo": 11,
+    "geo": 45,
+    "aio": 52
    },
-   "overall": null,
-   "rank": null,
-   "status": "kosong"
+   "overall": 48,
+   "rank": 5,
+   "status": "lembap"
   },
   {
    "slug": "cvadywater-web-indotrading-com",
@@ -1126,7 +1656,7 @@
    "http": {
     "final_url": "https://cvadywater.web.indotrading.com/",
     "status": 200,
-    "bytes": 177278,
+    "bytes": 178925,
     "content_type": "text/html",
     "cache": "server=nginx/1.24.0 (Ubuntu)",
     "encoding": "gzip",
@@ -1141,42 +1671,42 @@
    "ttfb": {
     "samples": [
      {
-      "ttfb_ms": 832,
+      "ttfb_ms": 667,
       "status": 200,
-      "bytes": 177278,
+      "bytes": 178925,
       "ctype": "text/html",
       "cache": "server=nginx/1.24.0 (Ubuntu)",
       "error": ""
      },
      {
-      "ttfb_ms": 827,
+      "ttfb_ms": 670,
       "status": 200,
-      "bytes": 177278,
+      "bytes": 178925,
       "ctype": "text/html",
       "cache": "server=nginx/1.24.0 (Ubuntu)",
       "error": ""
      },
      {
-      "ttfb_ms": 815,
+      "ttfb_ms": 706,
       "status": 200,
-      "bytes": 177278,
+      "bytes": 178925,
       "ctype": "text/html",
       "cache": "server=nginx/1.24.0 (Ubuntu)",
       "error": ""
      },
      {
-      "ttfb_ms": 822,
+      "ttfb_ms": 704,
       "status": 200,
-      "bytes": 177278,
+      "bytes": 178925,
       "ctype": "text/html",
       "cache": "server=nginx/1.24.0 (Ubuntu)",
       "error": ""
      }
     ],
-    "first_ms": 832,
-    "median_ms": 824,
-    "min_ms": 815,
-    "max_ms": 832
+    "first_ms": 667,
+    "median_ms": 687,
+    "min_ms": 667,
+    "max_ms": 706
    },
    "resources": {
     "robots": {
@@ -1287,7 +1817,7 @@
     "llms": {
      "url": "https://cvadywater.web.indotrading.com/llms.txt",
      "status": 404,
-     "bytes": 49103,
+     "bytes": 50026,
      "is_html": false,
      "has_h1": false,
      "link_count": 0
@@ -1295,7 +1825,7 @@
     "llms_full": {
      "url": "https://cvadywater.web.indotrading.com/llms-full.txt",
      "status": 404,
-     "bytes": 49148,
+     "bytes": 49187,
      "is_html": false,
      "has_h1": false,
      "link_count": 0
@@ -1303,7 +1833,7 @@
     "markdown": {
      "status": 200,
      "content_type": "text/html; charset=utf-8",
-     "bytes": 177278,
+     "bytes": 178925,
      "is_markdown": false,
      "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding"
     },
@@ -1333,7 +1863,7 @@
    },
    "lighthouse": {
     "scores": {
-     "performance": 72,
+     "performance": 71,
      "seo": 100,
      "accessibility": 95,
      "best-practices": 96
@@ -1341,19 +1871,19 @@
     "metrics": {
      "first-contentful-paint": {
       "label": "FCP",
-      "value": 3293.0479999999993,
-      "display": "3.3 s",
-      "score": 0.4
+      "value": 3171.9624999999996,
+      "display": "3.2 s",
+      "score": 0.44
      },
      "largest-contentful-paint": {
       "label": "LCP",
-      "value": 5571.573000000001,
-      "display": "5.6 s",
-      "score": 0.18
+      "value": 6227.185500000001,
+      "display": "6.2 s",
+      "score": 0.11
      },
      "total-blocking-time": {
       "label": "TBT",
-      "value": 27,
+      "value": 34,
       "display": "30 ms",
       "score": 1
      },
@@ -1365,56 +1895,56 @@
      },
      "speed-index": {
       "label": "Speed Index",
-      "value": 3516.0360927403726,
+      "value": 3536.579549999898,
       "display": "3.5 s",
       "score": 0.88
      },
      "server-response-time": {
       "label": "TTFB (lab)",
-      "value": 674.287,
-      "display": "Root document took 670 ms",
+      "value": 973.77,
+      "display": "Root document took 970 ms",
       "score": 0
      }
     },
     "opportunities": [
      {
-      "id": "render-blocking-resources",
-      "title": "Eliminate render-blocking resources",
-      "score": 0,
-      "display": "Est savings of 990 ms",
-      "savings_ms": 987
-     },
-     {
-      "id": "unused-javascript",
-      "title": "Reduce unused JavaScript",
-      "score": 0,
-      "display": "Est savings of 137 KiB",
-      "savings_ms": 810
-     },
-     {
       "id": "server-response-time",
       "title": "Reduce initial server response time",
       "score": 0,
-      "display": "Root document took 670 ms",
-      "savings_ms": 574
+      "display": "Root document took 970 ms",
+      "savings_ms": 874
      },
      {
       "id": "unused-css-rules",
       "title": "Reduce unused CSS",
       "score": 0,
-      "display": "Est savings of 41 KiB",
+      "display": "Est savings of 42 KiB",
       "savings_ms": 160
+     },
+     {
+      "id": "render-blocking-resources",
+      "title": "Eliminate render-blocking resources",
+      "score": 0,
+      "display": "Est savings of 160 ms",
+      "savings_ms": 156
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0.5,
+      "display": "Est savings of 137 KiB",
+      "savings_ms": 20
      },
      {
       "id": "legacy-javascript",
       "title": "Avoid serving legacy JavaScript to modern browsers",
       "score": 0.5,
       "display": "Est savings of 11 KiB",
-      "savings_ms": 10
+      "savings_ms": 0
      }
     ],
     "final_url": "https://cvadywater.web.indotrading.com/",
-    "fetch_time": "2026-12-20T07:37:50.640Z",
+    "fetch_time": "2026-12-21T08:26:01.792Z",
     "form_factor": "mobile",
     "lighthouse_version": "12.8.2"
    },
@@ -1746,7 +2276,7 @@
       "label": "Kesegaran konten (diperbarui ≤ 1 tahun)",
       "weight": 8,
       "ratio": 1.0,
-      "detail": "2026-09-23 (88 hari lalu)"
+      "detail": "2026-09-23 (89 hari lalu)"
      },
      {
       "id": "geo_author_entity",
@@ -1882,22 +2412,22 @@
       "id": "ttfb_median",
       "label": "TTFB median",
       "weight": 70,
-      "ratio": 0.59,
-      "detail": "824 ms (skor 59) — target baik ≤ 800 ms · server=nginx/1.24.0 (Ubuntu)"
+      "ratio": 0.675,
+      "detail": "687 ms (skor 68) — target baik ≤ 800 ms · server=nginx/1.24.0 (Ubuntu)"
      },
      {
       "id": "ttfb_stability",
       "label": "Konsistensi antar-permintaan",
       "weight": 20,
       "ratio": 1.0,
-      "detail": "min 815 ms · maks 832 ms · selisih 17 ms"
+      "detail": "min 667 ms · maks 706 ms · selisih 39 ms"
      },
      {
       "id": "ttfb_first",
       "label": "Permintaan pertama (cache dingin)",
       "weight": 10,
-      "ratio": 0.587,
-      "detail": "832 ms"
+      "ratio": 0.689,
+      "detail": "667 ms"
      }
     ],
     "lighthouse": [
@@ -1905,8 +2435,8 @@
       "id": "lh_performance",
       "label": "Performance",
       "weight": 30,
-      "ratio": 0.72,
-      "detail": "skor 72"
+      "ratio": 0.71,
+      "detail": "skor 71"
      },
      {
       "id": "lh_seo",
@@ -1934,20 +2464,20 @@
       "label": "Core Web Vitals lab (LCP ≤ 2,5 dtk · CLS ≤ 0,1 · TBT ≤ 200 ms)",
       "weight": 15,
       "ratio": 0.667,
-      "detail": "LCP 5.6 dtk · CLS 0.00 · TBT 27 ms"
+      "detail": "LCP 6.2 dtk · CLS 0.00 · TBT 34 ms"
      }
     ]
    },
    "scores": {
     "lighthouse": 85,
-    "ttfb": 67,
+    "ttfb": 74,
     "seo": 97,
     "schema": 61,
     "aeo": 37,
     "geo": 55,
     "aio": 62
    },
-   "overall": 69,
+   "overall": 70,
    "rank": 4,
    "status": "waspada"
   },
@@ -1962,7 +2492,7 @@
    "http": {
     "final_url": "https://silicagel.co.id/",
     "status": 200,
-    "bytes": 36113,
+    "bytes": 36422,
     "content_type": "text/html",
     "cache": "server=nginx/1.28.3 (Ubuntu)",
     "encoding": "gzip",
@@ -1977,42 +2507,42 @@
    "ttfb": {
     "samples": [
      {
-      "ttfb_ms": 707,
+      "ttfb_ms": 602,
       "status": 200,
-      "bytes": 36113,
+      "bytes": 36422,
       "ctype": "text/html",
       "cache": "server=nginx/1.28.3 (Ubuntu)",
       "error": ""
      },
      {
-      "ttfb_ms": 828,
+      "ttfb_ms": 594,
       "status": 200,
-      "bytes": 36113,
+      "bytes": 36422,
       "ctype": "text/html",
       "cache": "server=nginx/1.28.3 (Ubuntu)",
       "error": ""
      },
      {
-      "ttfb_ms": 820,
+      "ttfb_ms": 594,
       "status": 200,
-      "bytes": 36113,
+      "bytes": 36422,
       "ctype": "text/html",
       "cache": "server=nginx/1.28.3 (Ubuntu)",
       "error": ""
      },
      {
-      "ttfb_ms": 714,
+      "ttfb_ms": 542,
       "status": 200,
-      "bytes": 36113,
+      "bytes": 36422,
       "ctype": "text/html",
       "cache": "server=nginx/1.28.3 (Ubuntu)",
       "error": ""
      }
     ],
-    "first_ms": 707,
-    "median_ms": 767,
-    "min_ms": 707,
-    "max_ms": 828
+    "first_ms": 602,
+    "median_ms": 594,
+    "min_ms": 542,
+    "max_ms": 602
    },
    "resources": {
     "robots": {
@@ -2045,7 +2575,7 @@
     "llms": {
      "url": "https://silicagel.co.id/llms.txt",
      "status": 404,
-     "bytes": 20046,
+     "bytes": 20355,
      "is_html": false,
      "has_h1": false,
      "link_count": 0
@@ -2053,7 +2583,7 @@
     "llms_full": {
      "url": "https://silicagel.co.id/llms-full.txt",
      "status": 404,
-     "bytes": 20046,
+     "bytes": 20355,
      "is_html": false,
      "has_h1": false,
      "link_count": 0
@@ -2061,7 +2591,7 @@
     "markdown": {
      "status": 200,
      "content_type": "text/html; charset=utf-8",
-     "bytes": 36113,
+     "bytes": 36422,
      "is_markdown": false,
      "vary": "Accept-Encoding"
     },
@@ -2069,7 +2599,7 @@
      "found": true,
      "url": "https://silicagel.co.id/sitemap.xml",
      "status": 200,
-     "count": 48,
+     "count": 53,
      "sample": [
       "https://silicagel.co.id/",
       "https://silicagel.co.id/products",
@@ -2091,7 +2621,7 @@
    },
    "lighthouse": {
     "scores": {
-     "performance": 94,
+     "performance": 91,
      "seo": 100,
      "accessibility": 100,
      "best-practices": 100
@@ -2099,15 +2629,15 @@
     "metrics": {
      "first-contentful-paint": {
       "label": "FCP",
-      "value": 1451.4465,
-      "display": "1.5 s",
-      "score": 0.96
+      "value": 1222.961,
+      "display": "1.2 s",
+      "score": 0.99
      },
      "largest-contentful-paint": {
       "label": "LCP",
-      "value": 2877.447744544983,
-      "display": "2.9 s",
-      "score": 0.81
+      "value": 3336.962244544983,
+      "display": "3.3 s",
+      "score": 0.68
      },
      "total-blocking-time": {
       "label": "TBT",
@@ -2117,20 +2647,20 @@
      },
      "cumulative-layout-shift": {
       "label": "CLS",
-      "value": 0.0133268473580413,
-      "display": "0.013",
+      "value": 0,
+      "display": "0",
       "score": 1
      },
      "speed-index": {
       "label": "Speed Index",
-      "value": 3008.565873089863,
-      "display": "3.0 s",
-      "score": 0.94
+      "value": 3113.7872346402605,
+      "display": "3.1 s",
+      "score": 0.93
      },
      "server-response-time": {
       "label": "TTFB (lab)",
-      "value": 216.96000000000004,
-      "display": "Root document took 220 ms",
+      "value": 346.66,
+      "display": "Root document took 350 ms",
       "score": 1
      }
     },
@@ -2140,14 +2670,14 @@
       "title": "Properly size images",
       "score": 0,
       "display": "Est savings of 254 KiB",
-      "savings_ms": 450
+      "savings_ms": 720
      },
      {
       "id": "render-blocking-resources",
       "title": "Eliminate render-blocking resources",
-      "score": 0,
-      "display": "Est savings of 50 ms",
-      "savings_ms": 54
+      "score": 0.5,
+      "display": "Est savings of 0 ms",
+      "savings_ms": 0
      },
      {
       "id": "unused-css-rules",
@@ -2158,7 +2688,7 @@
      }
     ],
     "final_url": "https://silicagel.co.id/",
-    "fetch_time": "2026-12-20T07:38:03.483Z",
+    "fetch_time": "2026-12-21T08:26:19.195Z",
     "form_factor": "mobile",
     "lighthouse_version": "12.8.2"
    },
@@ -2260,7 +2790,7 @@
       "label": "Tautan internal",
       "weight": 5,
       "ratio": 1.0,
-      "detail": "76 tautan internal"
+      "detail": "79 tautan internal"
      },
      {
       "id": "seo_url_clean",
@@ -2476,7 +3006,7 @@
       "label": "Sitemap terbaca",
       "weight": 5,
       "ratio": 1.0,
-      "detail": "48 URL (0 sub-sitemap)"
+      "detail": "53 URL (0 sub-sitemap)"
      },
      {
       "id": "geo_citations",
@@ -2539,7 +3069,7 @@
       "label": "Konten terbaca tanpa JavaScript",
       "weight": 5,
       "ratio": 1.0,
-      "detail": "531 kata di HTML mentah"
+      "detail": "535 kata di HTML mentah"
      }
     ],
     "aio": [
@@ -2576,7 +3106,7 @@
       "label": "Sitemap XML valid (≥ 5 URL)",
       "weight": 10,
       "ratio": 1.0,
-      "detail": "48 URL"
+      "detail": "53 URL"
      },
      {
       "id": "aio_robots",
@@ -2604,7 +3134,7 @@
       "label": "Konten utama ada di HTML (tanpa JS)",
       "weight": 10,
       "ratio": 1.0,
-      "detail": "531 kata"
+      "detail": "535 kata"
      },
      {
       "id": "aio_transport",
@@ -2626,22 +3156,22 @@
       "id": "ttfb_median",
       "label": "TTFB median",
       "weight": 70,
-      "ratio": 0.622,
-      "detail": "767 ms (skor 62) — target baik ≤ 800 ms · server=nginx/1.28.3 (Ubuntu)"
+      "ratio": 0.737,
+      "detail": "594 ms (skor 74) — target baik ≤ 800 ms · server=nginx/1.28.3 (Ubuntu)"
      },
      {
       "id": "ttfb_stability",
       "label": "Konsistensi antar-permintaan",
       "weight": 20,
       "ratio": 1.0,
-      "detail": "min 707 ms · maks 828 ms · selisih 121 ms"
+      "detail": "min 542 ms · maks 602 ms · selisih 60 ms"
      },
      {
       "id": "ttfb_first",
       "label": "Permintaan pertama (cache dingin)",
       "weight": 10,
-      "ratio": 0.662,
-      "detail": "707 ms"
+      "ratio": 0.732,
+      "detail": "602 ms"
      }
     ],
     "lighthouse": [
@@ -2649,8 +3179,8 @@
       "id": "lh_performance",
       "label": "Performance",
       "weight": 30,
-      "ratio": 0.94,
-      "detail": "skor 94"
+      "ratio": 0.91,
+      "detail": "skor 91"
      },
      {
       "id": "lh_seo",
@@ -2678,20 +3208,20 @@
       "label": "Core Web Vitals lab (LCP ≤ 2,5 dtk · CLS ≤ 0,1 · TBT ≤ 200 ms)",
       "weight": 15,
       "ratio": 0.667,
-      "detail": "LCP 2.9 dtk · CLS 0.01 · TBT 0 ms"
+      "detail": "LCP 3.3 dtk · CLS 0.00 · TBT 0 ms"
      }
     ]
    },
    "scores": {
-    "lighthouse": 93,
-    "ttfb": 70,
+    "lighthouse": 92,
+    "ttfb": 79,
     "seo": 92,
     "schema": 61,
     "aeo": 35,
     "geo": 50,
     "aio": 66
    },
-   "overall": 70,
+   "overall": 71,
    "rank": 3,
    "status": "waspada"
   },
@@ -2721,7 +3251,7 @@
    "ttfb": {
     "samples": [
      {
-      "ttfb_ms": 529,
+      "ttfb_ms": 574,
       "status": 200,
       "bytes": 136993,
       "ctype": "text/html",
@@ -2729,7 +3259,7 @@
       "error": ""
      },
      {
-      "ttfb_ms": 504,
+      "ttfb_ms": 551,
       "status": 200,
       "bytes": 136993,
       "ctype": "text/html",
@@ -2737,7 +3267,7 @@
       "error": ""
      },
      {
-      "ttfb_ms": 297,
+      "ttfb_ms": 703,
       "status": 200,
       "bytes": 136993,
       "ctype": "text/html",
@@ -2745,7 +3275,7 @@
       "error": ""
      },
      {
-      "ttfb_ms": 378,
+      "ttfb_ms": 581,
       "status": 200,
       "bytes": 136993,
       "ctype": "text/html",
@@ -2753,10 +3283,10 @@
       "error": ""
      }
     ],
-    "first_ms": 529,
-    "median_ms": 441,
-    "min_ms": 297,
-    "max_ms": 529
+    "first_ms": 574,
+    "median_ms": 578,
+    "min_ms": 551,
+    "max_ms": 703
    },
    "resources": {
     "robots": {
@@ -2826,7 +3356,7 @@
    },
    "lighthouse": {
     "scores": {
-     "performance": 64,
+     "performance": 51,
      "seo": 92,
      "accessibility": 95,
      "best-practices": 79
@@ -2834,21 +3364,21 @@
     "metrics": {
      "first-contentful-paint": {
       "label": "FCP",
-      "value": 2902.3279999999995,
-      "display": "2.9 s",
-      "score": 0.53
+      "value": 3847.838,
+      "display": "3.8 s",
+      "score": 0.26
      },
      "largest-contentful-paint": {
       "label": "LCP",
-      "value": 7320.047999999999,
-      "display": "7.3 s",
-      "score": 0.04
+      "value": 9876.2555,
+      "display": "9.9 s",
+      "score": 0
      },
      "total-blocking-time": {
       "label": "TBT",
-      "value": 307,
-      "display": "310 ms",
-      "score": 0.78
+      "value": 599.4999999999991,
+      "display": "600 ms",
+      "score": 0.5
      },
      "cumulative-layout-shift": {
       "label": "CLS",
@@ -2858,14 +3388,14 @@
      },
      "speed-index": {
       "label": "Speed Index",
-      "value": 3282.8930785429548,
-      "display": "3.3 s",
-      "score": 0.91
+      "value": 4014.150454914471,
+      "display": "4.0 s",
+      "score": 0.8
      },
      "server-response-time": {
       "label": "TTFB (lab)",
-      "value": 268.65299999999996,
-      "display": "Root document took 270 ms",
+      "value": 327.186,
+      "display": "Root document took 330 ms",
       "score": 1
      }
     },
@@ -2874,40 +3404,40 @@
       "id": "render-blocking-resources",
       "title": "Eliminate render-blocking resources",
       "score": 0,
-      "display": "Est savings of 1,730 ms",
-      "savings_ms": 1733
+      "display": "Est savings of 2,460 ms",
+      "savings_ms": 2459
      },
      {
-      "id": "prioritize-lcp-image",
-      "title": "Preload Largest Contentful Paint image",
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
       "score": 0,
-      "display": "Est savings of 1,040 ms",
-      "savings_ms": 1039
-     },
-     {
-      "id": "unused-css-rules",
-      "title": "Reduce unused CSS",
-      "score": 0,
-      "display": "Est savings of 116 KiB",
-      "savings_ms": 590
-     },
-     {
-      "id": "uses-responsive-images",
-      "title": "Properly size images",
-      "score": 0,
-      "display": "Est savings of 104 KiB",
-      "savings_ms": 520
+      "display": "Est savings of 619 KiB",
+      "savings_ms": 1110
      },
      {
       "id": "uses-http2",
       "title": "Use HTTP/2",
       "score": 0,
       "display": "31 requests not served via HTTP/2",
-      "savings_ms": 350
+      "savings_ms": 950
+     },
+     {
+      "id": "unused-css-rules",
+      "title": "Reduce unused CSS",
+      "score": 0,
+      "display": "Est savings of 116 KiB",
+      "savings_ms": 630
+     },
+     {
+      "id": "uses-responsive-images",
+      "title": "Properly size images",
+      "score": 0,
+      "display": "Est savings of 104 KiB",
+      "savings_ms": 620
      }
     ],
     "final_url": "https://lakban.co.id/",
-    "fetch_time": "2026-12-20T07:38:12.812Z",
+    "fetch_time": "2026-12-21T08:26:29.409Z",
     "form_factor": "mobile",
     "lighthouse_version": "12.8.2"
    },
@@ -3239,7 +3769,7 @@
       "label": "Kesegaran konten (diperbarui ≤ 1 tahun)",
       "weight": 8,
       "ratio": 1.0,
-      "detail": "2026-06-30 (173 hari lalu)"
+      "detail": "2026-06-30 (174 hari lalu)"
      },
      {
       "id": "geo_author_entity",
@@ -3375,22 +3905,22 @@
       "id": "ttfb_median",
       "label": "TTFB median",
       "weight": 70,
-      "ratio": 0.839,
-      "detail": "441 ms (skor 84) — target baik ≤ 800 ms · server=Apache"
+      "ratio": 0.748,
+      "detail": "578 ms (skor 75) — target baik ≤ 800 ms · server=Apache"
      },
      {
       "id": "ttfb_stability",
       "label": "Konsistensi antar-permintaan",
       "weight": 20,
-      "ratio": 0.6,
-      "detail": "min 297 ms · maks 529 ms · selisih 232 ms"
+      "ratio": 1.0,
+      "detail": "min 551 ms · maks 703 ms · selisih 152 ms"
      },
      {
       "id": "ttfb_first",
       "label": "Permintaan pertama (cache dingin)",
       "weight": 10,
-      "ratio": 0.781,
-      "detail": "529 ms"
+      "ratio": 0.751,
+      "detail": "574 ms"
      }
     ],
     "lighthouse": [
@@ -3398,8 +3928,8 @@
       "id": "lh_performance",
       "label": "Performance",
       "weight": 30,
-      "ratio": 0.64,
-      "detail": "skor 64"
+      "ratio": 0.51,
+      "detail": "skor 51"
      },
      {
       "id": "lh_seo",
@@ -3427,20 +3957,20 @@
       "label": "Core Web Vitals lab (LCP ≤ 2,5 dtk · CLS ≤ 0,1 · TBT ≤ 200 ms)",
       "weight": 15,
       "ratio": 0.333,
-      "detail": "LCP 7.3 dtk · CLS 0.00 · TBT 307 ms"
+      "detail": "LCP 9.9 dtk · CLS 0.00 · TBT 599 ms"
      }
     ]
    },
    "scores": {
-    "lighthouse": 73,
-    "ttfb": 79,
+    "lighthouse": 69,
+    "ttfb": 80,
     "seo": 98,
     "schema": 94,
     "aeo": 43,
     "geo": 69,
     "aio": 70
    },
-   "overall": 76,
+   "overall": 75,
    "rank": 2,
    "status": "waspada"
   }
