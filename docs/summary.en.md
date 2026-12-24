@@ -1,28 +1,26 @@
 ## Search visibility scoreboard
 
-_Wednesday, 23 December 2026 · 15:27 WIB_
-
-- ⚠️ **Silicagel Indonesia** could not be scored: TimeoutError: timed out — Lighthouse still ran (Perf 30 · SEO 92 · A11y 68 · BP 54), not counted in the total
+_Thursday, 24 December 2026 · 15:21 WIB_
 
 | # | Site | Total | Lighthouse | TTFB | SEO | Schema | AEO | GEO | AIO |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | Silicagel.co.id | **76** | 91 | 45 | 100 | 75 | 62 | 67 | 80 |
-| 2 | Lakban.co.id | **76** | 70 | 85 | 98 | 94 | 43 | 69 | 70 |
-| 3 | **silicagel.id** (ours) | **73** | 68 | 58 | 100 | 72 | 48 | 70 | 90 |
-| 4 | CV Ady Water (Indotrading) | **69** | 84 | 67 | 97 | 61 | 37 | 55 | 62 |
-| – | Silicagel Indonesia | – | 55 | – | – | – | – | – | – |
+| 1 | **silicagel.id** (ours) | **85** | 78 | 100 | 100 | 90 | 48 | 83 | 90 |
+| 2 | Silicagel.co.id | **78** | 92 | 60 | 100 | 75 | 62 | 67 | 80 |
+| 3 | Lakban.co.id | **75** | 68 | 84 | 98 | 94 | 43 | 69 | 70 |
+| 4 | CV Ady Water (Indotrading) | **69** | 85 | 66 | 97 | 61 | 37 | 55 | 62 |
+| 5 | Silicagel Indonesia | **53** | 57 | 26 | 70 | 82 | 11 | 50 | 68 |
 
-**silicagel.id**: overall 73/100 — Fair, rank 3 of 4.
-- Leads or ties for top: On-page SEO, GEO, AIO
-- Trails: Lighthouse (68 vs 91), TTFB (58 vs 85), Structured data (72 vs 94), AEO (48 vs 62)
+**silicagel.id**: overall 85/100 — Good, rank 1 of 5.
+- Leads or ties for top: TTFB, On-page SEO, GEO, AIO
+- Trails: Lighthouse (78 vs 92), Structured data (90 vs 94), AEO (48 vs 62)
 
 **Biggest opportunities for silicagel.id:**
 
-- TTFB median (TTFB, +20 pts) — 635 ms (skor 71) — target baik ≤ 800 ms · litespeed-cache=hit · cf-cache-status=DYNAMIC · server=cloudflare
-- Performance (Lighthouse, +19 pts) — skor 38
-- Konsistensi antar-permintaan (TTFB, +14 pts) — min 441 ms · maks 1633 ms · selisih 1192 ms · already done by: CV Ady Water (Indotrading), Lakban.co.id
-- BreadcrumbList (Structured data, +10 pts) — tidak ada · already done by: Lakban.co.id
-- Core Web Vitals lab (LCP ≤ 2,5 dtk · CLS ≤ 0,1 · TBT ≤ 200 ms) (Lighthouse, +10 pts) — LCP 8.8 dtk · CLS 0.00 · TBT 1676 ms
+- BreadcrumbList (Structured data, +10 pts) — tidak ada · already done by: Silicagel Indonesia, Lakban.co.id
+- Core Web Vitals lab (LCP ≤ 2,5 dtk · CLS ≤ 0,1 · TBT ≤ 200 ms) (Lighthouse, +10 pts) — LCP 2.7 dtk · CLS 0.00 · TBT 779 ms
 - Jawaban ringkas (15–90 kata) tepat setelah pertanyaan (AEO, +10 pts) — 1 dari 1 heading pertanyaan punya jawaban ringkas
 - Konten tersedia dalam markdown (AIO, +10 pts) — tidak ada
 - Langkah-langkah (HowTo / daftar bernomor) (AEO, +10 pts) — tidak ada · already done by: CV Ady Water (Indotrading)
+- Heading berbentuk pertanyaan (H2/H3) (AEO, +9 pts) — 1 heading pertanyaan (mis. “Mengapa Pengendalian Kelembapan Sangat Penting?”)
+- Pembuka setelah H1 siap jadi cuplikan (30–80 kata) (AEO, +8 pts) — tidak ada paragraf setelah H1 · already done by: Silicagel.co.id
+- Performance (Lighthouse, +8 pts) — skor 74
